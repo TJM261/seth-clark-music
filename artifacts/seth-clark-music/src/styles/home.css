@@ -1,0 +1,263 @@
+#spc-new-home{
+  --spc-ink:#17131c;
+  --spc-paper:#f7f0ea;
+  --spc-cream:#fffaf5;
+  --spc-plum:#32163d;
+  --spc-purple:#713376;
+  --spc-pink:#d55c86;
+  --spc-coral:#eb745f;
+  --spc-cyan:#50d1d1;
+  --spc-acid:#c5ee58;
+  --spc-brown:#6f4835;
+  --spc-clay:#ad6c4f;
+  --spc-blue:#0b455b;
+  --spc-line:rgba(23,19,28,.17);
+  --spc-shadow:0 24px 70px rgba(25,13,31,.20);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:var(--spc-ink);
+  background:var(--spc-paper);
+  font-family:'DM Sans',system-ui,sans-serif;
+}
+#spc-new-home *,#spc-new-home *:before,#spc-new-home *:after{box-sizing:border-box}
+#spc-new-home img{display:block;width:100%;max-width:100%}
+#spc-new-home a{color:inherit}
+.snh-shell{width:min(1240px,calc(100% - 42px));margin:auto}
+.snh-display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em}
+.snh-serif{font-family:'Lora',serif}
+.snh-kicker{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase
+}
+.snh-kicker:before{content:'';width:38px;height:2px;background:currentColor}
+.snh-btn{
+  min-height:50px;padding:0 22px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;text-decoration:none;font-weight:700;
+  transition:transform .25s ease,background .25s ease,color .25s ease
+}
+.snh-btn:hover{transform:translateY(-3px)}
+.snh-btn-light{background:var(--spc-cyan);color:#11222a!important}
+.snh-btn-dark{background:var(--spc-ink);color:#fff!important}
+.snh-btn-outline{border-color:currentColor;background:transparent}
+
+/* HERO */
+.snh-hero{
+  min-height:min(850px,92vh);position:relative;display:grid;align-items:center;color:#fff;
+  background:
+    linear-gradient(105deg,rgba(16,8,20,.96) 0%,rgba(41,14,48,.84) 43%,rgba(18,8,23,.28) 73%,rgba(12,7,16,.65) 100%),
+    url('https://sethpeterclarkmusic.com/images/bagallery/original/before-the-storm.jpeg') center 43%/cover no-repeat;
+}
+.snh-hero:after{
+  content:'';position:absolute;left:40%;right:-8%;bottom:-80px;height:220px;
+  background:linear-gradient(90deg,var(--spc-pink),var(--spc-coral),var(--spc-acid),var(--spc-cyan));
+  filter:blur(70px);opacity:.24;transform:rotate(-4deg);pointer-events:none
+}
+.snh-hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(40px,6vw,88px);align-items:center;padding:160px 0 88px 0;
+}
+.snh-hero-copy h1{
+  margin:17px 0 24px;font-size:clamp(3.7rem,8.4vw,8.5rem);
+  line-height:.85;max-width:870px
+}
+.snh-hero-copy h1 span{display:block;color:var(--spc-cyan)}
+.snh-hero-copy>p{
+  max-width:690px;margin:0;color:rgba(255,255,255,.84);
+  font-size:clamp(1.05rem,1.5vw,1.32rem);line-height:1.7
+}
+.snh-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.snh-hero .snh-btn-outline{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42);backdrop-filter:blur(8px)}
+.snh-collage{position:relative;min-height:570px}
+.snh-collage-card{
+  position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.30);
+  box-shadow:0 24px 55px rgba(0,0,0,.36);background:#18121d
+}
+.snh-collage-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.snh-collage-card:hover img{transform:scale(1.06)}
+.snh-collage-one{width:52%;aspect-ratio:.82;right:2%;top:0;border-radius:150px 150px 26px 26px;transform:rotate(3deg);z-index:2}
+.snh-collage-two{width:49%;aspect-ratio:1.12;left:0;bottom:30px;border-radius:24px;transform:rotate(-5deg);z-index:3}
+.snh-collage-three{width:38%;aspect-ratio:1;left:13%;top:28px;border-radius:22px;transform:rotate(-3deg);z-index:1}
+.snh-collage-four{width:34%;aspect-ratio:1.16;right:2%;bottom:5px;border-radius:22px;transform:rotate(5deg);z-index:4}
+.snh-collage-five{width:29%;aspect-ratio:1;left:36%;bottom:4px;border-radius:50%;transform:rotate(-2deg);z-index:5}
+.snh-collage-badge{
+  position:absolute;width:126px;aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;text-align:center;padding:17px;
+  color:var(--spc-ink);font:700 .69rem/1.22 'Space Grotesk';
+  letter-spacing:.09em;text-transform:uppercase;box-shadow:var(--spc-shadow);z-index:8
+}
+.snh-badge-one{left:34%;top:38%;background:var(--spc-acid);transform:rotate(8deg)}
+.snh-badge-two{right:-1%;top:29%;background:var(--spc-cyan);transform:rotate(-7deg)}
+.snh-badge-three{left:2%;top:2%;background:var(--spc-coral);transform:rotate(-8deg)}
+.snh-badge-four{right:19%;bottom:-10px;background:#f0d1bc;transform:rotate(6deg)}
+
+/* MARQUEE */
+.snh-marquee{overflow:hidden;border-block:1px solid var(--spc-ink);background:var(--spc-acid)}
+.snh-marquee-track{display:flex;width:max-content;animation:snhScroll 30s linear infinite}
+.snh-marquee span{
+  padding:14px 22px;white-space:nowrap;font:700 .84rem/1 'Space Grotesk';
+  letter-spacing:.13em;text-transform:uppercase
+}
+.snh-marquee span:after{content:'✦';margin-left:44px}
+@keyframes snhScroll{to{transform:translateX(-50%)}}
+
+/* INTRO */
+.snh-section{padding:clamp(76px,9vw,126px) 0}
+.snh-intro{background:var(--spc-cream)}
+.snh-intro-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(40px,7vw,100px);align-items:start}
+.snh-intro h2{font-size:clamp(2.8rem,6.2vw,6.2rem);line-height:.92;margin:13px 0 0}
+.snh-intro-copy>p{font-size:1.16rem;line-height:1.84;color:#564b59;margin:0 0 25px}
+.snh-pill-row{display:flex;flex-wrap:wrap;gap:9px;margin:30px 0}
+.snh-pill{padding:9px 13px;border:1px solid var(--spc-line);border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ALBUMS */
+.snh-albums{position:relative;background:#15151d;color:#fff}
+.snh-albums:before{
+  content:'';position:absolute;inset:0;opacity:.08;
+  background:url('https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg') center/cover no-repeat
+}
+.snh-section-head{position:relative;display:flex;align-items:end;justify-content:space-between;gap:40px}
+.snh-section-head h2{font-size:clamp(2.9rem,6vw,6.2rem);line-height:.92;margin:13px 0 0}
+.snh-section-head>p{max-width:520px;line-height:1.75;color:rgba(255,255,255,.67)}
+.snh-listen .snh-section-head>p,.snh-gallery .snh-section-head>p{color:#584d5c}
+.snh-album-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:52px}
+.snh-album{
+  position:relative;height:650px;min-height:650px;overflow:hidden;border-radius:28px;
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 28px 70px rgba(0,0,0,.28)
+}
+.snh-album:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 25%,rgba(9,8,13,.95) 88%)}
+.snh-album img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.snh-album:hover img{transform:scale(1.045)}
+.snh-album-content{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(26px,4vw,48px)}
+.snh-album-tag{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--spc-cyan)}
+.snh-album h3{font-size:clamp(1.9rem,3.3vw,3.5rem);line-height:.96;margin:12px 0 15px}
+.snh-album p{max-width:540px;color:rgba(255,255,255,.76);line-height:1.65}
+.snh-album .snh-btn{margin-top:12px}
+.snh-album-guitar .snh-album-tag{color:#f1c2a7}
+.snh-album-guitar .snh-btn{background:#f0d1bc;color:#38251d!important}
+.snh-album-electronic .snh-btn{background:var(--spc-cyan);color:#102630!important}
+
+.snh-album-mantis img{object-position:center 34%}
+.snh-album-mammals img{object-position:center 48%}
+.snh-album-mantis .snh-album-tag{color:#c5ee58}
+.snh-album-mantis .snh-btn{background:#a8cf59;color:#101511!important}
+.snh-album-mantis:before{
+  background:linear-gradient(180deg,rgba(9,18,12,.04) 20%,rgba(9,18,12,.96) 88%)
+}
+
+.snh-album-mammals .snh-album-tag{color:#f0b28f}
+.snh-album-mammals .snh-btn{background:#f0b28f;color:#17131c!important}
+.snh-album-mammals:before{
+  background:linear-gradient(180deg,rgba(15,16,28,.05) 20%,rgba(15,16,28,.96) 88%)
+}
+
+
+
+/* ABOUT */
+.snh-about{position:relative;background:var(--spc-plum);color:#fff}
+.snh-about:before{
+  content:'';position:absolute;inset:0;opacity:.10;
+  background:url('https://sethpeterclarkmusic.com/images/bagallery/original/dance.jpeg') center/cover no-repeat;mix-blend-mode:screen
+}
+.snh-about-grid{position:relative;display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(44px,7vw,95px);align-items:center}
+.snh-about-image{position:relative;max-width:510px}
+.snh-about-image img{aspect-ratio:.82;object-fit:cover;border-radius:260px 260px 28px 28px;border:1px solid rgba(255,255,255,.25);box-shadow:var(--spc-shadow)}
+.snh-note{
+  width:76%;margin:-35px 12px 0 auto;position:relative;padding:18px 20px;
+  background:var(--spc-coral);color:var(--spc-ink);font-weight:700;transform:rotate(-2deg)
+}
+.snh-about h2{font-size:clamp(2.8rem,5.8vw,5.9rem);line-height:.93;margin:13px 0 24px}
+.snh-about-copy>p{font-size:1.08rem;line-height:1.8;color:rgba(255,255,255,.78)}
+.snh-journey{margin:34px 0;border-top:1px solid rgba(255,255,255,.18)}
+.snh-journey-item{display:grid;grid-template-columns:44px 1fr;gap:17px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.snh-journey-number{color:var(--spc-acid);font:700 .92rem 'Space Grotesk'}
+.snh-journey-item h3{font:700 1.2rem 'Space Grotesk';margin:0 0 6px}
+.snh-journey-item p{margin:0;color:rgba(255,255,255,.66);line-height:1.58}
+
+/* LISTEN */
+.snh-listen{background:var(--spc-paper)}
+.snh-listen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:50px}
+.snh-listen-card{
+  min-height:390px;padding:clamp(28px,4vw,48px);border:1px solid var(--spc-ink);
+  border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden
+}
+.snh-listen-card:after{content:'';position:absolute;width:300px;aspect-ratio:1;border-radius:50%;right:-130px;bottom:-150px;border:50px solid rgba(255,255,255,.18)}
+.snh-listen-electronic{background:linear-gradient(145deg,#082c3d,#1687a4 58%,#d38996);color:#fff}
+.snh-listen-acoustic{background:linear-gradient(145deg,#fff8ef,#decabc 60%,#bc8066);color:var(--spc-ink)}
+
+.snh-listen-mantis{
+  background:linear-gradient(145deg,#101b14,#35533a 58%,#8a5935);
+  color:#fff
+}
+.snh-listen-mantis .snh-kicker{color:#c5ee58}
+.snh-listen-mantis .snh-btn{background:#a8cf59;color:#101511!important}
+
+.snh-listen-mammals{
+  background:linear-gradient(145deg,#202336,#4f5870 55%,#d27a50);
+  color:#fff
+}
+.snh-listen-mammals .snh-kicker{color:#9ed7de}
+.snh-listen-mammals .snh-btn{background:#f0b28f;color:#17131c!important}
+
+
+.snh-listen-card h3{position:relative;z-index:1;font-size:clamp(2.2rem,4vw,4rem);line-height:.95;margin:0}
+.snh-listen-card p{position:relative;z-index:1;max-width:500px;line-height:1.7}
+.snh-listen-card .snh-btn{position:relative;z-index:1;align-self:flex-start}
+
+/* GALLERY */
+.snh-gallery{background:var(--spc-cream)}
+.snh-gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:68px;gap:14px;margin-top:48px}
+.snh-gallery-item{overflow:hidden;border:1px solid var(--spc-ink);border-radius:20px}
+.snh-gallery-item img{height:100%;object-fit:cover;transition:transform .65s ease,filter .65s ease}
+.snh-gallery-item:hover img{transform:scale(1.06);filter:saturate(1.14)}
+.snh-g1{grid-column:1/6;grid-row:span 5}.snh-g2{grid-column:6/10;grid-row:span 4}
+.snh-g3{grid-column:10/13;grid-row:span 6}.snh-g4{grid-column:1/4;grid-row:span 4}
+.snh-g5{grid-column:4/10;grid-row:span 5}.snh-g6{grid-column:10/13;grid-row:span 3}
+.snh-gallery-action{display:flex;justify-content:flex-end;margin-top:30px}
+
+/* CLOSING */
+.snh-closing{position:relative;overflow:hidden;background:var(--spc-cyan);border-top:1px solid var(--spc-ink);padding:clamp(76px,9vw,118px) 0}
+.snh-closing:after{content:'';position:absolute;width:440px;aspect-ratio:1;right:-100px;bottom:-285px;border:72px solid rgba(213,92,134,.34);border-radius:50%}
+.snh-closing-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:end}
+.snh-closing h2{font-size:clamp(3rem,7vw,7rem);line-height:.87;margin:0}
+.snh-closing p{font-size:1.1rem;line-height:1.72;margin:0 0 24px;max-width:510px}
+
+/* REVEAL */
+.snh-reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.snh-reveal.is-visible{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .snh-hero{min-height:auto}
+  .snh-hero-grid,.snh-intro-grid,.snh-about-grid,.snh-closing-grid{grid-template-columns:1fr}
+  .snh-collage{min-height:440px;max-width:620px;width:100%;margin:auto}
+  .snh-album-grid,.snh-listen-grid{grid-template-columns:1fr}
+  .snh-album{min-height:590px}
+  .snh-about-image{max-width:520px}
+  .snh-section-head{display:block}
+}
+@media(max-width:620px){
+  .snh-shell{width:min(100% - 24px,1240px)}
+  .snh-hero-grid{padding:125px 0 74px}
+  .snh-hero-copy h1{font-size:clamp(3.25rem,17vw,5.5rem)}
+  .snh-album{height:560px;min-height:560px}
+  .snh-collage{min-height:430px}
+  .snh-collage-three{width:36%;left:8%;top:18px}
+  .snh-collage-four{width:33%;right:0;bottom:12px}
+  .snh-collage-five{display:none}
+  .snh-collage-badge{width:90px;padding:10px;font-size:.51rem}
+  .snh-badge-one{left:31%;top:42%}
+  .snh-badge-two{right:0;top:35%}
+  .snh-badge-three{display:none}
+  .snh-badge-four{right:8%;bottom:0}
+  .snh-gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .snh-gallery-item{grid-column:auto!important;grid-row:auto!important}
+  .snh-g1,.snh-g5{grid-column:1/-1!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .snh-marquee-track{animation:none}
+  .snh-reveal{opacity:1;transform:none}
+  #spc-new-home *{transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

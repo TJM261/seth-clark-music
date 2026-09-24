@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Seth Clark Music"
+description = "A standalone music portfolio for Seth Peter Clark featuring his albums, story, and artwork, converted from the supplied Joomla homepage HTML."
+version = "1.0.0"
+id = "artifacts/seth-clark-music"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20645
+
+[services.development]
+run = "pnpm --filter @workspace/seth-clark-music run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/seth-clark-music", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/seth-clark-music/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20645"
+BASE_PATH = "/"

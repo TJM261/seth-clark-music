@@ -1,15 +1,16 @@
-# [Project name]
+# Seth Clark Music
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A standalone music portfolio for Seth Peter Clark, converted from the supplied Joomla homepage HTML.
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/seth-clark-music run dev` — run the website (through its managed workflow)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- The current website is frontend-only and does not require a database or API.
 
 ## Stack
 
@@ -19,26 +20,30 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Website: React + Vite
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/seth-clark-music/src/` — standalone homepage and styling.
+- `.local/conversation-workspace/files/attached_assets/` — the two original Joomla HTML snippets supplied for conversion.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The supplied homepage is being migrated without redesigning its content or visual identity.
+- Image assets remain hosted at `https://sethpeterclarkmusic.com` for now. Secondary pages are not migrated yet, so their links should point to that site, not unresolved local routes.
+- The navigation mirrors the supplied header hierarchy but must not depend on Joomla scripts.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Homepage introduces Seth, his four albums, biography, and gallery imagery.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Use the existing website's logo file and internal files for now.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The source HTML uses root-relative `/images/...` URLs and Joomla image fragments; on this new domain they need absolute URLs to the original site, without the fragment.
 
 ## Pointers
 
