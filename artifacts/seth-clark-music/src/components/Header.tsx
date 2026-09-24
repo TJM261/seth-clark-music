@@ -4,21 +4,21 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 
 const MENU_ITEMS = [
   { label: 'Home', href: '/', isLocal: true },
-  { 
+  {
     label: 'About Me', 
-    href: 'https://sethpeterclarkmusic.com/about-me',
+    href: '/about-me',
     children: [
-      { label: 'The Complete Journey', href: 'https://sethpeterclarkmusic.com/about-me/the-complete-journey' }
+      { label: 'The Complete Journey', href: '/about-me/the-complete-journey' }
     ]
   },
   {
     label: 'Albums',
-    href: 'https://sethpeterclarkmusic.com/albums',
+    href: '/albums',
     children: [
-      { label: 'Promethean Conception', href: 'https://sethpeterclarkmusic.com/albums/promethean-conception' },
-      { label: 'All New Good Songs for Guitar', href: 'https://sethpeterclarkmusic.com/albums/all-new-good-songs-for-guitar' },
-      { label: 'Mantis', href: 'https://sethpeterclarkmusic.com/albums/mantis' },
-      { label: 'Electronica For Mammals', href: 'https://sethpeterclarkmusic.com/albums/electronica-for-mammals' }
+      { label: 'Promethean Conception', href: '/albums/promethean-conception' },
+      { label: 'All New Good Songs for Guitar', href: '/albums/all-new-good-songs-for-guitar' },
+      { label: 'Mantis', href: '/albums/mantis' },
+      { label: 'Electronica For Mammals', href: '/albums/electronica-for-mammals' }
     ]
   },
   { label: 'Gallery', href: 'https://sethpeterclarkmusic.com/gallery' }
@@ -27,6 +27,8 @@ const MENU_ITEMS = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const isInsetAlbum = location === '/albums/promethean-conception' || location === '/albums/all-new-good-songs-for-guitar';
+  const isArtworkFirstAlbum = location === '/albums/mantis' || location === '/albums/electronica-for-mammals';
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -46,7 +48,7 @@ export default function Header() {
   }, [isOpen]);
 
   return (
-    <header className="absolute top-0 left-0 z-50 w-full text-white">
+    <header className={`${isInsetAlbum ? 'relative bg-[#17131c]' : isArtworkFirstAlbum ? 'relative bg-[#17131c] lg:absolute lg:top-0 lg:left-0 lg:bg-transparent' : 'absolute top-0 left-0'} z-50 w-full text-white`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
           {/* Logo */}

@@ -1,0 +1,678 @@
+<!-- Electronica For Mammals album page — Joomla/SP Page Builder body HTML -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+#efm-album-page {
+  --efm-ink:#12131c;
+  --efm-night:#23263a;
+  --efm-rust:#d16b46;
+  --efm-peach:#f0b28f;
+  --efm-cyan:#9ed7de;
+  --efm-blue:#7fbcca;
+  --efm-slate:#576985;
+  --efm-cream:#f3eee8;
+  --efm-white:#fcfbf8;
+  --efm-shadow:0 24px 72px rgba(15,16,28,.34);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  color:var(--efm-white);
+  font-family:'DM Sans',sans-serif;
+  padding:clamp(24px,4vw,62px) 18px 76px;
+  background:
+    radial-gradient(circle at 10% 5%,rgba(240,178,143,.18),transparent 28rem),
+    radial-gradient(circle at 88% 11%,rgba(158,215,222,.16),transparent 30rem),
+    radial-gradient(circle at 72% 62%,rgba(127,188,202,.12),transparent 32rem),
+    linear-gradient(145deg,#1a1c2b 0%,#2b3046 42%,#3f4650 58%,#698da0 78%,#d67a4a 100%);
+}
+#efm-album-page *{box-sizing:border-box}
+#efm-album-page:before,
+#efm-album-page:after{content:'';position:absolute;pointer-events:none;z-index:-1}
+#efm-album-page:before{
+  width:70vw;height:70vw;left:-34vw;top:26rem;
+  border:1px solid rgba(240,178,143,.12);
+  border-radius:38% 62% 55% 45%;transform:rotate(16deg);
+  box-shadow:0 0 0 55px rgba(87,105,133,.05),0 0 0 110px rgba(158,215,222,.03)
+}
+#efm-album-page:after{
+  width:42vw;height:42vw;right:-15vw;bottom:8rem;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 17px,rgba(252,251,248,.04) 18px 20px)
+}
+.efm-shell{width:min(1240px,100%);margin:auto}
+.efm-hero{
+  display:grid;
+  grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);
+  gap:clamp(30px,5vw,76px);
+  align-items:center;
+  padding:18px 0 62px
+}
+.efm-art-wrap{position:relative;max-width:560px}
+.efm-art-wrap:before{
+  content:'';position:absolute;inset:-18px 18px 18px -18px;
+  border:1px solid rgba(252,251,248,.22);border-radius:34px;transform:rotate(-2deg)
+}
+.efm-art{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;object-fit:cover;
+  border-radius:28px;box-shadow:var(--efm-shadow);background:#29324a
+}
+.efm-art-overlay{
+  position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(180deg,rgba(18,19,28,.08),rgba(18,19,28,.88));
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px
+}
+.efm-soon{
+  position:absolute;left:22px;top:22px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:999px;
+  background:rgba(18,19,28,.84);backdrop-filter:blur(12px);
+  border:1px solid rgba(252,251,248,.24);
+  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700
+}
+.efm-art-overlay strong{
+  display:block;font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.9rem,4vw,3.2rem);line-height:.96;
+  letter-spacing:-.05em
+}
+.efm-art-overlay span{
+  display:block;margin-top:10px;max-width:340px;line-height:1.55;
+  color:rgba(252,251,248,.82);font-size:.98rem
+}
+.efm-hero-copy{padding-top:100px}
+.efm-kicker{
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;
+  font-size:.78rem;letter-spacing:.19em;text-transform:uppercase;
+  font-weight:700;color:var(--efm-cyan)
+}
+.efm-kicker:before{content:'';width:42px;height:2px;background:var(--efm-rust)}
+.efm-hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(3rem,7.6vw,7.4rem);
+  line-height:.84;letter-spacing:-.075em;margin:0 0 24px;max-width:840px
+}
+.efm-hero h1 span{display:block;color:var(--efm-peach);font-weight:500}
+.efm-lede{
+  font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.72;
+  color:rgba(252,251,248,.86);max-width:760px;margin:0 0 28px
+}
+.efm-actions{display:flex;flex-wrap:wrap;gap:12px}
+.efm-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:0 21px;border-radius:999px;text-decoration:none;
+  font-weight:700;transition:.25s ease;border:1px solid transparent
+}
+.efm-btn-primary{background:var(--efm-peach);color:var(--efm-ink)}
+.efm-btn-primary:hover{transform:translateY(-2px);background:#f5c1a7;color:var(--efm-ink)}
+.efm-btn-secondary{border-color:rgba(255,255,255,.34);color:#fff;background:rgba(255,255,255,.06)}
+.efm-btn-secondary:hover{background:rgba(255,255,255,.14);color:#fff}
+.efm-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;overflow:hidden;max-width:700px
+}
+.efm-stat{padding:17px 18px;background:rgba(18,19,28,.48)}
+.efm-stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--efm-peach)}
+.efm-stat span{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.66)}
+
+/* PRE-RELEASE STORY */
+.efm-story{
+  margin:0 0 62px;padding:clamp(24px,4vw,50px);
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(24,28,44,.54));
+  border:1px solid rgba(252,251,248,.18);border-radius:28px;
+  box-shadow:0 20px 54px rgba(0,0,0,.18);backdrop-filter:blur(12px)
+}
+.efm-story-head{display:grid;grid-template-columns:.76fr 1.24fr;gap:30px;align-items:start}
+.efm-story h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2rem,4.4vw,4.7rem);
+  line-height:.94;letter-spacing:-.055em;margin:0;color:var(--efm-peach)
+}
+.efm-story-intro{font-size:1.34rem;line-height:1.68;margin:0;color:rgba(255,255,255,.88)}
+.efm-story-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:24px;min-height:48px;padding:0 20px;
+  border:1px solid rgba(255,255,255,.24);border-radius:999px;
+  background:var(--efm-cyan);color:var(--efm-ink);
+  font:700 .92rem 'DM Sans',sans-serif;cursor:pointer;
+  transition:transform .25s ease,background .25s ease
+}
+.efm-story-toggle:hover,.efm-story-toggle:focus-visible{transform:translateY(-2px);background:#b5e5eb;outline:none}
+.efm-toggle-icon{font-size:1.2rem;line-height:1;transition:transform .25s ease}
+.efm-story-toggle[aria-expanded="true"] .efm-toggle-icon{transform:rotate(45deg)}
+.efm-story-panel{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .42s ease,opacity .3s ease,margin-top .42s ease}
+.efm-story-panel.is-open{grid-template-rows:1fr;opacity:1;margin-top:34px}
+.efm-story-panel-inner{min-height:0;overflow:hidden}
+.efm-story-body{columns:2;column-gap:42px}
+.efm-story-body p{break-inside:avoid;margin:0 0 1.15em;line-height:1.78;color:rgba(255,255,255,.84)}
+
+/* TRACKS */
+.efm-track-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:0 0 24px}
+.efm-track-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,4rem);letter-spacing:-.05em;margin:0}
+.efm-track-head p{margin:0;max-width:520px;color:rgba(255,255,255,.72);line-height:1.65}
+.efm-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.efm-search{
+  width:100%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(18,19,28,.56);color:white;border-radius:999px;
+  padding:14px 20px;outline:none;font:inherit
+}
+.efm-search::placeholder{color:rgba(255,255,255,.54)}
+.efm-search:focus{border-color:var(--efm-peach);box-shadow:0 0 0 4px rgba(240,178,143,.14)}
+.efm-count{white-space:nowrap;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--efm-cyan)}
+.efm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.efm-card{
+  position:relative;border:1px solid rgba(255,255,255,.17);
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(18,19,28,.8));
+  box-shadow:0 14px 35px rgba(0,0,0,.18);cursor:pointer;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  color:white;text-align:left;padding:0;font:inherit
+}
+.efm-card:hover,.efm-card:focus-visible{transform:translateY(-7px);border-color:var(--efm-cyan);box-shadow:0 22px 44px rgba(0,0,0,.30);outline:none}
+.efm-thumb{aspect-ratio:16/9;overflow:hidden;background:#0d1017;position:relative}
+.efm-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s ease}
+.efm-card:hover .efm-thumb img{transform:scale(1.06);filter:saturate(1.16)}
+.efm-play{
+  position:absolute;left:14px;bottom:14px;width:44px;height:44px;
+  border-radius:50%;display:grid;place-items:center;
+  background:rgba(18,19,28,.84);border:1px solid rgba(255,255,255,.42);
+  backdrop-filter:blur(8px);font-size:1rem
+}
+.efm-card-copy{padding:17px 17px 19px}
+.efm-number{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--efm-peach);margin-bottom:7px}
+.efm-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.28;margin:0;color:white}
+.efm-credit{display:block;margin-top:7px;color:var(--efm-cyan);font-size:.82rem;line-height:1.4;font-weight:600}
+.efm-empty{display:none;grid-column:1/-1;padding:38px;text-align:center;border:1px dashed rgba(255,255,255,.28);border-radius:20px;color:rgba(255,255,255,.75)}
+
+/* MODAL */
+.efm-modal{
+  display:none;position:fixed;inset:0;z-index:2147483647;
+  background:rgba(10,11,18,.94);backdrop-filter:blur(12px);
+  padding:170px clamp(18px,4vw,54px) 40px;overflow-y:auto;box-sizing:border-box
+}
+.efm-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.efm-dialog{
+  width:min(1050px,100%);max-height:calc(100vh - 210px);overflow:auto;
+  background:linear-gradient(145deg,#1a1c2b,#424855 54%,#c56f49);
+  border:1px solid rgba(255,255,255,.24);border-radius:28px;
+  box-shadow:0 35px 110px rgba(0,0,0,.60);position:relative;color:#fff;
+  scrollbar-color:var(--efm-peach) var(--efm-night)
+}
+.efm-close{
+  position:sticky;top:14px;float:right;margin:14px 14px -58px 0;z-index:3;
+  width:44px;height:44px;border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;background:rgba(18,19,28,.84);color:white;
+  font-size:1.6rem;cursor:pointer
+}
+.efm-video{aspect-ratio:16/9;background:#000;border-radius:28px 28px 0 0;overflow:hidden}
+.efm-video iframe{width:100%;height:100%;border:0;display:block}
+
+.efm-share-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px clamp(24px,4vw,48px);
+  background:rgba(18,19,28,.42);
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.16)
+}
+.efm-share-label{
+  margin-right:auto;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--efm-cyan);
+  white-space:nowrap
+}
+.efm-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.efm-share-link,.efm-share-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 13px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  color:#fff;
+  text-decoration:none;
+  font:700 .78rem 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease
+}
+.efm-share-link:hover,.efm-share-button:hover,
+.efm-share-link:focus-visible,.efm-share-button:focus-visible{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.14);
+  border-color:var(--efm-peach);
+  color:#fff;
+  outline:none
+}
+.efm-share-button.efm-share-primary{
+  background:var(--efm-peach);
+  border-color:var(--efm-peach);
+  color:var(--efm-ink)
+}
+.efm-share-button.efm-share-primary:hover,
+.efm-share-button.efm-share-primary:focus-visible{
+  background:#f5c1a7;
+  color:var(--efm-ink)
+}
+@media(max-width:620px){
+  .efm-share-row{align-items:flex-start}
+  .efm-share-label{width:100%;margin-right:0}
+  .efm-share-actions{width:100%}
+  .efm-share-link,.efm-share-button{flex:1 1 auto}
+}
+
+.efm-info{padding:clamp(24px,4vw,48px)}
+.efm-info h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3.5rem);letter-spacing:-.045em;line-height:1.05;margin:0 60px 22px 0;color:var(--efm-peach)}
+.efm-desc{white-space:pre-wrap;line-height:1.72;color:rgba(255,255,255,.88);font-size:.98rem}
+.efm-tags{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.20);color:var(--efm-cyan);font-size:.84rem;line-height:1.65}
+.efm-watch{display:inline-flex;margin-top:20px;color:var(--efm-ink);background:var(--efm-peach);padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+
+@media(max-width:1040px){.efm-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){
+  .efm-hero{grid-template-columns:1fr}
+  .efm-art-wrap{max-width:620px}
+  .efm-story-head{grid-template-columns:1fr}
+  .efm-story-body{columns:1}
+  .efm-track-head{align-items:start;flex-direction:column}
+  .efm-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  #efm-album-page{padding-inline:12px}
+  .efm-hero-copy{padding-top:100px}
+  .efm-grid{grid-template-columns:1fr}
+  .efm-stats{grid-template-columns:1fr}
+  .efm-stat{padding:12px 16px}
+  .efm-toolbar{align-items:stretch;flex-direction:column}
+  .efm-modal{padding:120px 12px 28px}
+  .efm-dialog{max-height:calc(100vh - 148px);border-radius:20px}
+  .efm-video{border-radius:20px 20px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  #efm-album-page *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+
+<div id="efm-album-page">
+  <div class="efm-shell">
+    <section class="efm-hero" aria-labelledby="efm-title">
+      <div class="efm-art-wrap">
+        <img class="efm-art" src="/images/bagallery/original/nirvana-2012.jpeg" alt="Electronica For Mammals placeholder cover art">
+        <div class="efm-soon">Coming Soon / Pre Release</div>
+        <div class="efm-art-overlay">
+          <strong>Check back soon to see the album cover.</strong>
+          <span>The full release, official artwork, and expanded collection will arrive here at a later date.</span>
+        </div>
+      </div>
+
+      <div class="efm-hero-copy">
+        <p class="efm-kicker">Seth Clark · Hugo Keith · Grant Miller · Electronica Percussion Orchestra</p>
+        <h1 id="efm-title"><span>Electronica</span> For Mammals</h1>
+        <p class="efm-lede">Electronica for Mammals is a collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller, featuring electronic percussion orchestra, and multi-timbral synthesized soundscapes. The collection explores sound at its most fundamental level, using computer software and digital hardware to create entirely new timbres or radically transform existing samples until they become unrecognizable from their original sources.</p>
+
+        <div class="efm-actions">
+          <a class="efm-btn efm-btn-primary" href="#efm-tracks">Hear the pre-release tracks ↓</a>
+          <a class="efm-btn efm-btn-secondary" href="https://sethclarkmusic.com/albums/electronica-for-mammals">Album URL ↗</a>
+        </div>
+
+        <div class="efm-stats" aria-label="Album overview">
+          <div class="efm-stat"><strong>4</strong><span>available now</span></div>
+          <div class="efm-stat"><strong>Coming soon</strong><span>full album & cover art</span></div>
+          <div class="efm-stat"><strong>Pre-release</strong><span>return for the full release</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="efm-story" aria-labelledby="efm-story-title">
+      <div class="efm-story-head">
+        <h2 id="efm-story-title">A pre-release listening room.</h2>
+        <div>
+          <p class="efm-story-intro">These first four pieces open the door to a collaborative album of electronic percussion orchestra and multi-timbral synthesized soundscapes, where texture, resonance, rhythm, density, motion, and color become the primary musical materials.</p>
+          <button class="efm-story-toggle" id="efmStoryToggle" type="button" aria-expanded="false" aria-controls="efmStoryPanel">
+            <span class="efm-toggle-label">Read about the project</span>
+            <span class="efm-toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="efm-story-panel" id="efmStoryPanel" hidden>
+        <div class="efm-story-panel-inner">
+          <div class="efm-story-body">
+            <p>Electronica for Mammals is a collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller, featuring electronic percussion orchestra, and multi-timbral synthesized soundscapes. The collection explores sound at its most fundamental level, using computer software and digital hardware to create entirely new timbres or radically transform existing samples until they become unrecognizable from their original sources.</p>
+            <p>Rather than using technology simply to imitate or enhance traditional instruments, the album looks beyond the familiar vocabulary of Western music. Its compositions focus on sound as raw material: texture, resonance, rhythm, density, motion, and color. Electronic processes become instruments in their own right, producing timbres that are distinctive, unfamiliar, and beautiful on their own terms.</p>
+            <p>At the center of the album is a fascination with sonic transformation. Dark, abrasive, or frightening sounds are reshaped into something unexpectedly reassuring. That reassurance is not always soft or soothing. At times, comfort emerges through weight, energy, and a sense of benign power—a true force within the sound that feels protective rather than threatening.</p>
+            <p>Through collaboration, experimental sound design, and the expanded rhythmic language of electronic percussion orchestra, Electronica for Mammals creates a musical environment that is strange but inviting, powerful but humane. It is electronic music concerned not only with what sound can become, but with how transformed sound can affect the body, imagination, and emotional life of the listener.</p>
+            <p><strong>Pre-release note:</strong> Four tracks are available now. Return for the complete album, the official cover art, and the expanded collection when the full release arrives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="efm-tracks" aria-labelledby="efm-tracks-title">
+      <div class="efm-track-head">
+        <h2 id="efm-tracks-title">Hear the first four pieces.</h2>
+        <p>These are the currently released tracks. Click any card to watch the official video and read the full notes, description, and tags. Come back later for the complete album and official cover art.</p>
+      </div>
+
+      <div class="efm-toolbar">
+        <input class="efm-search" id="efmSearch" type="search" placeholder="Search the pre-release tracks…" aria-label="Search Electronica For Mammals tracks">
+        <span class="efm-count" id="efmCount">4 tracks</span>
+      </div>
+
+      <div class="efm-grid" id="efmGrid"></div>
+      <div class="efm-empty" id="efmEmpty">No tracks match that search.</div>
+    </section>
+  </div>
+
+  <div class="efm-modal" id="efmModal" aria-hidden="true">
+    <div class="efm-dialog" role="dialog" aria-modal="true" aria-labelledby="efmModalTitle">
+      <button class="efm-close" type="button" aria-label="Close video">×</button>
+      <div class="efm-video">
+        <iframe id="efmFrame" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="efm-share-row" aria-label="Share this composition">
+        <span class="efm-share-label">Share this composition</span>
+        <div class="efm-share-actions">
+          <a class="efm-share-link" id="efmShareFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="efm-share-link" id="efmShareX" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="efm-share-link" id="efmShareBluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a class="efm-share-link" id="efmShareEmail" href="#">Email</a>
+          <button class="efm-share-button" id="efmShareCopy" type="button">Copy Link</button>
+          <button class="efm-share-button efm-share-primary" id="efmShareNative" type="button">Share</button>
+        </div>
+      </div>
+      <div class="efm-info">
+        <h3 id="efmModalTitle"></h3>
+        <div class="efm-desc" id="efmDesc"></div>
+        <div class="efm-tags" id="efmTags"></div>
+        <a class="efm-watch" id="efmWatch" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const efmVideos = [{"id": "5fJL-tdHBvk", "title": "GUESSWHAT? (Alt)", "desc": "YouTube.com/@SethPeterClark\nsethclarkmusic.com\nsethpeterclarkmusic.com\n\nOfficial Video\n\nThis is an experimental percussion orchestra piece featuring various pitched mallet instruments. The melody was created in the studio by applying artificial pitch bend to percussion instruments that do not normally display this quality. (You can't bend a note on a marimba, for instance.)\n\nThis piece was inspired by informal college jams where Susie Reusswig, Martha Monser, Phil Gustafson and I would build mini-orchestras out of pots from the kitchen.  \n\nSomehow my Mother, who never cooked a day in her life without recourse to a microwave, had managed to amass a large collection of kitchenware that gave off ringing, gong-like sounds when struck with a soft mallet. We would partially fill the pots with water, and then slosh the liquid around to dynamically vary the pitch each pot made when struck.\n\nA couple of years later I was working with Joel Chadabe at SUNY ALBANY, which at the time (late 1980'S) featured a very elaborate electronic music studio. Using M and REALTIME, two software packages created by Joel's company INTELLIGENT MUSIC, I set off on some fairly elaborate explorations of unique sounds that could be created only in a music studio. The inspiration for this piece came from those old kitchen jams.\n\nThis version of GUESSWHAT? was recorded by the engineer Mark LeMaire in his Oakland studio in May of 1992. This was one of two recording sessions I participated in at Mark's studio. Both sessions included my friend and mentor Grant Miller, of MANDIBLE CHATTER and THE BALUSTRADE ENSEMBLE. We recorded some of my solo stuff (of which this piece is an example), some of Grant's solo stuff, and a couple of pieces that Grant and I wrote together.\n\nA few months later I lost those tapes, along with a good bit of my other worldly possessions, in a divorce, and I never expected to hear this version of GUESSWHAT? again. Working from earlier takes, I was able to recreate the piece, but in much different form, at the MILLS COLLEGE CENTER FOR CONTEMPORARY MUSIC.  This second version, which also can be found on this YouTube Channel, was built out of a much more primitive version of the piece than I am presenting here. The second version even includes the unauthorized use of my Mills College roommate's crumhorn, which is a renaissance instrument that you blow into.\n\nGUESSWHAT? (ALT) was lost, and I think ultimately that this is the version I prefer.  Thanks to Grant Miller for safeguarding this for 26 years.\n\nDuring the winter of 2015, decades after losing the original tapes,  I was walking down Main St. in Oneonta, New York, and passed a familiar face.  It took me about 20 paces to interpose an image of long hair onto the gentleman’s short haircut.  I turned around and saw that he, too, was looking back at me, recognition on his face.\n\nSure enough, I was looking at the Ghost of Christmas Past. \n\nI was great to get re-acquainted again with Grant, and now we’re back in touch frequently thanks to Facebook.  \n\nGrant took my address, standing in the snowdrifts of the Main Street sidewalks, and a couple of months later I received a small package in the mail which contained the two DAT tapes from our 1992 Oakland sessions.   I didn’t listen to the tapes until the summer of 2024,  when my Godson Hugo Keith thought to wiggle the power cord on my aging DAT tape player and bring it back to life.  \n\nHugo downloaded everything to the computer situation in my present studio, and we’ve been preserving some of the old material, re-working some of the old material, and adding new material for a new electronic album to come out hopefully in 2026, or early 2027.  \n\n(Grant, somewhat inconspicuously, is the hero of this story, along with Suzie, Martha, and Phil. And Hugo is also one of the heroes of this story, for wiggling the power cord, and collaborating on the new album with me.)\n\nThis particular piece is the untouched original from 1992, no further editing needed.  It's going to be released on the next album.\n\nCover art Copyright 1997 Seth Peter Clark\nCopyright 1992 Seth Peter Clark", "tags": "[#Experimental, #New Electronic Music, #Best Electronic Music, #Percussion Orchestra, #Avante Garde, #Electronic Listening Music, #Acid Jazz, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #John Cage, #sethclarkmusic@hotmail.com, #Trippy, #Radiohead, #Gorillaz]"}, {"id": "dTpWZwCCzZg", "title": "On the Third Afternoon, She Sighed (Alt)", "desc": "YouTube.com/@SethPeterClark  \nsethclarkmusic.com\nsethpeterclarkmusic.com\n\n\nON THE THIRD AFTERNOON SHE SIGHED is another lost treasure from the 1992 Seth Clark/Grant MIller/Mark LeMaire Oakland sessions.  \n\nThis is an expressionist dream sequence evoking the feelings of confusion and hopelessness that come with knowing you’ve made a terrible mistake, but three days later it’s too late to go back and fix things.  Many human relationships end with this defeated hopelessness.\n\nAn atonal pitch set and multiple asynchronous digital delays set the mind of the listener into a state of dream-like delirium.\n\nCover art Copyright 1997 Seth Peter Clark\nCopyright 1992 Seth Peter Clark", "tags": "[#Experimental, #New Electronic Music, #Best Electronic Music, #Percussion Orchestra, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #John Cage, #sethclarkmusic@hotmail.com, #Trippy, #Radiohead, #Gorillaz, #Dark]"}, {"id": "VEa4qWp9APA", "title": "Breaching", "credit": "(Grant Miller & Seth Clark)", "desc": "YouTube.com/@SethPeterClark\nsethclarkmusic.com\nsethpeterclarkmusic.com\n\nOfficial Video\n\nI’ve written here before about some tapes that went missing after a series of 1992 recording sessions.  I had done the sessions with Grant Miller, and subsequently they ended up with my ex (within a matter of a few months, because of a divorce.). Somehow after many years, Grant, who is the hero of this story, got the recordings back to me.\n\nBREACHING was on those tapes.  And here we are, right here in the middle of life, 33 years later, and BREACHING IS BACK!\n\nThe idea originally was that by taking a certain saxophone patch on the Roland MT-32 and applying weird enough pitch bend, I could come up with a sound that eerily resembled whale songs.  \n\nThe problem is that this was in the early days (1989) and I had no idea how to write music.  So Grant, who was really being helpful trying to teach me composition, came in after my 1990 move to San Francisco, and this became a full-blown collaboration between the two of us.\n\nGrant would do almost anything to get me to stop practicing BLACKBIRD on the Martin guitar that I had back then but could not play.  To this day I cannot play BLACKBIRD.  But because Grant also taught me how to write original stuff for acoustic fingerstyle guitar, I don't have to.  I can just play my own music.\n\nI remember quite clearly the evening that Grant turned to me and said (and I’m paraphrasing here, but not by much) “You know, we could take out some of the whale squeaks and put in an actual melody. . .”  The absolutely gorgeous melody that takes over the 2nd half of the piece is, therefore,  entirely of Grant’s invention.\n\nI really hope you guys like BREACHING.I missed her, and I’m glad to have her back.\n\nBREACHING will be featured on the next electronic album.\n\nCover art Copyright 1997 Seth Peter Clark\nCopyright 1992, 2026 Seth Peter Clark", "tags": "[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Ambient, #Trance, #Relaxation, #Meditation, #Dark, #Classical, #Focus, #Atmospheric, #Ethereal, #Trippy, #Radiohead, #Gorillaz]"}, {"id": "_P0bAX25MR8", "title": "Me&You", "credit": "(Grant Miller & Seth Clark)", "desc": "YouTube.com/@SethPeterClark\nsethclarkmusic.com\nsethpeterclarkmusic.com\n\nOfficial Video\n\nME&YOU\nMe&You (that’s the actual spelling of the title) is another piece from the old tapes that is going to appear on the new album.  This was written as a full collaboration between Grant Miller and I, during the summer and autumn of 1990, when I first moved to San Francisco and fell under the spell of Grant’s musical tutelage.\n\nThis was written by two kids who would venture into the foggy San Francisco night, listening to the old fog horns that were still very much at work in 1990. \n\nWe gathered a lot of information on those listening excursions, both conscious and subconscious, and then we would return to my apartment, take up a seat on the carpet in front of my Atari 1040 ST computer, look at each other, and say “WHAT are we gonna do about those fog horns?”\n\nWe holed up night after night on the floor of my bedroom in front of that ATARI computer. \n\nWe were trying to figure out how to compose electronic music working with MIDI and a single Roland MT-32 synthesizer. \n\nAs you can hear in the piece, we answered that question in a couple of different ways.\nThis is a gorgeous piece.  Grant and I are both really proud of it.\n\nIt’s a funny thing that as we age we get to re-assess the people who have played a big role in shaping us, in shaping our past, and in shaping who we are.  Grant and I spent a lot of time together in the late 1980’s, and when he and John Boggs moved to San Francisco, my wife Suzie and I followed in the summer of 1990. \n\nI could play classical guitar, but Grant taught my how to WRITE for fingerstyle guitar.  This has obviously had a huge impact on my life.\n\n  During 1990-1992, we came up with some interesting stuff together, as well as  each of us writing solo pieces.  We felt that what we had was right on the edge of having potential, and recorded some things at the studio of an engineer/producer named Mark LeMaire in Oakland.  \n\nThen suddenly everything changed. I was living in Oakland, attending Mills College and getting a divorce. Somewhere along the line I lost our recordings, along with a lot of my other stuff.  This was in 1992.\n\nI lost touch with everyone from San Francisco for years. Until one winter day in 2015 when I walked past a gentleman on the Main Street in Oneonta, and said to myself “ If he had long hair, he would be Grant Miller.”  I turned around after a few paces, to see that he had done the same.  \n\nTo say we were happy to see each other is quite an understatement.  \n\nAt one point he said “You know, I have some things of yours. If you give me your address I’ll send them to you.”  And he did.  So 24 years later I got back the tapes of the recording sessions we had done in May, 1992.\n\nI had no way to listen to the tapes because my DAT tape player (purchased in 1992) would not power up.  Then during the summer of 2024, my Godson Hugo Keith showed up and suggested we wiggle the power cord of the DAT player. \n\nThe kid’s a genius!\n\nAnd here is what we found.\n\nThere are several interesting pieces. They have a lot more than “potential” — a couple of them are gorgeous. This is both Grant's and my favorite of the pieces that we had completed together.  This piece and BREACHING have been taken from the 1992 tapes with no further editing being done.  \n\nME&YOU is about as close as you can come to a 50%/50% collaboration between the two of us, written circa 1990 by two kids listening to the San Francisco night.  \n\nCover art Copyright 1997 Seth Peter Clark\nCopyright 1992, 2026 Seth Peter Clark", "tags": "[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Mandible Chatter, #sethclarkmusic@hotmail.com, #Ambient, #Trance, #Relaxation, #Meditation, #Ethereal, #Atmospheric, #Trippy, #Radiohead, #Gorillaz]"}];
+
+  const root = document.getElementById('efm-album-page');
+  if (!root) return;
+
+  const grid = root.querySelector('#efmGrid');
+  const modal = root.querySelector('#efmModal');
+  const frame = root.querySelector('#efmFrame');
+  const modalTitle = root.querySelector('#efmModalTitle');
+  const desc = root.querySelector('#efmDesc');
+  const tags = root.querySelector('#efmTags');
+  const watch = root.querySelector('#efmWatch');
+  const closeButton = root.querySelector('.efm-close');
+  const shareFacebook = root.querySelector('#efmShareFacebook');
+  const shareX = root.querySelector('#efmShareX');
+  const shareBluesky = root.querySelector('#efmShareBluesky');
+  const shareEmail = root.querySelector('#efmShareEmail');
+  const shareCopy = root.querySelector('#efmShareCopy');
+  const shareNative = root.querySelector('#efmShareNative');
+  const search = root.querySelector('#efmSearch');
+  const count = root.querySelector('#efmCount');
+  const empty = root.querySelector('#efmEmpty');
+  const storyToggle = root.querySelector('#efmStoryToggle');
+  const storyPanel = root.querySelector('#efmStoryPanel');
+  const storyLabel = root.querySelector('.efm-toggle-label');
+  let previousFocus = null;
+  let activeTrackIndex = null;
+
+  function thumbnailUrl(id) {
+    return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  }
+
+  function watchUrl(id) {
+    return 'https://www.youtube.com/watch?v=' + id;
+  }
+
+  function embedUrl(id) {
+    return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+  }
+
+  const efmAlbumPath = '/albums/electronica-for-mammals';
+
+  function cleanTrackTitle(title) {
+    return String(title || '').trim();
+  }
+
+  function trackSlug(video, index) {
+    const base = cleanTrackTitle(video.title)
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return base || ('track-' + (index + 1));
+  }
+
+  function trackShareUrl(index) {
+    const url = new URL(efmAlbumPath, window.location.origin);
+    url.searchParams.set('track', trackSlug(efmVideos[index], index));
+    return url.toString();
+  }
+
+  function setTrackUrl(index) {
+    const url = new URL(efmAlbumPath, window.location.origin);
+    url.searchParams.set('track', trackSlug(efmVideos[index], index));
+
+    /*
+      Only rewrite the browser address on the public album page.
+      This keeps SP Page Builder's administrator/editor URL untouched.
+    */
+    if (window.location.pathname.replace(/\/$/, '') === efmAlbumPath.replace(/\/$/, '')) {
+      window.history.replaceState({efmTrack:index}, '', url);
+    }
+  }
+
+  function clearTrackUrl() {
+    if (window.location.pathname.replace(/\/$/, '') === efmAlbumPath.replace(/\/$/, '')) {
+      const url = new URL(efmAlbumPath, window.location.origin);
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  function updateShareRow(index) {
+    const video = efmVideos[index];
+    const trackTitle = cleanTrackTitle(video.title);
+    const shareUrl = trackShareUrl(index);
+    const shareText = trackTitle + ' — Seth Peter Clark';
+
+    shareFacebook.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+    shareBluesky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+    shareEmail.href = 'mailto:?subject=' + encodeURIComponent(shareText) + '&body=' + encodeURIComponent('Listen to ' + trackTitle + ':\n\n' + shareUrl);
+    shareCopy.dataset.url = shareUrl;
+    shareNative.dataset.url = shareUrl;
+    shareNative.dataset.title = trackTitle;
+  }
+
+  function render(list) {
+    grid.replaceChildren();
+
+    list.forEach((video) => {
+      const originalIndex = efmVideos.indexOf(video);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'efm-card';
+      button.setAttribute('aria-label', 'Play ' + video.title);
+
+      const thumb = document.createElement('div');
+      thumb.className = 'efm-thumb';
+
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      image.alt = '';
+      image.src = thumbnailUrl(video.id);
+
+      const play = document.createElement('span');
+      play.className = 'efm-play';
+      play.setAttribute('aria-hidden', 'true');
+      play.textContent = '▶';
+
+      const copy = document.createElement('div');
+      copy.className = 'efm-card-copy';
+
+      const number = document.createElement('span');
+      number.className = 'efm-number';
+      number.textContent = 'Pre-release ' + String(originalIndex + 1).padStart(2, '0');
+
+      const title = document.createElement('h3');
+      title.className = 'efm-title';
+      title.textContent = video.title;
+
+      thumb.append(image, play);
+      copy.append(number, title);
+
+      if (video.credit) {
+        const credit = document.createElement('span');
+        credit.className = 'efm-credit';
+        credit.textContent = video.credit;
+        copy.appendChild(credit);
+      }
+
+      button.append(thumb, copy);
+      button.addEventListener('click', () => openModal(video, button));
+      grid.appendChild(button);
+    });
+
+    count.textContent = list.length + (list.length === 1 ? ' track' : ' tracks');
+    empty.style.display = list.length ? 'none' : 'block';
+  }
+
+  function openModal(video, trigger, syncUrl = true) {
+    const index = efmVideos.indexOf(video);
+    activeTrackIndex = index;
+    previousFocus = trigger || document.activeElement;
+    frame.src = embedUrl(video.id);
+    modalTitle.textContent = video.title;
+    desc.textContent = video.desc || '';
+    tags.textContent = video.tags || '';
+    watch.href = watchUrl(video.id);
+    updateShareRow(index);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (syncUrl) setTrackUrl(index);
+    closeButton.focus();
+  }
+
+  function closeModal(syncUrl = true) {
+    frame.src = '';
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    activeTrackIndex = null;
+    if (syncUrl) clearTrackUrl();
+    if (previousFocus) previousFocus.focus();
+  }
+
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    const filtered = efmVideos.filter((video) =>
+      [video.title, video.desc, video.tags].join(' ').toLowerCase().includes(query)
+    );
+    render(filtered);
+  });
+
+  storyToggle.addEventListener('click', () => {
+    const isOpen = storyToggle.getAttribute('aria-expanded') === 'true';
+    storyToggle.setAttribute('aria-expanded', String(!isOpen));
+
+    if (isOpen) {
+      storyPanel.classList.remove('is-open');
+      storyLabel.textContent = 'Read about the project';
+      window.setTimeout(() => {
+        if (!storyPanel.classList.contains('is-open')) storyPanel.hidden = true;
+      }, 440);
+    } else {
+      storyPanel.hidden = false;
+      window.requestAnimationFrame(() => storyPanel.classList.add('is-open'));
+      storyLabel.textContent = 'Close the project notes';
+    }
+  });
+
+  shareCopy.addEventListener('click', async () => {
+    const url = shareCopy.dataset.url || window.location.href;
+    const oldLabel = shareCopy.textContent;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      shareCopy.textContent = 'Copied!';
+    } catch (error) {
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      shareCopy.textContent = 'Copied!';
+    }
+
+    window.setTimeout(() => {
+      shareCopy.textContent = oldLabel;
+    }, 1600);
+  });
+
+  shareNative.addEventListener('click', async () => {
+    if (activeTrackIndex === null || activeTrackIndex < 0) return;
+
+    const video = efmVideos[activeTrackIndex];
+    const trackTitle = cleanTrackTitle(video.title);
+    const url = shareNative.dataset.url || trackShareUrl(activeTrackIndex);
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: trackTitle + ' — Seth Peter Clark',
+          text: 'Listen to ' + trackTitle + ' by Seth Peter Clark.',
+          url: url
+        });
+      } catch (error) {
+        if (error && error.name !== 'AbortError') shareCopy.click();
+      }
+    } else {
+      shareCopy.click();
+    }
+  });
+
+  if (!navigator.share) shareNative.textContent = 'Copy & Share';
+
+  render(efmVideos);
+
+  const incomingTrack = new URL(window.location.href).searchParams.get('track');
+  if (incomingTrack) {
+    const incomingIndex = efmVideos.findIndex(
+      (video, index) => trackSlug(video, index) === incomingTrack
+    );
+
+    if (incomingIndex > -1) {
+      window.setTimeout(
+        () => openModal(efmVideos[incomingIndex], null, false),
+        80
+      );
+    }
+  }
+})();
+</script>

@@ -1,0 +1,482 @@
+<!-- Seth Peter Clark About page body — paste into a Joomla/SP Page Builder raw HTML block -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+#spc-about-page{
+  --sa-ink:#17131c;
+  --sa-paper:#f7f0ea;
+  --sa-cream:#fffaf5;
+  --sa-plum:#32163d;
+  --sa-violet:#713376;
+  --sa-pink:#d55c86;
+  --sa-coral:#eb745f;
+  --sa-cyan:#50d1d1;
+  --sa-acid:#c5ee58;
+  --sa-blue:#0a3b50;
+  --sa-line:rgba(23,19,28,.17);
+  --sa-shadow:0 25px 72px rgba(25,13,31,.22);
+  color:var(--sa-ink);
+  background:var(--sa-paper);
+  font-family:'DM Sans',system-ui,sans-serif;
+  overflow:hidden;
+  isolation:isolate;
+}
+#spc-about-page *,#spc-about-page *:before,#spc-about-page *:after{box-sizing:border-box}
+#spc-about-page img{display:block;width:100%;max-width:100%}
+#spc-about-page a{color:inherit}
+.sa-shell{width:min(1240px,calc(100% - 42px));margin:auto}
+.sa-display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em}
+.sa-serif{font-family:'Lora',serif}
+.sa-kicker{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase
+}
+.sa-kicker:before{content:'';width:38px;height:2px;background:currentColor}
+.sa-btn{
+  min-height:50px;padding:0 22px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;text-decoration:none;font-weight:700;
+  transition:transform .25s ease,background .25s ease,color .25s ease
+}
+.sa-btn:hover{transform:translateY(-3px)}
+.sa-btn-cyan{background:var(--sa-cyan);color:#102229!important}
+.sa-btn-dark{background:var(--sa-ink);color:#fff!important}
+.sa-btn-outline{border-color:currentColor;background:transparent}
+
+/* HERO */
+.sa-hero{
+  min-height:min(850px,92vh);position:relative;display:grid;align-items:center;color:#fff;
+  background:
+    linear-gradient(105deg,rgba(18,8,23,.97) 0%,rgba(50,22,61,.88) 45%,rgba(18,8,23,.30) 74%,rgba(12,7,16,.64) 100%),
+    url('/images/bagallery/original/dance.jpeg') center 42%/cover no-repeat;
+}
+.sa-hero:after{
+  content:'';position:absolute;left:42%;right:-8%;bottom:-70px;height:230px;
+  background:linear-gradient(90deg,var(--sa-pink),var(--sa-coral),var(--sa-acid),var(--sa-cyan));
+  filter:blur(72px);opacity:.22;transform:rotate(-5deg);pointer-events:none
+}
+.sa-hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(42px,6vw,92px);align-items:center;padding:88px 0
+}
+.sa-hero-copy{padding-top:100px}
+.sa-hero-copy h1{
+  margin:18px 0 24px;font-size:clamp(3.6rem,8.2vw,8.3rem);
+  line-height:.85;max-width:900px
+}
+.sa-hero-copy h1 span{display:block;color:var(--sa-cyan)}
+.sa-hero-copy>p{
+  max-width:690px;margin:0;color:rgba(255,255,255,.84);
+  font-size:clamp(1.05rem,1.5vw,1.32rem);line-height:1.7
+}
+.sa-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.sa-hero .sa-btn-outline{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42);backdrop-filter:blur(8px)}
+.sa-portrait-wrap{position:relative;max-width:540px;margin-left:auto}
+.sa-portrait-frame:before{
+  content:'';position:absolute;inset:-18px 20px 20px -18px;
+  border:1px solid rgba(255,255,255,.32);border-radius:280px 280px 34px 34px;transform:rotate(-3deg)
+}
+.sa-portrait-frame{position:relative}
+.sa-portrait{
+  position:relative;aspect-ratio:.76;object-fit:cover;
+  border-radius:280px 280px 34px 34px;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 28px 70px rgba(0,0,0,.42)
+}
+.sa-portrait-note{
+  width:76%;margin:-35px -12px 0 auto;position:relative;padding:18px 20px;
+  background:var(--sa-coral);color:var(--sa-ink);font-weight:700;transform:rotate(2deg);
+  box-shadow:var(--sa-shadow)
+}
+
+/* MARQUEE */
+.sa-marquee{overflow:hidden;border-block:1px solid var(--sa-ink);background:var(--sa-acid)}
+.sa-marquee-track{display:flex;width:max-content;animation:saScroll 30s linear infinite}
+.sa-marquee span{
+  padding:14px 22px;white-space:nowrap;font:700 .84rem/1 'Space Grotesk';
+  letter-spacing:.13em;text-transform:uppercase
+}
+.sa-marquee span:after{content:'✦';margin-left:44px}
+@keyframes saScroll{to{transform:translateX(-50%)}}
+
+/* SHARED */
+.sa-section{padding:clamp(76px,9vw,126px) 0}
+.sa-section-head{display:flex;align-items:end;justify-content:space-between;gap:40px}
+.sa-section-head h2{font-size:clamp(2.9rem,6vw,6.1rem);line-height:.92;margin:13px 0 0}
+.sa-section-head>p{max-width:540px;line-height:1.8;color:#5b505f}
+.sa-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.sa-reveal.is-visible{opacity:1;transform:none}
+
+/* TWO PATHS */
+.sa-paths{background:var(--sa-cream)}
+.sa-path-intro{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(40px,7vw,100px);align-items:start}
+.sa-path-intro h2{font-size:clamp(2.9rem,6vw,6rem);line-height:.92;margin:13px 0 0}
+.sa-path-intro-copy p{font-size:1.14rem;line-height:1.85;color:#584d5c;margin:0 0 24px}
+.sa-path-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.sa-path-card{
+  min-height:520px;position:relative;overflow:hidden;border-radius:28px;
+  border:1px solid var(--sa-ink);color:#fff;display:flex;align-items:flex-end
+}
+.sa-path-card:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,7,17,.08),rgba(13,7,17,.93))}
+.sa-path-card:after{content:'';position:absolute;inset:0;transition:transform .75s ease}
+.sa-path-card:hover:after{transform:scale(1.05)}
+.sa-path-acoustic:after{background:url('/images/bagallery/original/casteneda-s-bridge.jpeg') center/cover no-repeat}
+.sa-path-electronic:after{background:url('/images/bagallery/original/event-horizon.jpeg') center/cover no-repeat}
+.sa-path-content{position:relative;z-index:2;padding:clamp(28px,4vw,48px)}
+.sa-path-index{font:700 4.8rem/.8 'Space Grotesk';color:var(--sa-cyan)}
+.sa-path-card h3{font-size:clamp(2rem,4vw,4rem);line-height:.95;margin:18px 0 13px}
+.sa-path-card p{max-width:500px;line-height:1.68;color:rgba(255,255,255,.78)}
+.sa-path-card a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* TIMELINE */
+.sa-timeline{position:relative;background:#16151d;color:#fff}
+.sa-timeline:before{
+  content:'';position:absolute;inset:0;opacity:.07;
+  background:url('/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg') center/cover no-repeat
+}
+.sa-timeline .sa-section-head{position:relative}
+.sa-timeline .sa-section-head>p{color:rgba(255,255,255,.65)}
+.sa-timeline-list{position:relative;margin-top:58px}
+.sa-timeline-item{
+  display:grid;grid-template-columns:170px 1fr;gap:clamp(26px,5vw,78px);
+  padding:42px 0;border-top:1px solid rgba(255,255,255,.18)
+}
+.sa-timeline-year{font:700 clamp(2.3rem,4vw,4.4rem)/1 'Space Grotesk';color:var(--sa-cyan)}
+.sa-timeline-content{display:grid;grid-template-columns:.58fr 1.42fr;gap:clamp(24px,4vw,55px)}
+.sa-timeline-content h3{font-size:clamp(1.7rem,3vw,2.8rem);line-height:1;margin:0}
+.sa-timeline-content p{margin:0;line-height:1.82;color:rgba(255,255,255,.74)}
+
+/* INFLUENCES */
+.sa-influences{background:var(--sa-paper)}
+.sa-influence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.sa-influence{
+  min-height:310px;padding:30px;border:1px solid var(--sa-ink);border-radius:24px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden
+}
+.sa-influence:after{
+  content:'';position:absolute;width:220px;aspect-ratio:1;border:38px solid rgba(255,255,255,.18);
+  border-radius:50%;right:-95px;bottom:-120px
+}
+.sa-influence h3{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;margin:0;position:relative;z-index:1}
+.sa-influence p{line-height:1.72;position:relative;z-index:1}
+.sa-influence-one{background:linear-gradient(145deg,#f8e9dd,#d2a68f)}
+.sa-influence-two{background:linear-gradient(145deg,#082f42,#1686a1);color:#fff}
+.sa-influence-three{background:linear-gradient(145deg,#4e1f5d,#c85b84);color:#fff}
+
+/* QUOTE */
+.sa-quote{position:relative;background:var(--sa-plum);color:#fff}
+.sa-quote-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(44px,7vw,100px);align-items:center}
+.sa-quote-image{border-radius:26px;overflow:hidden;transform:rotate(-2deg);box-shadow:var(--sa-shadow)}
+.sa-quote-image img{aspect-ratio:1.05;object-fit:cover}
+.sa-quote blockquote{
+  margin:0;font:600 clamp(2.2rem,4.8vw,5rem)/1.08 'Lora',serif;
+  letter-spacing:-.035em
+}
+.sa-quote cite{display:block;margin-top:24px;color:var(--sa-cyan);font-style:normal;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+
+/* WORK TODAY */
+.sa-today{background:var(--sa-cream)}
+.sa-today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:50px}
+.sa-today-card{
+  min-height:360px;padding:clamp(28px,4vw,48px);border-radius:28px;
+  border:1px solid var(--sa-ink);display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden
+}
+.sa-today-card:after{content:'';position:absolute;width:320px;aspect-ratio:1;border-radius:50%;right:-135px;bottom:-165px;border:52px solid rgba(255,255,255,.17)}
+.sa-today-electronic{background:linear-gradient(145deg,#082f42,#1687a4 58%,#d38996);color:#fff}
+.sa-today-acoustic{background:linear-gradient(145deg,#fff8ef,#decabc 60%,#bc8066)}
+
+.sa-today-mantis{
+  background:linear-gradient(145deg,#101b14,#35533a 58%,#8a5935);
+  color:#fff
+}
+.sa-today-mantis .sa-kicker{color:var(--sa-acid)}
+.sa-today-mantis .sa-btn{background:#a8cf59;color:#101511!important}
+
+.sa-today-mammals{
+  background:linear-gradient(145deg,#202336,#4f5870 55%,#d27a50);
+  color:#fff
+}
+.sa-today-mammals .sa-kicker{color:#9ed7de}
+.sa-today-mammals .sa-btn{background:#f0b28f;color:#17131c!important}
+
+
+.sa-today-card h3{position:relative;z-index:1;font-size:clamp(2.1rem,4vw,3.9rem);line-height:.95;margin:0}
+.sa-today-card p{position:relative;z-index:1;line-height:1.75;max-width:520px}
+.sa-today-card .sa-btn{position:relative;z-index:1;align-self:flex-start}
+
+/* CLOSING */
+.sa-closing{position:relative;overflow:hidden;background:var(--sa-cyan);border-top:1px solid var(--sa-ink);padding:clamp(76px,9vw,118px) 0}
+.sa-closing:after{content:'';position:absolute;width:440px;aspect-ratio:1;right:-100px;bottom:-285px;border:72px solid rgba(213,92,134,.34);border-radius:50%}
+.sa-closing-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:end}
+.sa-closing h2{font-size:clamp(3rem,7vw,7rem);line-height:.87;margin:0}
+.sa-closing p{font-size:1.1rem;line-height:1.72;margin:0 0 24px;max-width:520px}
+
+@media(max-width:980px){
+  .sa-hero{min-height:auto}
+  .sa-hero-grid,.sa-path-intro,.sa-quote-grid,.sa-closing-grid{grid-template-columns:1fr}
+  .sa-portrait-wrap{margin:auto;max-width:520px}
+  .sa-path-grid,.sa-today-grid{grid-template-columns:1fr}
+  .sa-section-head{display:block}
+  .sa-timeline-item{grid-template-columns:1fr}
+  .sa-timeline-content{grid-template-columns:1fr}
+  .sa-influence-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .sa-hero-copy{padding-top:100px}
+  .sa-shell{width:min(100% - 24px,1240px)}
+  .sa-hero-grid{padding:64px 0 76px}
+  .sa-hero-copy h1{font-size:clamp(3.2rem,17vw,5.4rem)}
+  .sa-path-card{min-height:450px}
+  .sa-timeline-year{font-size:2.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sa-marquee-track{animation:none}
+  .sa-reveal{opacity:1;transform:none}
+  #spc-about-page *{transition-duration:.01ms!important}
+}
+</style>
+
+<div id="spc-about-page">
+  <section class="sa-hero" aria-labelledby="sa-about-title">
+    <div class="sa-shell sa-hero-grid">
+      <div class="sa-hero-copy sa-reveal">
+        <span class="sa-kicker">About Seth Peter Clark</span>
+        <h1 id="sa-about-title" class="sa-display">My journey.<span>Two paths.</span></h1>
+        <p>My musical life has always moved along two distinct yet deeply entangled routes: the intimate storytelling of acoustic fingerstyle guitar and the experimental frontier of electronic sound, synthesis, and imagined worlds. Those paths now unfold across four albums, each exploring a different scale, method, collaboration, and state of attention.</p>
+        <div class="sa-actions">
+          <a class="sa-btn sa-btn-cyan" href="/albums">Explore the music →</a>
+          <a class="sa-btn sa-btn-outline" href="/gallery">View the visual work</a>
+        </div>
+      </div>
+
+      <div class="sa-portrait-wrap sa-reveal">
+        <div class="sa-portrait-frame">
+          <img class="sa-portrait" src="/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg" alt="Seth Peter Clark">
+        </div>
+        <div class="sa-portrait-note">Composer · guitarist · electronic musician · teacher · lifelong explorer of sound</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sa-marquee" aria-hidden="true">
+    <div class="sa-marquee-track">
+      <span>Classical foundations</span><span>Fingerstyle guitar</span><span>Alternate tunings</span><span>Algorithmic composition</span><span>Direct digital synthesis</span><span>Science-fiction percussion orchestra</span>
+      <span>Classical foundations</span><span>Fingerstyle guitar</span><span>Alternate tunings</span><span>Algorithmic composition</span><span>Direct digital synthesis</span><span>Science-fiction percussion orchestra</span>
+    </div>
+  </div>
+
+  <section class="sa-section sa-paths">
+    <div class="sa-shell">
+      <div class="sa-path-intro">
+        <div class="sa-reveal">
+          <span class="sa-kicker" style="color:var(--sa-violet)">The central idea</span>
+          <h2 class="sa-display">One imagination, expressed through two paths and four albums.</h2>
+        </div>
+        <div class="sa-path-intro-copy sa-reveal">
+          <p>From the wood and steel of an acoustic guitar to the limitless possibilities of a digital synthesis system, the goal has remained the same: to discover how sound can hold a memory, portray a relationship, build a landscape, or bring an impossible scene to life.</p>
+          <p>These paths do not compete with one another. They inform each other. The discipline of counterpoint shapes the electronic work, while the freedom of sound design keeps the musical palette open to surprise. Promethean Conception expands into large electronic architectures, Mantis narrows the focus into trance and Mutation Synthesis, and Electronica For Mammals opens the work into collaboration, electronic percussion orchestra, and multi-timbral synthesized soundscapes.</p>
+        </div>
+      </div>
+
+      <div class="sa-path-grid">
+        <article class="sa-path-card sa-path-acoustic sa-reveal">
+          <div class="sa-path-content">
+            <div class="sa-path-index">01</div>
+            <h3 class="sa-serif">The acoustic path</h3>
+            <p>Solo fingerstyle guitar, alternate tunings, open strings, melody, harmony, counterpoint, and music built from the distinct energy of personal relationships.</p>
+            <a href="/albums/all-new-good-songs-for-guitar">Explore All New Good Songs for Guitar →</a>
+          </div>
+        </article>
+
+        <article class="sa-path-card sa-path-electronic sa-reveal">
+          <div class="sa-path-content">
+            <div class="sa-path-index">02</div>
+            <h3 class="sa-display">The electronic path</h3>
+            <p>Keyboard composition, algorithmic systems, Direct Digital Synthesis, Mutation Synthesis, tape manipulation, granular sound, and percussion orchestras written for imagined futures and altered listening states.</p>
+            <a href="/albums/promethean-conception">Explore Promethean Conception →</a><br><a href="/albums/mantis">Explore Mantis →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section sa-timeline" aria-labelledby="sa-timeline-title">
+    <div class="sa-shell">
+      <div class="sa-section-head sa-reveal">
+        <div>
+          <span class="sa-kicker" style="color:var(--sa-cyan)">The journey</span>
+          <h2 id="sa-timeline-title" class="sa-display">A life spent following sound wherever it leads.</h2>
+        </div>
+        <p>The route from classical guitar lessons to science-fiction percussion orchestras was never straight—and that is precisely what made it useful.</p>
+      </div>
+
+      <div class="sa-timeline-list">
+        <article class="sa-timeline-item sa-reveal">
+          <div class="sa-timeline-year">Early years</div>
+          <div class="sa-timeline-content">
+            <h3 class="sa-display">Foundations and eclectic roots</h3>
+            <p>My musical journey began with classical guitar lessons as a Beatles-obsessed twelve-year-old in upstate New York. I was lucky enough to have Frederic Crislip as my classical guitar teacher. He was truly the first person who set me on an unwavering musical path and prepared me very well at a young age to play fingerstyle guitar for the rest of my life. During high school, I found myself juggling three almost unrelated instruments: transcribing bass parts for jazz ensemble, hauling a bass drum through summer parades, and navigating the cold, unforgiving tuba in concert band. Those experiences created an appetite that moved freely from 1960s psychedelic rock and jazz to avant-garde experimentation. Not insignificantly, Mr. Crislip did everyting he could to talk me out of the Tuba... </p>
+          </div>
+        </article>
+
+        <article class="sa-timeline-item sa-reveal">
+          <div class="sa-timeline-year">1986</div>
+          <div class="sa-timeline-content">
+            <h3 class="sa-serif">The acoustic revelation</h3>
+            <p>The turning point happened by chance on Halloween in 1986. After a disastrous plumbing accident nearly derailed the evening, my friends and I made it to a Hot Tuna concert in New Jersey. Watching Jorma Kaukonen perform original fingerstyle compositions revealed how my classical training could become a language for writing my own music. Later, in San Francisco, longtime friend and mentor Grant Miller helped refine that language through alternate tunings, melody, harmony, and counterpoint.</p>
+          </div>
+        </article>
+
+        <article class="sa-timeline-item sa-reveal">
+          <div class="sa-timeline-year">SUNY Albany</div>
+          <div class="sa-timeline-content">
+            <h3 class="sa-display">The electronic frontier</h3>
+            <p>Running parallel to the acoustic work was a lifelong dedication to electronic instruments and systems. I studied under electronic music pioneer Joel Chadabe, learning algorithmic composition and pattern-recognition systems that functioned as early forms of musical artificial intelligence. I later worked for his company, Intelligent Music, helping commercialize sequencing software such as M and Realtime.</p>
+          </div>
+        </article>
+
+        <article class="sa-timeline-item sa-reveal">
+          <div class="sa-timeline-year">Mills College</div>
+          <div class="sa-timeline-content">
+            <h3 class="sa-display">Sound as raw material</h3>
+            <p>
+Seeking to push further, I studied for two years at the Mills College Center For Contemporary Music. There, I earned an MFA in Electronic Music and Recording Media. Studying with Alvin Curran and Maryanne Amacher deepened my interest in radical sound design, improvisation, recording technology, phase vocoding, graphic composition, and the transformation of everyday sounds into new musical timbres.</p>
+          </div>
+        </article>
+
+        <article class="sa-timeline-item sa-reveal">
+          <div class="sa-timeline-year">Today</div>
+          <div class="sa-timeline-content">
+            <h3 class="sa-display">Synthesizing two worlds</h3>
+            <p>Today, my electronic work follows several broad avenues: traditional keyboard music, Direct Digital Synthesis, Mutation Synthesis, granular and transformed sound, and what I call Science Fiction Percussion Orchestra. The latter joins my marching-band past to my love of speculative storytelling, using detuned and non-Western percussion to score scenarios such as an army of giant trees marching on Washington. Mantis brings these experiments into a concentrated fifteen-part sound collage designed for close listening and trance-like focus. The acoustic work remains equally personal, shaped by the unique emotional frequency of each person or animal who inspires a piece.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section sa-influences">
+    <div class="sa-shell">
+      <div class="sa-section-head sa-reveal">
+        <div>
+          <span class="sa-kicker" style="color:var(--sa-pink)">The working vocabulary</span>
+          <h2 class="sa-display">Discipline, accident, curiosity.</h2>
+        </div>
+        <p>The work grows from formal technique, unlikely encounters, and the willingness to follow a sound before knowing where it will end.</p>
+      </div>
+
+      <div class="sa-influence-grid">
+        <article class="sa-influence sa-influence-one sa-reveal">
+          <h3 class="sa-serif">Technique</h3>
+          <p>Classical guitar, alternate tunings, counterpoint, jazz harmony, keyboard composition, and a long practice of learning what the hands can make possible.</p>
+        </article>
+        <article class="sa-influence sa-influence-two sa-reveal">
+          <h3 class="sa-display">Systems</h3>
+          <p>Algorithmic composition, Mutation Synthesis, granular sound, synthesis engines, phase vocoders, tape machines, software instruments, found sound, and recording studios used as instruments.</p>
+        </article>
+        <article class="sa-influence sa-influence-three sa-reveal">
+          <h3 class="sa-display">Imagination</h3>
+          <p>Science fiction, giant insects, walking forests, impossible landscapes, family stories, friendships, animals, dreams, trance states, and the emotional charge of memory.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section sa-quote">
+    <div class="sa-shell sa-quote-grid">
+      <div class="sa-quote-image sa-reveal">
+        <img src="/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork">
+      </div>
+      <div class="sa-reveal">
+        <blockquote>“Whether through the intricate wood and steel of an acoustic guitar or the limitless possibilities of digital synthesis, I continue to run, stroll, skip, and explore.”</blockquote>
+        <cite>Seth Peter Clark</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-section sa-today">
+    <div class="sa-shell">
+      <div class="sa-section-head sa-reveal">
+        <div>
+          <span class="sa-kicker" style="color:var(--sa-violet)">The work today</span>
+          <h2 class="sa-display">Four albums, with one still unfolding.</h2>
+        </div>
+        <p>The current catalog offers four entry points into the same creative life: intimate acoustic composition, expansive electronic architecture, concentrated altered-state listening, and a collaborative pre-release built from electronic percussion orchestra and multi-timbral synthesized soundscapes.</p>
+      </div>
+
+      <div class="sa-today-grid">
+        <article class="sa-today-card sa-today-acoustic sa-reveal">
+          <div>
+            <span class="sa-kicker">Fingerstyle collection</span>
+            <h3 class="sa-serif">All New Good Songs for Guitar</h3>
+            <p>Fourteen solo steel-string compositions inspired by family, friendship, animals, memory, separation, and return.</p>
+          </div>
+          <a class="sa-btn sa-btn-dark" href="/albums/all-new-good-songs-for-guitar">Open the songbook →</a>
+        </article>
+
+        <article class="sa-today-card sa-today-electronic sa-reveal">
+          <div>
+            <span class="sa-kicker" style="color:var(--sa-cyan)">Electronic collection</span>
+            <h3 class="sa-display">Promethean Conception</h3>
+            <p>Twenty-three works spanning solo keyboard, Direct Digital Synthesis, found-sound transformation, and Electronic Percussion Orchestra.</p>
+          </div>
+          <a class="sa-btn sa-btn-cyan" href="/albums/promethean-conception">Enter the sound world →</a>
+        </article>
+
+        <article class="sa-today-card sa-today-mantis sa-reveal">
+          <div>
+            <span class="sa-kicker">Experimental electronic collection</span>
+            <h3 class="sa-display">Mantis</h3>
+            <p>A fifteen-part sound collage designed for close listening and trance states, centered on Mutation Synthesis, composite waveforms, transformed timbres, and the memory of Patty Liu.</p>
+          </div>
+          <a class="sa-btn" href="/albums/mantis">Enter the altered state →</a>
+        </article>
+
+        <article class="sa-today-card sa-today-mammals sa-reveal">
+          <div>
+            <span class="sa-kicker">Coming soon / pre-release</span>
+            <h3 class="sa-display">Electronica For Mammals</h3>
+            <p>A collaborative album by Seth Clark, Hugo Keith, and Grant Miller featuring electronic percussion orchestra, multi-timbral synthesized soundscapes, and four currently available preview tracks.</p>
+          </div>
+          <a class="sa-btn" href="/albums/electronica-for-mammals">Hear the pre-release →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-closing">
+    <div class="sa-shell sa-closing-grid">
+      <h2 class="sa-display sa-reveal">The path is the work.</h2>
+      <div class="sa-reveal">
+        <p>Explore the four album worlds, including the evolving Electronica For Mammals pre-release, along with their stories, videos, technical notes, and visual work.</p>
+        <div class="sa-actions">
+          <a class="sa-btn sa-btn-dark" href="/albums">Browse the albums →</a>
+          <a class="sa-btn sa-btn-outline" href="/gallery">Visit the gallery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const page=document.getElementById('spc-about-page');
+  if(!page) return;
+  const items=page.querySelectorAll('.sa-reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(item=>item.classList.add('is-visible'));
+    return;
+  }
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -45px'});
+  items.forEach(item=>observer.observe(item));
+})();
+</script>

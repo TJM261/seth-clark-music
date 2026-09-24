@@ -1,0 +1,1238 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+#pc-album-page {
+  --pc-ink:#071d2d;
+  --pc-deep:#0a3245;
+  --pc-blue:#087fa2;
+  --pc-cyan:#16b8d7;
+  --pc-rose:#c67886;
+  --pc-pink:#e6a0aa;
+  --pc-blush:#f1ccd1;
+  --pc-paper:#f8e9e9;
+  --pc-white:#fffafa;
+  --pc-shadow:0 24px 70px rgba(3,27,43,.24);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 10% 2%,rgba(22,184,215,.28),transparent 27rem),
+    radial-gradient(circle at 92% 13%,rgba(230,160,170,.4),transparent 31rem),
+    linear-gradient(145deg,#071d2d 0%,#0a4155 45%,#bc7180 100%);
+  color:var(--pc-white);
+  font-family:'DM Sans',sans-serif;
+  padding:clamp(24px,4vw,62px) 18px 72px;
+}
+#pc-album-page *{box-sizing:border-box}
+#pc-album-page:before,#pc-album-page:after{content:'';position:absolute;pointer-events:none;z-index:-1;filter:blur(1px)}
+#pc-album-page:before{width:68vw;height:68vw;left:-32vw;top:24rem;border:1px solid rgba(255,255,255,.14);border-radius:43% 57% 62% 38%;transform:rotate(25deg);box-shadow:0 0 0 54px rgba(21,184,215,.055),0 0 0 108px rgba(230,160,170,.05)}
+#pc-album-page:after{width:44vw;height:44vw;right:-18vw;bottom:8rem;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 18px,rgba(255,255,255,.05) 19px 21px)}
+.pc-shell{width:min(1240px,100%);margin:auto}
+.pc-hero{display:grid;grid-template-columns:minmax(280px,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:center;padding:18px 0 62px}
+.pc-art-wrap{position:relative;max-width:560px}
+.pc-art-wrap:before{content:'';position:absolute;inset:-18px 18px 18px -18px;border:1px solid rgba(255,255,255,.28);border-radius:34px;transform:rotate(-2deg)}
+.pc-art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;box-shadow:var(--pc-shadow);position:relative}
+.pc-art-badge{position:absolute;right:-18px;bottom:26px;background:rgba(7,29,45,.9);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.28);padding:12px 18px;border-radius:999px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pc-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;font-size:.78rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--pc-blush)}
+.pc-kicker:before{content:'';width:42px;height:2px;background:var(--pc-cyan)}
+.pc-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(3rem,7vw,7rem);line-height:.86;letter-spacing:-.075em;margin:0 0 24px;max-width:820px;text-wrap:balance}
+.pc-hero h1 span{display:block;color:var(--pc-pink);font-weight:500}
+.pc-lede{font-size:clamp(1rem,1.45vw,1.24rem);line-height:1.72;color:rgba(255,250,250,.86);max-width:760px;margin:0 0 28px}
+.pc-actions{display:flex;flex-wrap:wrap;gap:12px}
+.pc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 21px;border-radius:999px;text-decoration:none;font-weight:700;transition:.25s ease;border:1px solid transparent}
+.pc-btn-primary{background:var(--pc-cyan);color:var(--pc-ink)}
+.pc-btn-primary:hover{transform:translateY(-2px);background:#49d3e8;color:var(--pc-ink)}
+.pc-btn-secondary{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.pc-btn-secondary:hover{background:rgba(255,255,255,.14);color:#fff}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;max-width:650px}
+.pc-stat{padding:17px 18px;background:rgba(6,34,49,.45)}
+.pc-stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--pc-pink)}
+.pc-stat span{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.68)}
+
+.pc-story{
+  margin:0 0 62px;
+  padding:clamp(24px,4vw,50px);
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(6,34,49,.44));
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:28px;
+  box-shadow:0 20px 54px rgba(0,0,0,.16);
+  backdrop-filter:blur(12px)
+}
+.pc-story-head{display:grid;grid-template-columns:.76fr 1.24fr;gap:30px;align-items:start}
+.pc-story h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.1rem,4.5vw,4.7rem);
+  line-height:.94;
+  letter-spacing:-.055em;
+  margin:0;
+  color:var(--pc-pink)
+}
+.pc-story-intro{font-size:1.35rem;line-height:1.68;margin:0;color:rgba(255,255,255,.88)}
+.pc-story-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:24px;
+  min-height:48px;
+  padding:0 20px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  background:var(--pc-cyan);
+  color:var(--pc-ink);
+  font:700 .92rem 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:transform .25s ease,background .25s ease
+}
+.pc-story-toggle:hover,.pc-story-toggle:focus-visible{
+  transform:translateY(-2px);
+  background:#49d3e8;
+  outline:none
+}
+.pc-story-toggle .pc-toggle-icon{font-size:1.2rem;line-height:1;transition:transform .25s ease}
+.pc-story-toggle[aria-expanded="true"] .pc-toggle-icon{transform:rotate(45deg)}
+.pc-story-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  margin-top:0;
+  transition:grid-template-rows .42s ease,opacity .3s ease,margin-top .42s ease
+}
+.pc-story-panel.is-open{grid-template-rows:1fr;opacity:1;margin-top:34px}
+.pc-story-panel-inner{min-height:0;overflow:hidden}
+.pc-story-body{columns:2;column-gap:42px}
+.pc-story-body p{break-inside:avoid;margin:0 0 1.15em;line-height:1.72;color:rgba(255,255,255,.84)}
+.pc-story-list{
+  break-inside:avoid;
+  margin:0 0 1.35em;
+  padding:18px 20px 18px 38px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;
+  background:rgba(5,28,42,.34);
+  color:rgba(255,255,255,.86)
+}
+.pc-story-list li{margin:.45em 0;line-height:1.55}
+
+.pc-track-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:0 0 24px}
+.pc-track-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4vw,4rem);letter-spacing:-.05em;margin:0}
+.pc-track-head p{margin:0;max-width:460px;color:rgba(255,255,255,.72);line-height:1.6}
+.pc-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.pc-search{width:100%;border:1px solid rgba(255,255,255,.22);background:rgba(6,31,47,.58);color:white;border-radius:999px;padding:14px 20px;outline:none;font:inherit}
+.pc-search::placeholder{color:rgba(255,255,255,.55)}
+.pc-search:focus{border-color:var(--pc-cyan);box-shadow:0 0 0 4px rgba(22,184,215,.14)}
+.pc-count{white-space:nowrap;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pc-blush)}
+.pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc-card{position:relative;border:1px solid rgba(255,255,255,.18);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(5,28,42,.72));box-shadow:0 14px 35px rgba(0,0,0,.16);cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;color:white;text-align:left;padding:0;font:inherit}
+.pc-card:hover,.pc-card:focus-visible{transform:translateY(-7px);border-color:var(--pc-cyan);box-shadow:0 22px 44px rgba(0,0,0,.28);outline:none}
+.pc-thumb{aspect-ratio:16/9;overflow:hidden;background:#04131d;position:relative}
+.pc-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s ease}
+.pc-card:hover .pc-thumb img{transform:scale(1.06);filter:saturate(1.18)}
+.pc-play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(7,29,45,.82);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px);font-size:1rem}
+.pc-card-copy{padding:17px 17px 19px}
+.pc-number{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pc-pink);margin-bottom:7px}
+.pc-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.28;margin:0;color:white}
+.pc-empty{display:none;grid-column:1/-1;padding:38px;text-align:center;border:1px dashed rgba(255,255,255,.28);border-radius:20px;color:rgba(255,255,255,.75)}
+.pc-modal{display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(2,15,25,.92);backdrop-filter:blur(12px);padding:170px clamp(18px,4vw,54px) 40px;overflow-y:auto;box-sizing:border-box}
+.pc-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.pc-dialog{width:min(1050px,100%);max-height:calc(100vh - 210px);overflow:auto;background:linear-gradient(145deg,#072536,#0c4355 48%,#9f5e6b);border:1px solid rgba(255,255,255,.25);border-radius:28px;box-shadow:0 35px 110px rgba(0,0,0,.56);position:relative;color:#fff;scrollbar-color:var(--pc-cyan) var(--pc-ink)}
+.pc-close{position:sticky;top:14px;float:right;margin:14px 14px -58px 0;z-index:3;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(4,23,34,.82);color:white;font-size:1.6rem;cursor:pointer}
+.pc-video{aspect-ratio:16/9;background:#000;border-radius:28px 28px 0 0;overflow:hidden}
+.pc-video iframe{width:100%;height:100%;border:0;display:block}
+
+.pc-share-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px clamp(24px,4vw,48px);
+  background:rgba(3,24,37,.58);
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.16)
+}
+.pc-share-label{
+  margin-right:auto;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--pc-blush);
+  white-space:nowrap
+}
+.pc-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pc-share-link,.pc-share-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 13px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  color:#fff;
+  text-decoration:none;
+  font:700 .78rem 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease
+}
+.pc-share-link:hover,.pc-share-button:hover,
+.pc-share-link:focus-visible,.pc-share-button:focus-visible{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.14);
+  border-color:var(--pc-cyan);
+  color:#fff;
+  outline:none
+}
+.pc-share-button.pc-share-primary{
+  background:var(--pc-cyan);
+  border-color:var(--pc-cyan);
+  color:var(--pc-ink)
+}
+.pc-share-button.pc-share-primary:hover,
+.pc-share-button.pc-share-primary:focus-visible{
+  background:#49d3e8;
+  color:var(--pc-ink)
+}
+@media(max-width:620px){
+  .pc-share-row{align-items:flex-start}
+  .pc-share-label{width:100%;margin-right:0}
+  .pc-share-actions{width:100%}
+  .pc-share-link,.pc-share-button{flex:1 1 auto}
+}
+
+.pc-info{padding:clamp(24px,4vw,48px)}
+.pc-info h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3.5rem);letter-spacing:-.045em;line-height:1.05;margin:0 60px 22px 0}
+.pc-desc{white-space:pre-wrap;line-height:1.72;color:rgba(255,255,255,.88);font-size:.98rem}
+.pc-tags{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);color:var(--pc-blush);font-size:.84rem;line-height:1.65}
+.pc-watch{display:inline-flex;margin-top:20px;color:var(--pc-ink);background:var(--pc-cyan);padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+@media(max-width:1040px){.pc-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.pc-hero{grid-template-columns:1fr}.pc-art-wrap{max-width:620px}.pc-story-head{grid-template-columns:1fr}.pc-story-body{columns:1}.pc-track-head{align-items:start;flex-direction:column}.pc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){#pc-album-page{padding-inline:12px}.pc-grid{grid-template-columns:1fr}.pc-stats{grid-template-columns:1fr}.pc-stat{padding:12px 16px}.pc-toolbar{align-items:stretch;flex-direction:column}.pc-modal{padding:120px 12px 28px}.pc-dialog{max-height:calc(100vh - 148px);border-radius:20px}.pc-video{border-radius:20px 20px 0 0}}
+@media(prefers-reduced-motion:reduce){#pc-album-page *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div id="pc-album-page">
+  <div class="pc-shell">
+    <section class="pc-hero" aria-labelledby="pc-title">
+      <div class="pc-art-wrap">
+        <img class="pc-art" src="/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg" alt="Promethean Conception album artwork">
+        <span class="pc-art-badge">Debut electronica collection</span>
+      </div>
+      <div>
+        <p class="pc-kicker">Seth Peter Clark · Electronic Works</p>
+        <h1 id="pc-title">Promethean <span>Conception</span></h1>
+        <p class="pc-lede">Promethean Conception is the debut electronica collection by Seth Peter Clark, a symphonically structured exploration of three distinct compositional styles: solo keyboard, the Electronic Percussion Orchestra, and avant-garde experimentation via Direct Digital Synthesis. Originally released under the title <em>Environmentalism Into the Nineties: The Ents March on Washington</em>, the album functions as a grand architectural work that bridges the gap between the familiar Western musical canon and the uncharted territories of pure sound.</p>
+        <div class="pc-actions">
+          <a class="pc-btn pc-btn-primary" href="#pc-tracks">Explore the tracks ↓</a>
+          <a class="pc-btn pc-btn-secondary" href="https://www.youtube.com/playlist?list=PLTW54JkOW7iRfuTIsyfabIWnyDtbZOT0T" target="_blank" rel="noopener">Open YouTube playlist ↗</a>
+        </div>
+        <div class="pc-stats" aria-label="Album overview">
+          <div class="pc-stat"><strong>23</strong><span>featured works</span></div>
+          <div class="pc-stat"><strong>3</strong><span>compositional modes</span></div>
+          <div class="pc-stat"><strong>∞</strong><span>sonic territory</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pc-story" aria-labelledby="pc-story-title">
+      <div class="pc-story-head">
+        <h2 id="pc-story-title">A symphony of three electronic worlds.</h2>
+        <div>
+          <p class="pc-story-intro">Keyboard composition, Electronic Percussion Orchestra, and Direct Digital Synthesis unfold as connected movements—moving from recognizable musical forms into strange, cinematic territories of rhythm, timbre, and pure sound.</p>
+          <button class="pc-story-toggle" id="pcStoryToggle" type="button" aria-expanded="false" aria-controls="pcStoryPanel">
+            <span class="pc-toggle-label">Read the full album structure</span>
+            <span class="pc-toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <div class="pc-story-panel" id="pcStoryPanel" hidden>
+        <div class="pc-story-panel-inner">
+          <div class="pc-story-body">
+            <p>PROMETHEAN CONCEPTION is the first collection of electronica by Seth Peter Clark. Formerly released as ENVIRONMENTALISM INTO THE NINETIES: THE ENTS MARCH ON WASHINGTON, this album showcases Clark’s three styles of electronic music composition. These are works for keyboard, Electronic Percussion Orchestra, and free sound experimentation with Direct Digital Synthesis.</p>
+<p>PROMETHEAN CONCEPTION is structured as a symphony. The first three pieces act as an overture displaying each of the three styles of electronic composition that Clark is known for:</p>
+<ul class="pc-story-list"><li>THE GREAT GREEN BOAT RACE — Generative Piano.</li><li>LOCUST ATTACK IN THREE PHASES — Synthesizer and percussion orchestra mashup.</li><li>MANDIBLE CHATTER — Instrumental sounds transmogrified by Direct Digital Synthesis and Ring Modulation.</li></ul>
+<p>The fourth piece, WALTZ FOR THE CRADLE OF TIME, is an offbeat take on a classical piano waltz. This music returns us to the familiar territory of the Western musical canon.</p>
+<p>The fifth piece, HEARD FROM AFAR—Electronic Percussion Orchestra marching music for giant marching warrior trees—prefigures the deep immersion into Clark’s strange world of Electronic Percussion Orchestra music that is to come.</p>
+<p>Several of the following pieces display the different personalities of standard keyboard music. These range from classical to jazz to contemporary keyboard synthesizer music:</p>
+<ul class="pc-story-list"><li>6. MODAL WALTZ — Classical piano.</li><li>7. CHARLIE BROWN, SUPERMAN — Jazz piano.</li><li>8. SAN FRANCISCO 2/21/91 — Keyboard synthesizer.</li><li>9. BETH AND MY BLOODY HEAD — Keyboard synthesizer.</li><li>10. BLUE LIGHT — Keyboard synthesizer.</li><li>11. THE OPEN WINDOW — Electronic Percussion Orchestra utilizing pitched percussion sounds.</li></ul>
+<p>The next section explores Clark’s free-floating work with pure sound, a world where electronic sound synthesis escapes the bounds of standard Western music theory and notation. This is music where timbre, not melody, is the main subject of the piece. Sounds are created directly with synthesis tools, or everyday found sounds are transmogrified by software into sublime timbres. In this way, new sonic and musical possibilities are discovered:</p>
+<ul class="pc-story-list"><li>12. BORIS KARLOFF VS NJ — Direct Digital Synthesis.</li><li>13. KRYPTONITE FLIES THROUGH THE OZONE — Direct Digital Synthesis and twenty-four-track tape manipulation.</li><li>14. THERE WAS A LOUD AND PAINFUL RINGING IN HIS EARS THAT SEEMED LIKE SOME PART OF HIS PURPOSEFULNESS — Phase Vocoder transmogrification of Jew’s Harp samples and graphically scored Direct Digital Synthesis.</li></ul>
+<p>RED LIGHT recapitulates the keyboard theme and provides a grounding calm before the Electronic Percussion Orchestra section.</p>
+<p>The third main section takes a deep dive into the strange and foreign world of Seth Peter Clark’s Electronic Percussion Orchestra music. Clark utilizes detuned pitched percussion to manifest narrative science-fiction scenarios and bring them to life:</p>
+<ul class="pc-story-list"><li>16. OAKLAND GAMELAN EXPERIMENTS — Written with samples from the Mills College Gamelan Orchestra; this includes sketches of melody from WALTZ FOR THE CRADLE OF TIME.</li><li>17. THE APPROACHING FOREST OF THE DAWN — Electronic Percussion Orchestra marching music for giant marching warrior trees.</li><li>18. THE ENTS MARCHING SONG — Electronic Percussion Orchestra marching music for giant marching warrior trees; main theme.</li></ul>
+<p>The album ends with five pieces that recapitulate each of the three themes expressed by the different compositional styles:</p>
+<ul class="pc-story-list"><li>19. GUESSWHAT? — Keyboard and Electronic Percussion Orchestra mashup.</li><li>20. THE LEAPING — Electronic Percussion Orchestra and Direct Digital Synthesis mashup.</li><li>21. YOU ARE A SPINNING CAROUSEL OF LIGHT — Solo electronic keyboard.</li><li>22. SWEET THURSDAY — Solo electronic piano improvisation.</li><li>23. There Were Bees Everywhere In The Room — 2026 Remix — 2026 REMIX — A newly presented version of the Direct Digital Synthesis, Phase Vocoder, and convolution-based final movement.</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pc-tracks" aria-labelledby="pc-tracks-title">
+      <div class="pc-track-head">
+        <h2 id="pc-tracks-title">Enter the sound world.</h2>
+        <p>Select a work to watch the official video and read the full story, technical notes, credits, and tags without leaving the page.</p>
+      </div>
+      <div class="pc-toolbar">
+        <input class="pc-search" id="pcSearch" type="search" placeholder="Search the collection…" aria-label="Search tracks">
+        <span class="pc-count" id="pcCount">23 works</span>
+      </div>
+      <div class="pc-grid" id="pcGrid"></div>
+      <div class="pc-empty" id="pcEmpty">No tracks match that search.</div>
+    </section>
+  </div>
+
+  <div class="pc-modal" id="pcModal" aria-hidden="true">
+    <div class="pc-dialog" role="dialog" aria-modal="true" aria-labelledby="pcModalTitle">
+      <button class="pc-close" type="button" aria-label="Close video">×</button>
+      <div class="pc-video"><iframe id="pcFrame" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="pc-share-row" aria-label="Share this composition">
+        <span class="pc-share-label">Share this composition</span>
+        <div class="pc-share-actions">
+          <a class="pc-share-link" id="pcShareFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="pc-share-link" id="pcShareX" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="pc-share-link" id="pcShareBluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a class="pc-share-link" id="pcShareEmail" href="#">Email</a>
+          <button class="pc-share-button" id="pcShareCopy" type="button">Copy Link</button>
+          <button class="pc-share-button pc-share-primary" id="pcShareNative" type="button">Share</button>
+        </div>
+      </div>
+      <div class="pc-info">
+        <h3 id="pcModalTitle"></h3>
+        <div class="pc-desc" id="pcDesc"></div>
+        <div class="pc-tags" id="pcTags"></div>
+        <a class="pc-watch" id="pcWatch" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const pcVideos = [
+      { 
+        id: 'kpDNSb25uKo',
+        title: '1. The Great Green Boat Race',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+THE GREAT GREEN BOAT RACE
+
+THE GREAT GREEN BOAT RACE is an experiment with Joel Chadabe’s software package M. 
+This piece is from my middle period using M, and was written in 1992 or 1993.
+
+Joel was my undergrad music mentor.   He was convinced that I was capable of composing electronic music long before I was. 
+
+Joel was a pioneer in uses of very early Artificial Intelligence in music composition. M was the first major piece of software released by his company INTELLIGENT MUSIC, a company that both Susie Reusswig and I worked with for about two years as we finished college.  
+
+M was really quite beautiful in its simplicity.  
+
+The notes that the composer wanted in a piece - say, the notes of a C Major scale from Middle C to an octave above Middle C - were input with the notes falling in the distinct order desired by the composer.  
+
+Each note progression of a distinct order was treated as a discreet number set.  
+
+Each note pattern/number set was then subjected to pattern learning, pattern recognition, and stochastic pattern reproduction.  
+
+(STOCHASTIC Is a big word meaning that the reproduced patterns hovered somewhere between 100% exact pattern repetition, and 100% random note repetition.  “Stochastic” really means:  The introduction of chance elements based on weighted probabilities.  M had all sorts of ways to introduce clever quasi-random elements into the note patterns of the composition.)
+
+I had written several electronic pieces, and even a couple of fingerstyle guitar pieces, by the time I started jamming with M on what would become THE GREAT GREEN BOAT RACE.  This is a pretty sophisticated M jam.  This was still during my early obsession to write for solo piano.  
+
+First, I wrote the left hand figure.  It plays in full, solo, at the beginning of the piece.  After the solo left hand part, M alters the figure stochastically throughout the piece.
+
+I then wrote the first 8 bars of the melody, and in similar stochastic fashion M is riffing on that melody for the rest of the piece.  My job was to change chords and musical keys on the fly, while M was doing it's thing and being recorded live as it played through the changes and possibilities.
+
+This piece was written either right after or right before my matriculation to Mills College.  I therefore had a much more sophisticated synthesis situation than when I wrote ADIRONDACK SNOWFALL, which is based on an early idea that I had while playing with M.  ADIRONDACK SNOWFALL, over a period of years, morphed into the series of ideas that became THE GREAT GREEN BOAT RACE.
+
+Where did the title come from?  Well, I feel like I got what I was after with this piece.  I wanted speed, and a sense of constant motion.  When I listen to this music, my head sees boats race.  Lots of boats (hence the word GREAT).  The image has a greenish hue in my mind's eye. The boat race appears to be taking place on a river in a dark green forest.   (And GREEN also has a nice alliteration with GREAT.). So that's the title.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Pretty, #Wakeman, #Focus, #Ethereal, #Ambient, #Trippy, #Solo Piano, #Keith Jarret, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'fi_JBFV7tn0',
+        title: '2. Locust Attack In Three Phases',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+On February 20, 1991, Grant Miller and I went to a music store on Van Ness Avenue called SPITZER’S that specialized in keyboards.  This store is long gone now, but they certainly changed my life. At that point I was applying to the Mills College Center For Contemporary Music for an MFA in electronic music. I may even have received my acceptance letter around that time.
+
+At any rate, I was conscious that I needed to slip away from composing works for MIDI using just preset sounds.  I needed to begin to work with the fundamentals of sound synthesis.  Grant was encouraging me in this mission by acting as my own Personal Trainer for music.  He was introducing me to all sorts of new music, from Punk to Classical to Film Scores, from solo Fingerstyle Guitar to Rock to Electronica.
+
+And Grant helped me pick out a very nice synthesizer.  
+
+The KORG WAVESTATION was a new model that season, featuring Advanced Vector Synthesis and Wave Sequencing.  This was a very complicated machine, and it even featured a joystick reminiscent of video game technology.
+
+The WAVESTATION does quite a bit of heavy lifting on LOCUST ATTACK IN THREE PHASES, which is otherwise a collage piece.  
+
+LOCUST ATTACK BEGINS with a portion of the piece BREACHING, writen by Grant Miller and myself.  
+
+The middle section is taken from a longer piece entitled DOWN UNDER WITH THE BLUE DOGS OF THE MOON, which is the first electronic piece that I debuted at Mills College, during the Fall 1992 Composer's Forum Concert.  I no longer have a recording of DOWN UNDER, so that piece has been lost to time, other than the middle section featured here.
+
+LOCUST ATTACK closes with the chaotic drum/pitch bend freakout from the end of THE LEAPING.  
+
+These three successive segments of other pieces are overlain with WAVESTATION sounds of otherworldly voices, many of them menacing throughout.  These are voices, but not human voices. 
+
+The WAVESTATION component of LOCUST ATTACK features synthesized sounds that I created from scratch using Wave Sequencing and Vector Synthesis.  Vector synthesis is a process of building complex sounds with four simple synthesized sounds added together.
+
+The player can change the complex sound in realtime by setting up each of the four sonic components as separate vectors.  You can then sweep through the vectors in turn at will -- hence the joystick.  
+
+This is almost the same concept as filter sweeps, but with the WAVESTATION you're not sweeping through different filter Cut and Boost frequencies.  Rather, you're sweeping through  timbral component building blocks of the overall complex sound.  
+
+There is a lot of that going on here.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1993, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Trippy Electronic Music, #Atmospheric, #sethclarkmusic@hotmail.com, #Focus, #Ethereal, #Ambient, #Dark, #Progressive Rock, #Gorillaz, #Radiohead, #Djrum]'
+      },
+      { 
+        id: 'g-n0R_bYjP0',
+        title: '3. Mandible Chatter',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+(Caveat:  The band MANDIBLE CHATTER makes music in several genres that makes a person's soul soar.  With this piece of mine, I'm just having silly fun with the band's name.  My piece has never made an yone's soul soar.  It is more about my obsession with the movie THEM! than anything else.  My piece is not a comment on Grant and Neville's music.  Music that you should check out on YouTube because it's terrific.)
+
+My friend Grant Miller has a band called Mandible Chatter in partnership with composer and guitarist Neville Harson.  That’s a great name for a band, in that for me the name suggests a plethora of images:
+
+1. Images of the giant ants in the great 1950’s horror film THEM! chomping people with their giant mandibles.
+
+2.  Other forms of terrifying giant insects chomping people with their giant mandibles.
+
+The repetitiveness of the above images undoubtedly has more to do with the limitations of my poor brain after being put through literally scores of viewings of THEM! Rather than the limitations of Grant and Neville’s band name.
+
+MANDIBLE CHATTER is a band that I love.  Over the course of thirty years and several albums they have explored a multitude of musical forms.  They have albums focussing on the manipulations of found sound, they have funky pop albums that make you want to dance and sing along, and everything in between.  Everything from free improvisation to tightly controlled compositions.  Mandible Chatter casts their musical nets far and wide.  Their material is brilliant.
+
+Nevertheless:  As an homage to these two fellows, I decided to create a soundscape of giant chattering mandibles.  And I was pretty crafty about it too:  The initial sounds to be processed are all samples of me playing the Jew’s Harp.  These samples are then pitch- and time-shifted with the PHASE VOCODER, and then put through a Ring Modulator.  Like FM and AM synthesis, Ring Modulation adds harmonics to the input which adhere to the pitched center of the original sound.  Ring Modulation works on the same principles as AM and FM Synthesis, but adds more tasty chaos.
+
+TRIGGER WARNING:  Listening to this will probably make you feel like you’re surrounded by giant monsters.  Proceed accordingly.
+
+This piece is for Grant and Neville.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1993, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Djrum, #Floating Points, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #John Cage, #Trippy, #Meditation, #Altered States, #Dark, #Mandible Chatter, #Fugazi, #Sci Fi Sound Effects]'
+      },
+      { 
+        id: 'FDIUtl6V9-4',
+        title: '4. Waltz For The Cradle Of Time',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+I have always wanted to write a decent piece of classical music for the piano, and so far WALTZ FOR THE CRADLE OF TIME is what I’ve come up with.
+
+This piece is written in three parts. The first showcases an original melody, rather ornate, which resolves after something like  thirty-two bars and a million and a half chords.
+
+The second part features an augmented retrograde of the first melody. An actual retrograde would involve the exact melody played backwards.  But that didn’t sound good at all, so by “augmented retrograde” I mean that I changed a bunch of notes until the backwards melody sounded better.
+
+The third part features a multi-tap delay applied to the left hand accompaniment.  Not very classical at all:  More U2 than Mozart.  This part features an EVEN MORE augmented re-capitulation of the initial melody, in that I had to take EVEN MORE notes out so that the melody and the delay don’t drown each other.
+
+Also, this is not a real Waltz, because it’s in 6/8 time, not 3/4 time.
+
+But you can still listen to it.  
+
+It’s beautiful.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 1999, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Floating Points, #Barker, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Futuristic, #Dystopian, #Terry Riley, #Trippy Electronic Music, #Atmospheric, #sethclarkmusic@hotmail.com, #Relaxation, #Meditation, #Uplifting, #Classical Piano, #Bach, #Beethoven, #Mozart, #Pretty, #Focus, #Keith Jarrett, #Ambient, #Progressive Rock, #Wakeman]'
+      },
+      { 
+        id: 'sL-36JdnVsI',
+        title: '5. Heard From Afar',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+During the late 1980’s/ early 1990’s, I developed an elaborate science fiction scenario entitled ENVIRONMENTALISM INTO THE NINETIES.  This was a series of stories with a variety of characters rising up and battling pollution and climate change. 
+
+Some of the characters were normal people, others were fantastical, mythic creatures.  I included an army of the ENTS, JRR Tolkien’s famous giant, walking trees, that are the centerpiece of the Battle of Helm’s Deep in THE LORD OF THE RINGS.
+
+The image of an army of giant trees uprooting themselves and staging a March On Washington was so fun that I decided to compose some marching band music for them.  I was in the drum corps of my high school marching band, so I decided to focus on percussion orchestra music.
+
+This marching music would sound strange, because it was written to be played by giant trees, and meant to drive the rhythm of marching roots (surely a different rhythm than a foot march.)
+
+THE ENTS MARCHING SONG is the main march theme for The Ents, as they march en masse on Washington to protest climate change.
+
+HEARD FROM AFAR is a musical treatment for the moment that the humans first hear the encroaching forest approaching them from a distance.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Terry Riley, #Trippy Electronic Music, #sethclarkmusic@hotmail.com, #Uplifting, #Dark, #Progressive Rock, #Percussion Orchestra, #Spacey, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'M1K0bfBor1o',
+        title: '6. Modal Waltz',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+MODAL WALTZ is the original melody (with accompaniment) of WALTZ FOR THE CRADLE OF TIME transposed to a minor key.
+
+This transposition is really cool and baroque, but you know what?  Still in 6/8, still not a real waltz.
+
+It’s a hell of a lot of fun in life to do things the wrong way. I think we should try to do that as often as we can.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 1999, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Acid Jazz, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Trippy Electronic Music, #Atmospheric, #John Cage, #Classical Piano, #Bach, #Beethoven, #Mozart, #sethclarkmusic@hotmail.com]'
+      },
+      { 
+        id: 'lNYguGNnLNw',
+        title: '7. Charlie Brown Superman',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+During my undergraduate years, I became fascinated with 1970’s jazz and fusion.  Weather Report, Return To Forever, Bitch’s  Brew, and of course Vince Guaraldi of PEANUTS fame.  LINUS AND LUCY, the theme to the PEANUTS TV specials that we all grew up with, may well be my all-time favorite piece of music.
+
+When I first began composing, one of my initial goals was to write some jazz-inflected, happy piano music.  Something that captured the same happy vibe as Vince Guaraldi’s stuff.
+
+The only problem was that I really had no idea how to compose music at the time.
+
+I was in my early twenties, and chomping at the bit to write my own music. I had learned about musical keys, major and minor, that sort of thing.  I had also learned basic note values, like quarter note, eight note, sixteenth note.
+
+It seemed to me that Guaraldi’s music was relatively fast, so I assumed (quite wrongly) that his pieces must be collections of sixteenth notes.  JUST sixteenth notes. ONLY sixteenth notes. Nothing else.
+
+I figured that I would use the key of E, as I had learned the chords to the Grateful Dead song ST STEPHEN, and that song is in the key of E.
+
+In other words, I set off, wrong about everything, to write a piece that is as unlike anything Vince Guaraldi had ever written, or would ever write, as it could possibly be.
+
+Somewhere along the way, I learned about tempo, and slowing the piece down from 120 BPM to 82 BPM humanized all those 16th notes. They began to sound almost laconic.
+
+And somewhere else along the line, I captured the happy, child-like vibe that I had been after the whole time.
+
+This piece was completed New Year’s Day.
+
+1991.
+
+CHARLIE BROWN SUPERMAN is the second piece that I premiered at Mills College, at the fall 1993 Composer’s Forum Concert.  (I premiered two pieces that night, the second being THERE WAS A LOUD AND PAINFUL RINGING IN HIS EARS THAT SEEMED LIKE SOME PART OF HIS PURPOSEFULNESS.  Quite a dichotomy between the two pieces.  The audience didn’t know quite what to think.  Probably they still don't.)
+
+CHARLIE BROWN SUPERMAN almost failed to premier, a situation that was rectified at the 11th hour by a friend of mine. I had arranged for the piece to be played by a brilliant pianist and fellow composer who was also studying at Mills College.  I remember her name, but I won’t mention it here.  
+
+Right before the concert I fell ill and spent five nights in the hospital. My pianist didn’t want to go ahead with the performance. She felt that due to my illness she hadn’t had the proper rehearsal time.
+
+The afternoon of the concert, my friend Mark Wyman, a fellow composition student, got wind of the fact that my performance had been cancelled. 
+
+He asked me to bring a score by his apartment.
+
+Mark was ALSO a brilliant pianist.  After just ten minutes with the score, he said “I can play this tonight,  if you want me to.”
+
+Hearing Mark play CHARLIE BROWN SUPERMAN that night was one of the finest moments of my life. . .
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1991, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Pretty, #Wakeman, #Focus, #Ambient, #Trippy, #Acid Jazz, #Solo Piano, #Vince Guaraldi, #Keith Jarrett, #Peanuts Soundtrack]'
+      },
+      { 
+        id: 'vBLomwRVIOk',
+        title: '8. San Francisco 2/21/91',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+On February 20, 1991, Grant Miller and I went to a music store on Van Ness Avenue called SPITZER’S that specialized in keyboards.  This store is long gone now, but they certainly changed my life. At that point I was applying to the Mills College Center For Contemporary Music for an MFA in electronic music. I may even have received my acceptance letter around that time.
+
+At any rate, I was conscious that I needed to slip away from composing works for MIDI using just preset sounds.  I needed to begin to work with the fundamentals of sound synthesis.  Grant was encouraging me in this mission by acting as my own Personal Trainer for music.  He was introducing me to all sorts of new music, from Punk to Classical to Film Scores, from solo Fingerstyle Guitar to Rock to Electronica.
+
+And Grant helped me pick out a very nice synthesizer.  
+
+The KORG WAVESTATION was a new model that season, featuring Advanced Vector Synthesis (still don’t know what that is) and Wave Sequencing.  This was a very complicated machine, and it even featured a joystick reminiscent of video game technology.
+
+If I was going to take the time to figure out how this thing worked, then I was going to need to call in sick.
+
+So the next day, 2/21/91, I took off a day from work, and took a stab at programming some primitive synth patches with my new toy.  People today rave about the joys of Modular Analog Synthesis, but honestly I’ve never had more fun playing with a synthesizer than I have programming the WAVESTATION. I still have one.  I should dust it off and plug it in and see what’s up.
+
+The piece 2/21/91 is the actual work product of that day.  I never re-edited or re-mixed this, but I kept going back and listening to it from time to time. Finally it became “real” enough to me to put in the catalogue of my actual compositions.  I really like this piece. It reminds me a little bit of the Theme From Beverly Hills Cop.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1991, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Pretty, #Focus, #Ethereal, #Ambient, #Dark, #Trippy, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: '8JrKTbrxGrY',
+        title: '9. Beth and My Bloody Head',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+BETH AND MY BLOODY HEAD is a piece about the aftermath of violence.
+
+After violence, one tends to move slowly. Rhythms become irregular. Sensory inputs (in this case sounds) are chaotic and at the same time muffled.  It’s hard to catch what’s happening, before whatever you’re trying to catch whisps away.
+
+Then, and far too fast, you’re trying to perceive a new confusing thing that your senses are telling you.
+
+And staggering.  After violence one tends to do quite a bit of staggering. 
+
+The rhythm of this piece is the rhythm of staggering, not really being able to find your feet under you.
+
+These are the things that I was trying to capture in sound with this piece.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright1993, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Ambient, #Atmospheric, #Ethereal, #Trippy, #Progressive Rock, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'G_pdV-vOAiA',
+        title: '10. Blue Light',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+The working title piece HOT BLUE PAJAMAS is another lost treasure from the 1992 Grant MIller/Mark LeMaire Oakland sessions.  This is just the working title that was on the track list of one of the lost tapes.
+
+After being lost, I reworked the original HOT BLUE PAJAMAS into two companion pieces, entitled BLUE LIGHT and RED LIGHT .  Those two pieces were instrumental interludes for a hallucinogenic dream sequence in a science fiction prog rock opera I composed years ago.
+
+This piece has a VERY long chord progression that was inspired by The Grateful Dead's famous two-chord jams on DARK STAR and FIRE ON THE MOUNTAIN.  At the age of 17 I sat in my friend Ben Bolin's bedroom while he taught me to jam to FIRE ON THE MOUNTAIN.  I remember him describing how three chords inevitably resolve, but two chords NEVER resolve.  "It just GOES man, it just keeps GOING. . ."  
+
+Ben was a brilliant musician, a multi-instrumentalist who was a virtuoso bass player, a brilliant lyricist, and made a living as a street musician for years, playing trumpet, during the 1990's in San Francisco.  We lost Ben young, in 2012.  He was only 46.  He is still sorely missed by my group of high school friends and I.
+
+MY idea was to upend what the Dead was doing by writing a chord progression so long that it, too, never functionally resolves.  I don't remember how many chords are here, maybe 24 before the piece repeats.
+
+This piece is for Ben Bolin.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1992, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Ambient, #Trance, #Relaxation, #Meditation, #Atmospheric, #Ethereal, #Trippy, #Progressive Rock, #Wakeman, #Solo Piano, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'tbZMJjUirCQ',
+        title: '11. The Open Window',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+THE  OPEN WINDOW
+
+The Open Window is an electronic percussion orchestra piece utilizing pitched percussion sounds.  
+
+The Open Window was originally created as a MIDI file.  These percussion sounds are all made with a synthesizer.  I'm not always crazy about synthesis models of real lving instruments, but each of these patches I quite like.
+
+This piece is made of five repeating figures, which appear in succession.  Each looping figure changes the the direction of the musical statement, until by the end of this short piece, the view from The Open Window is much different than it was at the start.
+
+This is a short piece, But even in this short span of time my thoughts go from wherever they were when the music begins, to cosmological  and metaphysical thoughts by the end of the piece.  This piece really opens up a person's third eye.  I hope that same thing happens for you when you listen to it.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Percussion Orchestra, #Avante Garde, #Electronic Listening Music, #Acid Jazz, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #John Cage, #sethclarkmusic@hotmail.com, #Trippy, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'KcCy8G5HWsg',
+        title: '12. Boris Karloff VS NJ',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+This was a fun experiment that I did in the summer of 2010 with a MAX PATCH.   I created a simple graph where the X axis was time and the Y axis was pitch.  In other words, I used MAX to create a simple software THEREMIN.
+
+Then I drew a line through the graph with the mouse, and out came Boris Karloff battling New Jersey.
+
+I really enjoy this little piece because it actually SOUNDS like a Theremin.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Ambient, #Trance, #Relaxation, #Meditation, #Atmospheric, #Ethereal, #Trippy, #Progressive Rock, #Dark, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'kiA-nQs4FU4',
+        title: '13. Kryptonite Flies Through The Ozone',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video.
+
+THE SAN FRANCISCO TAPE MUSIC CENTER was formed in 1962 as an autonomous collective by the composers Morton Subotnick, Ramon Sender, Terry Riley, Pauline Oliveros and others.  As its name suggests, this was a space dedicated to the production and performance of Tape Music.
+
+This was a genre of music comprised of sounds recorded to tape (instrumental or otherwise), which were then further composed by manipulating the tape in various ways. Methods included cutting and splicing the tape, playing the recording backwards,  and playing the tapes at variable speeds.
+
+Tape Music performances were primitive forms of electronic music performance, in that people gathered in an audience to collectively observe the composer press PLAY on a reel to reel tape machine.  Tape Music drew audiences because it was one of the first genres of advanced sonic exploration which used the recording studio as a de facto instrument.
+
+Simply put, by manipulating tape directly, composers were discovering timbres and effects that could not, at that period in history, be realized in live performance (in real time) with instruments.  
+
+These sonic discoveries fascinated audiences, and in so doing, Tape Music became one of the major foundations upon which the current practice of electronic music flourishes.
+
+Eventually this facility was moved to Mills College, and became part of the MILLS COLLEGE CENTER FOR CONTEMPORARY MUSIC.  All the original Tape Music equipment was ensconced in its own room, separate from the main recording studio.
+
+Naturally, because of Tape Music’s historic significance, and really because those tape machines just looked like so much fun, I had to try my hand(s) at creating a few of my own Tape Music Pieces.
+
+KRYPTONITE FLIES THROUGH THE OZONE is one of my favorites of these experiments.  The source material includes several of my earlier compositions,  including an early, unfinished version of BREACHING, LOCUST ATTACK IN THREE PHASES, THERE WAS A LOUD AND PAINFUL RINGING IN HIS EARS THAT SEEMED LIKE SOME PART OF HIS PURPOSEFULNESS, as well as other works in progress that I was recording to 24 track tape at the time.
+
+By layering these various pieces, and altering the playback speed and whether or not the tape was being played forwards or backwards, I came up with this lovely little piece.  It’s either about outer space or spacing-out.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Focus, #Ethereal, #Ambient, #Trippy, #Dark, #Meditation, #Relaxation, #Altered States, #Ligeti, #John Cage, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: '-1i_6Vqli1U',
+        title: '14. There Was A Loud And Painful Ringing In His Ears That Seemed Like Some Part Of His Purposefulness',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+The title of this piece is perhaps my favorite sentence ever written.  It’s taken from the novel BULLETT PARK by John Cheever.
+
+BULLETT PARK has been my favorite novel since I was tasked with reading it in a literature class when I first transferred to SUNY ALBANY in 1987.  Suzie and I both transferred there from BUCKNELL UNIVERSITY.  She arrived in Albany fall 1986, while I took the fall 1986 semester at SUNY ONEONTA, mostly to spend time with my friends Phil Gustafson and Martha Monser.
+
+Cheever is one of those writers who surprises you with almost every word.  His prose really is otherworldly. For instance, you find out about ten pages before the end of BULLETT PARK that neither of the two main characters are who you think they are. You find out that the character you’ve been sympathetic with is, in fact, evil on a Charles Manson kind of level.  You find out that the rather unsympathetic corporate drone actually possesses a beautiful heroism inside.
+
+All of these revelations are invoked by having the previously sympathetic character suggest that Nailles, the corporate guy, should put his old dog down.  Then this sentence happens:  “The  thought of killing such an old and trusted friend invoked in Nailles a rage so towering, and so pure, that for a moment he thought he might kill Hammer.”
+
+See what I mean about Cheever?
+
+This is exactly the third piece I debuted in concert at Mills College.  Fall 1993 Composers Forum Concert.  It’s always sounded to me like something a leather- and combat boot-clad fellow might be performing with guitar feedback in a cramped Berlin basement performance space.
+
+What this ACTUALLY is, is me playing a Jew’s Harp which is then processed through a computer program called THE PHASE VOCODER.   
+
+PVOC, as we called it at Mills, is an analysis/resynthesis engine. The software analyzes an input sound file, and then, depending on what parameters you give it, re-synthesizes the sound,  accentuating or de-accentuating certain spectral components of the original sonic material.
+
+PVOC also allows the user to de-couple the time and pitch dimensions of a sound. Here, the Jew’s Harp notes are at their natural pitch, but they have been stretched to sixty times their original length.  
+
+Stretching like this allows the listener to hear transient details of the sound that are often too quick to perceive musically.  Minute sound fluctuations stretch out, and in doing so they gain their own separate musical identity, and become sonic events in their own right.
+
+The coda of crazy high-pitched vocalese sounds at the end was created utilizing a software program for the neXt machine called HYPER UPIC, written by Paul Lansky. This was a very simple program where the user literally drew impressionist pictures on the computer screen with the mouse, which were then interpreted by the software as avante garde music scores.
+
+And the title?  With less than five pages to go, we find that Hammer and Nailles’ entire friendship has been a pretext for Hammer to get close enough to Nailles’ son Tony to murder him.  With less than two pages to go, we find Nailles racing to save his son.  “There was a loud and painful ringing in his ears that seemed like some part of his purposefulness.”
+
+Read BULLETT PARK. It’s a fantastic novel.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1993, 2026Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Electronic Listening Music, #Insrumental Electronic Music, #Science Fiction Movie Soundtrack, #Cyberpunk Ambient, #Dark Ambient, #Cyberpunk Music, #Futuristic Ambient, #Noise Music, #Cinematic Ambient, #Scifi Ambient, #Science Fiction Ambient, #Soundscape Ambient, #Ambient Music, #Ambient Noise Music, #Cyberpunk Ambience, #Ethereal Soundscape, #Liminal Ambient, #Industrial Cyberpunk Music, #Dreamscape Ambient, #Trance Music, #Dystopian Ambient]'
+      },
+      { 
+        id: 'Cu46R0MKWTI',
+        title: '15. Red Light',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+The working title piece HOT BLUE PAJAMAS is another lost treasure from the 1992 Grant MIller/Mark LeMaire Oakland sessions.  This is just the working title that was on the track list of one of the lost tapes.
+
+After being lost, I reworked the original HOT BLUE PAJAMAS into two companion pieces, entitled BLUE LIGHT and RED LIGHT.  Those two pieces were instrumental interludes for a hallucinogenic dream sequence in a science fiction prog rock opera I composed years ago.
+
+This piece has a VERY long chord progression that was inspired by The Grateful Dead's famous two-chord jams on DARK STAR and FIRE ON THE MOUNTAIN.  At the age of 17 I sat in my friend Ben Bolin's bedroom while he taught me to jam to FIRE ON THE MOUNTAIN, and I remember him describing how three chords inevitably resolve, but two chords NEVER resolve.  "It just GOES man, it just keeps GOING. . ."  
+
+Ben was a brilliant musician, a multi-instrumentalist who was a virtuoso bass player, a brilliant lyricist, and made a living as a street musician for years, playing trumpet, during the 1990's in San Francisco.  We lost Ben young, in 2012.  He was only 46.  He is still sorely missed by my group of high school friends and I.
+
+MY idea was to upend what the Dead was doing by writing a chord progression so long that it, too, never functionally resolves.  I don't remember how many chords are here, maybe 24 before the piece repeats.
+
+This piece is for Ben Bolin.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1992, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Gyorgy Ligeti, #Djrum, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Ambient, #Trance, #Relaxation, #Meditation, #Atmospheric, #Ethereal, #Trippy, #Progressive Rock, #Wakeman, #Solo Piano, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'xZG0Mesbsv0',
+        title: '16. Oakland Gamelan Experiments',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+THE MILLS COLLEGE CENTER FOR CONTEMPORARY MUSIC was in possession of its own full complement of Gamelan Orchestra instruments.  They were not original instruments from Java, but rather were hand built at Mills College under the supervision of the famed composer Lou Harrison.
+
+There were several ensemble performances with the instruments during my tenure at Mills, notably a lengthy version of the piece X FOR HENRY FLYNT that closed one of our concerts.  
+
+(There’s really no way to follow X FOR HENRY FLYNT with anything other than silence.  X is a number found by rolling the I CHING dice.  Each musician then plays quarter notes slowly, in unison, as loud as possible, for the number of notes given by the dice.  
+
+The night of our performance, Thomas Day, a fellow composer, rolled the number 546. That made for a rather long concert, because there were something like eight other pieces on the program that night, preceding X FOR HENRY FLYNT.
+
+But rather than becoming tedious, playing that many notes in unison over a long period of time sent me into a state of absolute ecstasy.  That experience was Nirvana come to Earth.)
+
+For my own OAKLAND GAMELAN EXPERIMENTS, I went alone into the back room storage area where Harrison’s Gamelan was kept and sampled several of the instruments. I then carried a couple of the instruments up to the recording studio, and recorded 2 simple melodies. 
+
+I then played an orchestra of the Gamelan samples with portions of the MIDI file of WALTZ FOR THE CRADLE OF TIME.  Eventually, I figured there was some sort of actual tune emerging (unsurprising, it’s pretty close to some of the melodies found in WALTZ, but tuned to the Gamelan scale, not a Western Music scale.) I then mishmashed the recording of the MIDI file together with the simple melodies played directly on the Gamelan Instruments.
+
+I used a mixing program written for the neXt machine (Lower case n, e, t, Capital X.)  The neXt was Steve Jobs’ brainchild while he was between jobs with APPLE COMPUTER during the early 1990’s. 
+
+As soon as Jobs was hired back at APPLE, neXt was discontinued and the company was shuttered.  I remember sitting in the studio, and absorbing this news one morning (no one at Mills was happy about this surprise. We all loved the neXt. It was a great machine and a great friend.)  I believe neXt was discontinued in the spring of 1994.
+
+All of the programs that I used on the neXt machine were written by Paul Lansky, an electronic music guru who was stationed at PRINCETON UNIVERSITY. Princeton has always been a leader in electronic music research. During my tenure at Mills, Lansky was the director of the electronic music department at Princeton.  Lansky wrote several wonderful software programs for the neXt. He has a long family history of notoriety, to say the least:  He is the grandson of the famed gangster Mier Lansky.
+
+Small world, sometimes.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Floating Points, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Spacey, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Pretty, #Ambient, #Percussion Orchestra, #Ethereal, #Trippy, #Gorillaz, #Radiohead, #Relaxation]'
+      },
+      { 
+        id: 'N-2uLRgq1FM',
+        title: '17. The Approaching Forest of The Dawn',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+During the late 1980’s/ early 1990’s, I developed an elaborate science fiction scenario entitled ENVIRONMENTALISM INTO THE NINETIES.  This was a series of stories of different characters rising up and battling pollution and climate change. 
+
+Some of the characters were normal people, others were fantastical, mythic creatures.  I included an army of THE ENTS, JRR Tolkien’s famous giant, walking trees that are the centerpiece of the Battle of Helm’s Deep in THE LORD OF THE RINGS.
+
+The image of an army of giant trees uprooting themselves and staging a March On Washington was so fun that I decided to compose some marching band music for them.  I was in the drum corps of my high school marching band, so I decided to focus on percussion orchestra music.
+
+However, this marching music would sound strange, because it was written to be played by giant trees, and meant to drive the rhythm of marching roots (surely a different rhythm than a foot march.)
+
+THE APPROACHING FOREST OF THE DAWN is the musical theme of the trees awakening to danger in their environment.  Slowly they pull their roots from the pliant earth, and begin moving forward.  They then march en masse on Washington to protest climate change.  
+
+An entire forest descending on the geographic center of human venality.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Floating Points, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Focus, #Yes, #Trippy, #Dark, #Percussion Orchestra, #Radiohead, #Gorillaz, #Djrum]'
+      },
+      { 
+        id: '3p4h4LmHAJo',
+        title: '18. The Ents Marching Song',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+During the late 1980’s/ early 1990’s, I developed an elaborate science fiction scenario entitled ENVIRONMENTALISM INTO THE NINETIES.  This was a series of stories of different characters rising up and battling pollution and climate change. 
+
+Some of the characters were normal people, others were fantastical, mythic creatures.  I included an army of THE ENTS, JRR Tolkien’s famous giant, walking trees that are the centerpiece of the Battle of Helm’s Deep in THE LORD OF THE RINGS.
+
+The image of an army of giant trees uprooting themselves and staging a March On Washington was so fun that I decided to compose some marching band music for them.  I was in the drum corps of my high school marching band, so I decided to focus on percussion orchestra music.
+
+However, this marching music would sound strange, because it was written to be played by giant trees, and meant to drive the rhythm of marching roots (surely a different rhythm than a foot march.)
+
+THE ENTS MARCHING SONG is the main march theme for The Ents, as they march en masse on Washington to protest climate change.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #sethclarkmusic@hotmail.com, #Dark, #Focus, #Percussion Orchestra, #Atmospheric, #Trippy, #Radiohead, #Gorillaz, #John Cage]'
+      },
+      { 
+        id: 'KZbgT7PXnK0',
+        thumb: 'https://i.ytimg.com/vi/KZbgT7PXnK0/maxresdefault.jpg',
+        title: '19. GUESSWHAT?',
+        desc: `YouTube.com/@SethPeterClark
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+This is an experimental percussion orchestra piece featuring various pitched mallet instruments.  The melody was created in the studio by applying artificial pitch bend to percussion instruments that do not normally display this quality.  (You can't bend a note on a marimba, for instance.)
+
+This piece was inspired by informal college jams where Susie Reusswig, Martha Monser, Phil Gustafson and I would build mini-orchestras out of pots from the kitchen.  
+
+Somehow my Mother, who never cooked a day in her life without recourse to a microwave, had managed to amass a large collection of kitchenware that gave off ringing, gong-like sounds when struck with  a soft mallet.  We would partially fill the pots with water, and then slosh the liquid around to dynamically vary the pitch each pot made when struck.
+
+A couple of years later I was working with Joel Chadabe at SUNY ALBANY, which at the time (late 1980'S) featured a very elaborate electronic music studio. Using M and REALTIME, two software packages created by Joel's company INTELLIGENT MUSIC, I set off on some fairly elaborate explorations of unique sounds that could be created only in a music studio.  The inspiration for this piece came from those old kitchen jams.
+
+The first version of GUESSWHAT? was recorded by the engineer Mark LeMaire in his Oakland studio in May of 1992.  This was one of two recording sessions I participated in at Mark's studio.  Both sessions included my friend and mentor Grant Miller, of MANDIBLE CHATTER and THE BALUSTRADE ENSEMBLE. We recorded some of my solo stuff (of which this piece is an example), some of Grant's solo stuff, and a couple of pieces that Grant and I wrote together.
+
+A few months later I lost those tapes, along with a good bit of my other worldly possessions, in a divorce, and I never expected to hear this version of GUESSWHAT? again.  Working from earlier takes, I was able to recreate the piece, but in much different form, at the MILLS COLLEGE CENTER FOR CONTEMPORARY MUSIC.  
+
+This is the second version.  Several new instrument parts have been added.  It even includes the unauthorized use of my Mills College roommate's crumhorn, which is a renaissance instrument that you blow into.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Percussion Orchestra, #Avante Garde, #Electronic Listening Music, #Acid Jazz, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Atmospheric, #John Cage, #sethclarkmusic@hotmail.com, #Trippy, #Radiohead, #Gorillaz]'
+      },
+      { 
+        id: 'XZT1FB1yGrs',
+        title: '20. The Leaping',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+THE LEAPING
+
+I’m not much of a hero.
+
+Never have been, I guess.
+
+But then one time we were closing the final Cogswell College Spring ‘95 Dance Marathon/Composer’s Forum and Patty surprised me by going to the microphone to close the show, and in her best Lynyrd Skynyrd voice, asking, “ What song is it you wanna HEAR???!!!”
+
+“THE LEAPING!”  The students screamed. . .
+
+Man, that was just a great moment to be Seth Clark. 
+ 
+The song was as yet unreleased, and I had no idea Patty had bean leaking it to everyone on Campus for the past week.
+
+Patty Liu was amazing.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Percussion Orchestra, #Avante Garde, #Electronic Listening Music, #Acid Jazz, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #John Cage, #sethclarkmusic@hotmail.com, #Trippy, #Radiohead, #Gorillaz, #Talking Heads]'
+      },
+      { 
+        id: '8DI7rWX5rYc',
+        thumb: 'https://i.ytimg.com/vi/8DI7rWX5rYc/maxresdefault.jpg',
+        title: '21. You Are A Spinning Carousel Of Light',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+After the Oakland Miller/Clark/Lemaire sessions were lost, I worked up this second version while I was at Mills College.  It uses a slightly different timbral palette than the original version, because at Mills I was no longer working with the ROLAND MT-32.
+
+With this piece I was attempting to investigate one of my all-time favorite electronic music compositions, Terry Riley’s A RAINBOW IN CURVED AIR.  Riley’s piece takes up one full side of an album.  In retrospect, I was really trying to re-write CURVED AIR as a much shorter pop song.
+
+This piece has had several different titles over the years.
+
+But honestly, sometimes it takes decades to figure out the story I was trying tell.
+
+Consider this title a dedication.
+
+
+
+Cover Art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1993, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Djrum, #Floating Points, #Barker, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Video Game Soundtrack, #Futuristic, #Spacey, #Terry Riley, #Atmospheric, #sethclarkmusic@hotmail.com, #Progressice Rock, #Uplifting, #Pretty, #Wakeman, #Focus, #Trippy, #Ambient, #Gorillaz, #Radiohead, #IDM]'
+      },
+      { 
+        id: 'eSaQd5-T6hw',
+        title: '22. Sweet Thursday',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+This is a free improvisation on the piano, and I'm the one freely improvising.  SWEET THURSDAY is named after John Steinbeck's sequel to CANNERY ROW.  I was in the mood to play something with CANNERY ROW'S freewheeling sense of life.  A carefree life, but one packed with energy. A life packed with friendship, and commitment between one human being  and the next.
+
+I came up with a pretty good Piano jam, especially good for a person with no formal piano training whatsoever.  
+
+Then I started composing a piece around the improv.  The computer is set up with three delay signals,  each of which adds another three notes in succession after the one that I played.    Each of these added notes has the same note value (ie quarter note, eighth note, sixteenth note) as the note that I initially played.
+
+For each note that I played, a digital delay first repeats the same note an octave higher.  For instance, an eighth note is repeated an octave higher after the eighth note I played.   The next eighth note goes down to a fifth up from the note I initially played. The last eighth note in the succession is played at the same pitch that I played.
+
+When I play a sixteenth note, each of the following three notes are sixteenth notes generated by the computer, with the same pitch differential between the initial played note, and the following three computer generated notes.  Same for quarter notes.
+
+ I love this piece.  It is brimming with True Force.
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1990, 2010, 2026 Seth Peter Clark`,
+        tags: '[#Experimental, #New Electronic Music, #Best Electronic Music, #Avante Garde, #Electronic Listening Music, #Insrumental Electronic Music, #Brian Eno, #Sarah Belle Reid, #Gyorgy Ligeti, #Djrum, #Science Fiction Movie Soundtrack, #SethPeterClark/@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Futuristic, #Dystopian, #Spacey, #Terry Riley, #Trippy Electronic Music, #Atmospheric, #John Cage, #Ethereal, #Dark, #Classical Piano, #sethclarkmusic@hotmail.com, #Radiohead, #Gorillaz, #Progressive Rock, #Keith Jarrett]'
+      },
+      { 
+        id: '02pa5B5S-ps',
+        thumb: 'https://i.ytimg.com/vi/02pa5B5S-ps/maxresdefault.jpg',
+        title: '23. There Were Bees Everywhere In The Room 2026 Remix',
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+The idea for There Were Bees Everywhere In The Room 2026 Remix came from a short story by Richard Brautigan entitled THE WEATHER IN SAN FRANCISCO.  The story, all page-and-a-half of it, is about as short as a short story can be.  At the same time this story is limitless in its depiction of the complex possibilities of redemption.
+
+The story follows an old woman who buys meat at a butcher’s shop, then walks up a steep San Francisco hill to her home on a cloudy day.  She is described as “Using her bones like the sails of a ship.”  
+
+She’s old and looks pretty frail.  Why does she buy an entire pound of meat?  “. . . Perhaps she used it for a beehive and she had had five hundred golden bees at home waiting for the meat, their bodies stuffed with honey.”
+
+Well, that’s a possibility, but not very likely.
+
+The butcher thinks it’s going to rain.  Because of this, the Butcher becomes rather insistent that she buy hamburger.
+
+She responds, “No. . . I don’t want any hamburger, and I don’t think it’s going to rain.  I think the sun is going to come out, and it will be a beautiful day, and I want a pound of liver.”  
+
+Well, that’s also a possibility, about the sun coming out.  But not very likely.
+
+She arrives home.  Here’s how the story ends:
+
+     “There were bees everywhere in the room.  Bees on the chairs.  Bees on the photograph of her dead parents.  Bees on the curtains.  Bees on an ancient radio that once listened to the 1930’s.  Bees on her comb and brush."
+
+     “The bees came to her and gathered about her lovingly while she unwrapped the liver and placed it upon a cloudy silver platter that soon changed into a sunny day.”
+
+A story of redemption through transmutation.
+     
+During 1993-1994, I became fascinated with the power of the software instruments that I was using, that they could effectively render the transmutation of one sound source into an altogether different sound.
+
+For the first time, I was capable of  transmogrifying one sound sample into what effectively became a new sound.
+
+And that capability meant that I could turn something dark and ugly into something beautiful.
+
+. . . THERE WERE BEES EVERYWHERE IN THE ROOM. . .  Is really the apotheosis of this idea.  This is the piece where all of these ideas about transmogrification came together.
+
+During the fall of 1993, I sampled a great deal of the audio from the movie RESERVOIR DOGS.
+
+I didn’t sample the musical soundtrack - I don’t sample other people’s music - but I sampled the character’s words (or screams) and a lot of the foley. This included all sorts of sounds that I find disturbing:  Gunshots, bullets ricocheting, people getting hit, stuff breaking.
+
+Then I would collage these samples into a mix, and then input that mix into digital instruments (PVOC, CONVOLUTION, etc) that would transform the mix, with some form of sonic alchemy, into a new set of sounds.  
+
+Often these sounds were beautiful.  Often this process of Transmutation was uplifting.
+
+And this time everything worked.
+
+I used two software instruments to process the RESERVOIR DOGS samples.  CONVOLUTION allows you to, for instance, play notes on a piano, but then after processing, have those notes sound like they are passing through another instrument.  Instead of the resonance of the wood on a piano, you might hear the sound of the piano strings as though that sound was being emitted by the bell of a tuba. 
+
+Or you might hear Mr. White’s voice careening around like a stray bullet.
+
+Samples were then processed through a computer program called THE PHASE VOCODER.   
+
+PVOC, as we called it at Mills, is an analysis/resynthesis engine. The software analyzes an input sound file, and then, depending on what parameters you give it, re-synthesizes the sound,  accentuating or de-accentuating certain spectral components of the original sonic material.
+
+PVOC also allows the user to de-couple the time and pitch dimensions of a sound. Here, the input samples (all from RESERVOIR DOGS) are at their natural pitch, but they have been stretched to sixty times their original length.  
+
+Stretching like this allows the listener to hear transient details of the sound that are often too quick to perceive musically.  Minute sound fluctuations stretch out, and in doing so they gain their own separate musical identity, and become sonic events in their own right. 
+
+I performed a much longer version of this piece in concert at The Mills College Center For Contemporary Music during the spring of 1994.  Based on this performance and a written thesis, I was eventually awarded my MFA in Electronic Music And Recording Media.
+
+Dedicated to my old Mills College buddy Beth Gray.
+
+There Were Bees Everywhere In The Room 2024 Remix
+
+Cover art Copyright 2026 Seth Peter Clark and Jared Myers
+Copyright 1994, 2010 Seth Peter Clark`,
+        tags: '[#Cyberpunk Ambient, #Dark Ambient, #Bladerunner Ambient, #Dreams in Rain, #Cyberpunk Music, #Futuristic Ambient, #Noise Music, #Focus Music, #Rainy City Ambience, #Cinematic Ambient, #Scifi Ambient, #Science Fiction Ambient, #Relaxing Cyberpunk Music, #Soundsape, #Soundscape Ambient, #Ambient Music, #Ambient Noise Music, #Cyberpunk Ambience, #Dreamscape Ambient Music, #Ethereal Soundscape, #Liminal Ambient, #Meditation Music, #Cosmic Wind, #Industrial Cyberpunk Music]'
+      }
+    ];
+  const root=document.getElementById('pc-album-page');
+  if(!root) return;
+  const grid=root.querySelector('#pcGrid');
+  const modal=root.querySelector('#pcModal');
+  const frame=root.querySelector('#pcFrame');
+  const title=root.querySelector('#pcModalTitle');
+  const desc=root.querySelector('#pcDesc');
+  const tags=root.querySelector('#pcTags');
+  const watch=root.querySelector('#pcWatch');
+  const search=root.querySelector('#pcSearch');
+  const count=root.querySelector('#pcCount');
+  const empty=root.querySelector('#pcEmpty');
+  const closeBtn=root.querySelector('.pc-close');
+  const shareFacebook=root.querySelector('#pcShareFacebook');
+  const shareX=root.querySelector('#pcShareX');
+  const shareBluesky=root.querySelector('#pcShareBluesky');
+  const shareEmail=root.querySelector('#pcShareEmail');
+  const shareCopy=root.querySelector('#pcShareCopy');
+  const shareNative=root.querySelector('#pcShareNative');
+  let lastFocus=null;
+  let activeTrackIndex=null;
+
+  function externalUrl(url){
+    return String(url || '').trim().replace(/^\/+(?=https?:\/\/)/i, '');
+  }
+
+  function cleanTrackTitle(title){
+    return String(title || '').replace(/^\d+\.\s*/, '').trim();
+  }
+
+  function trackSlug(vid,index){
+    const base=cleanTrackTitle(vid.title)
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase()
+      .replace(/&/g,' and ')
+      .replace(/[^a-z0-9]+/g,'-')
+      .replace(/^-+|-+$/g,'');
+    return base || ('track-'+(index+1));
+  }
+
+  const pcAlbumPath='/albums/promethean-conception';
+
+  function trackShareUrl(index){
+    const url=new URL(pcAlbumPath,window.location.origin);
+    url.searchParams.set('track',trackSlug(pcVideos[index],index));
+    return url.toString();
+  }
+
+  function setTrackUrl(index){
+    const url=new URL(pcAlbumPath,window.location.origin);
+    url.searchParams.set('track',trackSlug(pcVideos[index],index));
+
+    /*
+      Only rewrite the browser address when the visitor is actually on the
+      public album page. This prevents SP Page Builder's administrator/editor
+      URL from being replaced while you are editing the page.
+    */
+    if(window.location.pathname.replace(/\/$/,'')===pcAlbumPath.replace(/\/$/,'')){
+      window.history.replaceState({pcTrack:index},'',url);
+    }
+  }
+
+  function clearTrackUrl(){
+    if(window.location.pathname.replace(/\/$/,'')===pcAlbumPath.replace(/\/$/,'')){
+      const url=new URL(pcAlbumPath,window.location.origin);
+      window.history.replaceState({},'',url);
+    }
+  }
+
+  function updateShareRow(index){
+    const vid=pcVideos[index];
+    const trackTitle=cleanTrackTitle(vid.title);
+    const shareUrl=trackShareUrl(index);
+    const shareText=trackTitle+' — Seth Peter Clark';
+
+    shareFacebook.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl);
+    shareX.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(shareUrl);
+    shareBluesky.href='https://bsky.app/intent/compose?text='+encodeURIComponent(shareText+' '+shareUrl);
+    shareEmail.href='mailto:?subject='+encodeURIComponent(shareText)+'&body='+encodeURIComponent('Listen to '+trackTitle+':\n\n'+shareUrl);
+    shareCopy.dataset.url=shareUrl;
+    shareNative.dataset.url=shareUrl;
+    shareNative.dataset.title=trackTitle;
+  }
+
+  function render(items){
+    grid.innerHTML='';
+    items.forEach((vid)=>{
+      const originalIndex=pcVideos.indexOf(vid);
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='pc-card';
+      button.dataset.index=originalIndex;
+      button.setAttribute('aria-label','Play '+vid.title);
+      const cleanNumber=(vid.title.match(/^\d+/)||[''])[0];
+      const cleanTitle=vid.title.replace(/^\d+\.\s*/, '');
+      const thumbnailUrl=externalUrl(vid.thumb || `https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`);
+
+      // Build the card with DOM properties instead of an HTML string.
+      // This prevents Joomla from rewriting external image URLs as /https://...
+      const thumb=document.createElement('div');
+      thumb.className='pc-thumb';
+
+      const image=document.createElement('img');
+      image.loading='lazy';
+      image.alt='';
+      image.setAttribute('src', thumbnailUrl);
+
+      const play=document.createElement('span');
+      play.className='pc-play';
+      play.textContent='▶';
+
+      const copy=document.createElement('div');
+      copy.className='pc-card-copy';
+
+      const number=document.createElement('span');
+      number.className='pc-number';
+      number.textContent='Track '+(cleanNumber||originalIndex+1);
+
+      const heading=document.createElement('h3');
+      heading.className='pc-title';
+      heading.textContent=cleanTitle;
+
+      thumb.append(image,play);
+      copy.append(number,heading);
+      button.append(thumb,copy);
+      button.addEventListener('click',()=>openModal(originalIndex,button));
+      grid.appendChild(button);
+    });
+    count.textContent=items.length+(items.length===1?' work':' works');
+    empty.style.display=items.length?'none':'block';
+  }
+
+  function openModal(index,trigger,syncUrl=true){
+    const vid=pcVideos[index];
+    activeTrackIndex=index;
+    lastFocus=trigger||document.activeElement;
+    frame.setAttribute('src', externalUrl('https://www.youtube-nocookie.com/embed/'+vid.id+'?autoplay=1&rel=0'));
+    title.textContent=vid.title;
+    desc.textContent=vid.desc||'';
+    tags.textContent=vid.tags||'';
+    watch.setAttribute('href', externalUrl('https://www.youtube.com/watch?v='+vid.id));
+    updateShareRow(index);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.documentElement.style.overflow='hidden';
+    if(syncUrl) setTrackUrl(index);
+    closeBtn.focus();
+  }
+
+  function closeModal(syncUrl=true){
+    frame.src='about:blank';
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow='';
+    activeTrackIndex=null;
+    if(syncUrl) clearTrackUrl();
+    if(lastFocus) lastFocus.focus();
+  }
+
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();
+    const filtered=pcVideos.filter(v=>(v.title+' '+(v.desc||'')+' '+(v.tags||'')).toLowerCase().includes(q));
+    render(filtered);
+  });
+  closeBtn.addEventListener('click',closeModal);
+  modal.addEventListener('click',(e)=>{if(e.target===modal) closeModal();});
+  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&modal.classList.contains('is-open')) closeModal();});
+
+  shareCopy.addEventListener('click',async()=>{
+    const url=shareCopy.dataset.url||window.location.href;
+    const oldLabel=shareCopy.textContent;
+    try{
+      await navigator.clipboard.writeText(url);
+      shareCopy.textContent='Copied!';
+    }catch(error){
+      const temp=document.createElement('textarea');
+      temp.value=url;
+      temp.setAttribute('readonly','');
+      temp.style.position='fixed';
+      temp.style.opacity='0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      shareCopy.textContent='Copied!';
+    }
+    window.setTimeout(()=>{shareCopy.textContent=oldLabel;},1600);
+  });
+
+  shareNative.addEventListener('click',async()=>{
+    if(activeTrackIndex===null) return;
+    const vid=pcVideos[activeTrackIndex];
+    const trackTitle=cleanTrackTitle(vid.title);
+    const url=shareNative.dataset.url||trackShareUrl(activeTrackIndex);
+    if(navigator.share){
+      try{
+        await navigator.share({
+          title:trackTitle+' — Seth Peter Clark',
+          text:'Listen to '+trackTitle+' by Seth Peter Clark.',
+          url:url
+        });
+      }catch(error){
+        if(error && error.name!=='AbortError') shareCopy.click();
+      }
+    }else{
+      shareCopy.click();
+    }
+  });
+
+  if(!navigator.share) shareNative.textContent='Copy & Share';
+
+  render(pcVideos);
+
+  const incomingTrack=new URL(window.location.href).searchParams.get('track');
+  if(incomingTrack){
+    const incomingIndex=pcVideos.findIndex((vid,index)=>trackSlug(vid,index)===incomingTrack);
+    if(incomingIndex>-1){
+      window.setTimeout(()=>openModal(incomingIndex,null,false),80);
+    }
+  }
+})();
+</script>

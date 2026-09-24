@@ -36,8 +36,8 @@ export default function Home() {
             <h1 id="snh-home-title" className="snh-display">Two paths.<span>One musical life.</span></h1>
             <p>Acoustic fingerstyle storytelling meets electronic composition, percussion orchestras, Mutation Synthesis, direct digital synthesis, and science-fiction sound worlds.</p>
             <div className="snh-actions">
-              <a className="snh-btn snh-btn-light" href="https://sethpeterclarkmusic.com/albums">Explore the albums →</a>
-              <a className="snh-btn snh-btn-outline" href="https://sethpeterclarkmusic.com/about-me">Read my story</a>
+              <a className="snh-btn snh-btn-light" href="/albums">Explore the albums →</a>
+              <a className="snh-btn snh-btn-outline" href="/about-me">Read my story</a>
             </div>
           </div>
 
@@ -89,7 +89,7 @@ export default function Home() {
               <span className="snh-pill">Percussion orchestra</span>
               <span className="snh-pill">Experimental music</span>
             </div>
-            <a className="snh-btn snh-btn-outline" href="https://sethpeterclarkmusic.com/about-me">The full journey →</a>
+            <a className="snh-btn snh-btn-outline" href="/about-me">The full journey →</a>
           </div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function Home() {
                 <span className="snh-album-tag">23 electronic works</span>
                 <h3 className="snh-display">Promethean Conception</h3>
                 <p>A symphonically structured collision of solo keyboard, Electronic Percussion Orchestra, and free experimentation through Direct Digital Synthesis.</p>
-                <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/promethean-conception">Enter the sound world →</a>
+                <a className="snh-btn" href="/albums/promethean-conception">Enter the sound world →</a>
               </div>
             </article>
 
@@ -121,7 +121,7 @@ export default function Home() {
                 <span className="snh-album-tag">14 solo compositions</span>
                 <h3 className="snh-serif">All New Good Songs for Guitar</h3>
                 <p>An intimate fingerstyle collection mapping the emotional frequencies of family, friendship, animals, departure, memory, and return.</p>
-                <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/all-new-good-songs-for-guitar">Open the songbook →</a>
+                <a className="snh-btn" href="/albums/all-new-good-songs-for-guitar">Open the songbook →</a>
               </div>
             </article>
 
@@ -131,7 +131,7 @@ export default function Home() {
                 <span className="snh-album-tag">15 experimental works</span>
                 <h3 className="snh-display">Mantis</h3>
                 <p>A fifteen-part sound collage designed for close listening and trance-like focus, built around Mutation Synthesis, transformed waveforms, complex harmonic spectra, and a deeply personal dedication to Patty Liu.</p>
-                <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/mantis">Enter the altered state →</a>
+                <a className="snh-btn" href="/albums/mantis">Enter the altered state →</a>
               </div>
             </article>
 
@@ -141,7 +141,7 @@ export default function Home() {
                 <span className="snh-album-tag">Coming soon · 4 tracks available</span>
                 <h3 className="snh-display">Electronica For Mammals</h3>
                 <p>A collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller featuring electronic percussion orchestra and multi-timbral synthesized soundscapes.</p>
-                <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/electronica-for-mammals">Hear the pre-release →</a>
+                <a className="snh-btn" href="/albums/electronica-for-mammals">Hear the pre-release →</a>
               </div>
             </article>
           </div>
@@ -175,7 +175,7 @@ export default function Home() {
               </div>
             </div>
 
-            <a className="snh-btn snh-btn-light" href="https://sethpeterclarkmusic.com/about-me">Read the complete biography →</a>
+            <a className="snh-btn snh-btn-light" href="/about-me">Read the complete biography →</a>
           </div>
         </div>
       </section>
@@ -197,7 +197,7 @@ export default function Home() {
                 <h3 className="snh-serif">Melody held in the hands.</h3>
                 <p>Solo steel-string guitar, alternate tunings, open strings, counterpoint, and compositions inspired by the individual energy of people and animals.</p>
               </div>
-              <a className="snh-btn snh-btn-dark" href="https://sethpeterclarkmusic.com/albums/all-new-good-songs-for-guitar">Hear the guitar album →</a>
+              <a className="snh-btn snh-btn-dark" href="/albums/all-new-good-songs-for-guitar">Hear the guitar album →</a>
             </article>
 
             <article className="snh-listen-card snh-listen-electronic snh-reveal">
@@ -206,7 +206,7 @@ export default function Home() {
                 <h3 className="snh-display">Sound without borders.</h3>
                 <p>Generative piano, synthetic timbres, found sounds, phase vocoding, tape manipulation, and percussion orchestras built for imagined worlds.</p>
               </div>
-              <a className="snh-btn snh-btn-light" href="https://sethpeterclarkmusic.com/albums/promethean-conception">Hear the electronic album →</a>
+              <a className="snh-btn snh-btn-light" href="/albums/promethean-conception">Hear the electronic album →</a>
             </article>
 
             <article className="snh-listen-card snh-listen-mantis snh-reveal">
@@ -215,7 +215,7 @@ export default function Home() {
                 <h3 className="snh-display">Alter the listening state.</h3>
                 <p>A focused fifteen-part sound collage using Mutation Synthesis and other electronic processes to reshape simple waveforms into complex spectra and altered states of attention.</p>
               </div>
-              <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/mantis">Hear Mantis →</a>
+              <a className="snh-btn" href="/albums/mantis">Hear Mantis →</a>
             </article>
 
             <article className="snh-listen-card snh-listen-mammals snh-reveal">
@@ -224,7 +224,7 @@ export default function Home() {
                 <h3 className="snh-display">Hear sound become something new.</h3>
                 <p>Electronic percussion orchestra, multi-timbral synthesized soundscapes, transformed samples, and collaborative sound design from Seth Clark, Hugo Keith, and Grant Miller.</p>
               </div>
-              <a className="snh-btn" href="https://sethpeterclarkmusic.com/albums/electronica-for-mammals">Hear the first four tracks →</a>
+              <a className="snh-btn" href="/albums/electronica-for-mammals">Hear the first four tracks →</a>
             </article>
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function Home() {
           <div className="snh-reveal">
             <p>Follow any path—or move freely among them. Three complete albums and one evolving pre-release are here to be explored.</p>
             <div className="snh-actions">
-              <a className="snh-btn snh-btn-dark" href="https://sethpeterclarkmusic.com/albums">Browse all albums →</a>
+              <a className="snh-btn snh-btn-dark" href="/albums">Browse all albums →</a>
               <a className="snh-btn snh-btn-outline" href="https://sethpeterclarkmusic.com/gallery">View the gallery</a>
             </div>
           </div>

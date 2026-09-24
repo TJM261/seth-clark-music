@@ -14,8 +14,8 @@ export default function Footer() {
         </div>
         
         <div className="text-gray-400 text-sm flex gap-6">
-          <a href="https://sethpeterclarkmusic.com/about-me" className="hover:text-[#50d1d1] transition-colors">About</a>
-          <a href="https://sethpeterclarkmusic.com/albums" className="hover:text-[#50d1d1] transition-colors">Albums</a>
+          <a href="/about-me" className="hover:text-[#50d1d1] transition-colors">About</a>
+          <a href="/albums" className="hover:text-[#50d1d1] transition-colors">Albums</a>
           <a href="https://sethpeterclarkmusic.com/gallery" className="hover:text-[#50d1d1] transition-colors">Gallery</a>
         </div>
       </div>

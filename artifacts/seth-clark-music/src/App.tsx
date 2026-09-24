@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -6,17 +6,53 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AlbumPage from '@/pages/AlbumPage';
+import About from '@/pages/About';
+import CompleteJourney from '@/pages/CompleteJourney';
+import AlbumsOverview from '@/pages/AlbumsOverview';
 
 const queryClient = new QueryClient();
+
+const descriptions: Record<string, [string, string]> = {
+  '/': ['Seth Peter Clark Music', 'Acoustic fingerstyle storytelling meets electronic composition and science-fiction sound worlds.'],
+  '/about-me': ['About Me | Seth Peter Clark Music', 'Meet Seth Peter Clark and explore the acoustic and electronic paths of his musical life.'],
+  '/about-me/the-complete-journey': ['The Complete Journey | Seth Peter Clark Music', 'Follow Seth Peter Clark’s complete musical journey through guitar, electronic composition, and sound design.'],
+  '/albums': ['Albums | Seth Peter Clark Music', 'Explore four collections of fingerstyle guitar and experimental electronic music by Seth Peter Clark.'],
+  '/albums/promethean-conception': ['Promethean Conception | Seth Peter Clark Music', 'Explore the music and track stories of Promethean Conception.'],
+  '/albums/all-new-good-songs-for-guitar': ['All New Good Songs for Guitar | Seth Peter Clark Music', 'Explore the music and stories behind All New Good Songs for Guitar.'],
+  '/albums/mantis': ['Mantis | Seth Peter Clark Music', 'Explore the experimental music and track stories of Mantis.'],
+  '/albums/electronica-for-mammals': ['Electronica For Mammals | Seth Peter Clark Music', 'Hear the pre-release tracks and story of Electronica For Mammals.'],
+};
+
+function RouteMetadata() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const [title, description] = descriptions[location] ?? ['Page not found | Seth Peter Clark Music', 'Explore Seth Peter Clark’s music and story.'];
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    if (!window.location.hash) window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
 
 function Router() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <RouteMetadata />
       <Header />
       <main className="flex-1">
         <RoutedErrorBoundary>
           <Switch>
             <Route path="/" component={Home} />
+            <Route path="/about-me/the-complete-journey" component={CompleteJourney} />
+            <Route path="/about-me" component={About} />
+            <Route path="/albums/promethean-conception">{() => <AlbumPage album="promethean" />}</Route>
+            <Route path="/albums/all-new-good-songs-for-guitar">{() => <AlbumPage album="guitar" />}</Route>
+            <Route path="/albums/mantis">{() => <AlbumPage album="mantis" />}</Route>
+            <Route path="/albums/electronica-for-mammals">{() => <AlbumPage album="mammals" />}</Route>
+            <Route path="/albums" component={AlbumsOverview} />
             <Route component={NotFound} />
           </Switch>
         </RoutedErrorBoundary>

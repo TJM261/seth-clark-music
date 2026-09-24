@@ -1,6 +1,6 @@
 # Seth Clark Music
 
-A standalone music portfolio for Seth Peter Clark, converted from the supplied Joomla homepage HTML.
+A standalone music portfolio for Seth Peter Clark, converted from supplied Joomla page snippets.
 
 ## Run & Operate
 
@@ -24,18 +24,18 @@ A standalone music portfolio for Seth Peter Clark, converted from the supplied J
 
 ## Where things live
 
-- `artifacts/seth-clark-music/src/` — standalone homepage and styling.
-- `.local/conversation-workspace/files/attached_assets/` — the two original Joomla HTML snippets supplied for conversion.
+- `artifacts/seth-clark-music/src/pages/` and `src/styles/` — homepage, biography, journey, overview, and album pages.
+- `attached_assets/` — original album, biography, journey, and overview snippets. Earlier homepage snippets are preserved in `.local/conversation-workspace/files/attached_assets/`.
 
 ## Architecture decisions
 
-- The supplied homepage is being migrated without redesigning its content or visual identity.
-- Image assets remain hosted at `https://sethpeterclarkmusic.com` for now. Secondary pages are not migrated yet, so their links should point to that site, not unresolved local routes.
-- The navigation mirrors the supplied header hierarchy but must not depend on Joomla scripts.
+- The supplied pages are migrated without redesigning their content or visual identity.
+- Image assets remain hosted at `https://sethpeterclarkmusic.com` for now. The Gallery has not been supplied and still links to that site; all other menu destinations are local routes.
+- The navigation mirrors the supplied header hierarchy. Four album pages retain the user-supplied track interactions as bundled, trusted source HTML and JavaScript, mounted from React without Joomla.
 
 ## Product
 
-- Homepage introduces Seth, his four albums, biography, and gallery imagery.
+- Homepage plus About Me, The Complete Journey, Albums overview, and four individual albums. Album pages include searchable track cards, YouTube modals, and sharing controls.
 
 ## User preferences
 

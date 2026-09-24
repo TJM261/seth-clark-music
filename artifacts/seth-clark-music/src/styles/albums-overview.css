@@ -1,0 +1,210 @@
+#spc-albums-overview{
+  --ao-ink:#17131c;
+  --ao-paper:#f7f0ea;
+  --ao-cream:#fffaf5;
+  --ao-plum:#32163d;
+  --ao-violet:#713376;
+  --ao-pink:#d55c86;
+  --ao-coral:#eb745f;
+  --ao-cyan:#50d1d1;
+  --ao-acid:#c5ee58;
+  --ao-brown:#6f4835;
+  --ao-clay:#ad6c4f;
+  --ao-blue:#0a3b50;
+  --ao-line:rgba(23,19,28,.17);
+  --ao-shadow:0 25px 72px rgba(25,13,31,.22);
+  color:var(--ao-ink);
+  background:var(--ao-paper);
+  font-family:'DM Sans',system-ui,sans-serif;
+  overflow:hidden;
+  isolation:isolate;
+}
+#spc-albums-overview *,#spc-albums-overview *:before,#spc-albums-overview *:after{box-sizing:border-box}
+#spc-albums-overview img{display:block;width:100%;max-width:100%}
+#spc-albums-overview a{color:inherit}
+.ao-shell{width:min(1240px,calc(100% - 42px));margin:auto}
+.ao-display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em}
+.ao-serif{font-family:'Lora',serif}
+.ao-kicker{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase
+}
+.ao-kicker:before{content:'';width:38px;height:2px;background:currentColor}
+.ao-btn{
+  min-height:50px;padding:0 22px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;text-decoration:none;font-weight:700;
+  transition:transform .25s ease,background .25s ease,color .25s ease
+}
+.ao-btn:hover{transform:translateY(-3px)}
+.ao-btn-cyan{background:var(--ao-cyan);color:#102229!important}
+.ao-btn-dark{background:var(--ao-ink);color:#fff!important}
+.ao-btn-outline{border-color:currentColor;background:transparent}
+.ao-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.ao-reveal.is-visible{opacity:1;transform:none}
+
+/* HERO */
+.ao-hero{
+  min-height:min(820px,90vh);display:grid;align-items:center;position:relative;color:#fff;
+  background:
+    linear-gradient(104deg,rgba(15,8,19,.97) 0%,rgba(49,20,59,.87) 45%,rgba(16,8,20,.28) 75%,rgba(10,6,13,.66) 100%),
+    url('https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg') center 45%/cover no-repeat;
+}
+.ao-hero:after{
+  content:'';position:absolute;left:40%;right:-8%;bottom:-76px;height:230px;
+  background:linear-gradient(90deg,var(--ao-pink),var(--ao-coral),var(--ao-acid),var(--ao-cyan));
+  filter:blur(72px);opacity:.22;transform:rotate(-5deg)
+}
+.ao-hero-grid{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;
+  gap:clamp(42px,6vw,92px);align-items:center;padding:88px 0
+}
+.ao-hero-copy{padding-top:100px}
+.ao-hero-copy h1{
+  font-size:clamp(3.7rem,8vw,8.2rem);line-height:.85;
+  margin:18px 0 24px;max-width:920px
+}
+.ao-hero-copy h1 span{display:block;color:var(--ao-cyan)}
+.ao-hero-copy>p{
+  max-width:700px;margin:0;font-size:clamp(1.05rem,1.5vw,1.32rem);
+  line-height:1.72;color:rgba(255,255,255,.84)
+}
+.ao-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.ao-hero .ao-btn-outline{color:#fff;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.ao-hero-stack{position:relative;min-height:520px}
+.ao-cover{
+  position:absolute;overflow:hidden;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 26px 62px rgba(0,0,0,.38)
+}
+.ao-cover img{height:100%;object-fit:cover;transition:transform .7s ease}
+.ao-cover:hover img{transform:scale(1.05)}
+.ao-cover-one{width:64%;aspect-ratio:1/1;right:0;top:0;border-radius:30px;transform:rotate(5deg)}
+.ao-cover-two{width:55%;aspect-ratio:1/1;left:0;bottom:8px;border-radius:30px;transform:rotate(-6deg)}
+.ao-cover-three{width:45%;aspect-ratio:1/1;left:31%;top:17%;border-radius:30px;transform:rotate(1deg);z-index:2}
+.ao-cover-four{width:42%;aspect-ratio:1/1;right:6%;bottom:0;border-radius:30px;transform:rotate(7deg);z-index:3}
+.ao-hero-badge{
+  position:absolute;left:35%;top:43%;width:138px;aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;text-align:center;padding:18px;
+  background:var(--ao-acid);color:var(--ao-ink);
+  font:700 .74rem/1.25 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase;
+  transform:rotate(8deg);box-shadow:var(--ao-shadow)
+}
+
+/* INTRO */
+.ao-section{padding:clamp(76px,9vw,126px) 0}
+.ao-intro{background:var(--ao-cream)}
+.ao-intro-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(40px,7vw,100px);align-items:start}
+.ao-intro h2{font-size:clamp(2.9rem,6vw,6.1rem);line-height:.92;margin:13px 0 0}
+.ao-intro-copy p{font-size:1.15rem;line-height:1.85;color:#584d5c;margin:0 0 24px}
+.ao-pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.ao-pill{padding:9px 13px;border:1px solid var(--ao-line);border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* ALBUM CARDS */
+.ao-collections{background:#15151d;color:#fff;position:relative}
+.ao-collections:before{
+  content:'';position:absolute;inset:0;opacity:.07;
+  background:url('https://sethpeterclarkmusic.com/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg') center/cover no-repeat
+}
+.ao-section-head{position:relative;display:flex;align-items:end;justify-content:space-between;gap:40px}
+.ao-section-head h2{font-size:clamp(2.9rem,6vw,6.2rem);line-height:.92;margin:13px 0 0}
+.ao-section-head>p{max-width:530px;line-height:1.78;color:rgba(255,255,255,.67)}
+.ao-album-list{position:relative;display:grid;gap:30px;margin-top:58px}
+.ao-album{
+  display:grid;grid-template-columns:.84fr 1.16fr;min-height:560px;
+  border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 28px 72px rgba(0,0,0,.27)
+}
+.ao-album-media{position:relative;overflow:hidden}
+.ao-album-media img{height:100%;object-fit:cover;transition:transform .8s ease}
+.ao-album:hover .ao-album-media img{transform:scale(1.045)}
+.ao-album-copy{
+  padding:clamp(32px,5vw,64px);display:flex;flex-direction:column;justify-content:center
+}
+.ao-album-number{font:700 4.6rem/.8 'Space Grotesk';margin-bottom:24px}
+.ao-album h3{font-size:clamp(2.6rem,5vw,5.4rem);line-height:.92;margin:0 0 22px}
+.ao-album p{font-size:1.06rem;line-height:1.78;max-width:650px;margin:0 0 18px}
+.ao-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 27px}
+.ao-meta span{padding:8px 12px;border:1px solid currentColor;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ao-album-electronic{background:linear-gradient(145deg,#082f42,#1687a4 58%,#d38996)}
+.ao-album-electronic .ao-album-number{color:var(--ao-cyan)}
+.ao-album-electronic .ao-btn{background:var(--ao-cyan);color:#102630!important}
+.ao-album-guitar{background:linear-gradient(145deg,#fff8ef,#decabc 60%,#bc8066);color:var(--ao-ink)}
+.ao-album-guitar .ao-album-number{color:var(--ao-clay)}
+.ao-album-guitar .ao-btn{background:var(--ao-brown);color:#fff!important}
+.ao-album-guitar .ao-meta span{border-color:rgba(23,19,28,.34)}
+
+.ao-album-mantis{
+  background:linear-gradient(145deg,#0e1a12,#315038 55%,#7b4d31);
+  color:#fff
+}
+.ao-album-mantis .ao-album-number{color:#a8cf59}
+.ao-album-mantis .ao-btn{background:#a8cf59;color:#101511!important}
+.ao-album-mantis .ao-meta span{border-color:rgba(255,255,255,.34)}
+
+.ao-album-mammals{
+  background:linear-gradient(145deg,#202336,#505870 56%,#d27a50);
+  color:#fff
+}
+.ao-album-mammals .ao-album-number{color:#f0b28f}
+.ao-album-mammals .ao-btn{background:#f0b28f;color:#17131c!important}
+.ao-album-mammals .ao-meta span{border-color:rgba(255,255,255,.34)}
+
+
+
+/* COMPARE */
+.ao-compare{background:var(--ao-paper)}
+.ao-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:50px}
+.ao-compare-card{
+  padding:clamp(28px,4vw,46px);border:1px solid var(--ao-ink);border-radius:28px;
+  min-height:360px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden
+}
+.ao-compare-card:after{content:'';position:absolute;width:300px;aspect-ratio:1;right:-130px;bottom:-150px;border:48px solid rgba(255,255,255,.18);border-radius:50%}
+.ao-compare-card h3{position:relative;z-index:1;font-size:clamp(2rem,4vw,3.8rem);line-height:.95;margin:0}
+.ao-compare-card ul{position:relative;z-index:1;margin:24px 0 30px;padding-left:20px;line-height:1.8}
+.ao-compare-card .ao-btn{position:relative;z-index:1;align-self:flex-start}
+.ao-compare-electronic{background:linear-gradient(145deg,#0a3448,#1685a0);color:#fff}
+.ao-compare-guitar{background:linear-gradient(145deg,#f9ede3,#c9957c)}
+
+.ao-compare-mantis{
+  background:linear-gradient(145deg,#101b14,#35533a 58%,#8a5935);
+  color:#fff
+}
+.ao-compare-mantis .ao-btn{background:#a8cf59;color:#101511!important}
+
+.ao-compare-mammals{
+  background:linear-gradient(145deg,#202336,#505870 56%,#d27a50);
+  color:#fff
+}
+.ao-compare-mammals .ao-btn{background:#f0b28f;color:#17131c!important}
+
+
+
+/* CLOSING */
+.ao-closing{position:relative;overflow:hidden;background:var(--ao-cyan);border-top:1px solid var(--ao-ink);padding:clamp(76px,9vw,118px) 0}
+.ao-closing:after{content:'';position:absolute;width:440px;aspect-ratio:1;right:-100px;bottom:-285px;border:72px solid rgba(213,92,134,.34);border-radius:50%}
+.ao-closing-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:end}
+.ao-closing h2{font-size:clamp(3rem,7vw,7rem);line-height:.87;margin:0}
+.ao-closing p{font-size:1.1rem;line-height:1.72;margin:0 0 24px;max-width:520px}
+
+@media(max-width:980px){
+  .ao-hero{min-height:auto}
+  .ao-hero-grid,.ao-intro-grid,.ao-closing-grid{grid-template-columns:1fr}
+  .ao-hero-stack{min-height:430px;max-width:620px;width:100%;margin:auto}
+  .ao-section-head{display:block}
+  .ao-album{grid-template-columns:1fr}
+  .ao-album-media{min-height:500px}
+  .ao-compare-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .ao-shell{width:min(100% - 24px,1240px)}
+  .ao-hero-grid{padding:64px 0 76px}
+  .ao-hero-copy{padding-top:100px}
+  .ao-hero-copy h1{font-size:clamp(3.2rem,17vw,5.4rem)}
+  .ao-hero-stack{min-height:350px}
+  .ao-hero-badge{width:104px;left:31%;font-size:.62rem}
+  .ao-album-media{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ao-reveal{opacity:1;transform:none}
+  #spc-albums-overview *{transition-duration:.01ms!important}
+}

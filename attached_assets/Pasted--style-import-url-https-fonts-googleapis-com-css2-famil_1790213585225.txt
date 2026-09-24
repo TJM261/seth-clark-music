@@ -1,0 +1,1003 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+
+#angsf-album-page {
+  --angsf-ink:#2d2925;
+  --angsf-brown:#6f4835;
+  --angsf-clay:#a9694d;
+  --angsf-rose:#c9a79b;
+  --angsf-sand:#e5d8ca;
+  --angsf-paper:#f5eee5;
+  --angsf-cream:#fffaf3;
+  --angsf-sage:#687166;
+  --angsf-shadow:0 24px 70px rgba(57,39,29,.20);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 7% 2%,rgba(169,105,77,.20),transparent 30rem),
+    radial-gradient(circle at 94% 12%,rgba(201,167,155,.36),transparent 32rem),
+    linear-gradient(145deg,#f7f0e7 0%,#dfcfc0 48%,#c59d8d 100%);
+  color:var(--angsf-ink);
+  font-family:'DM Sans',sans-serif;
+  padding:clamp(24px,4vw,62px) 18px 76px;
+}
+#angsf-album-page *{box-sizing:border-box}
+#angsf-album-page:before,#angsf-album-page:after{content:'';position:absolute;pointer-events:none;z-index:-1}
+#angsf-album-page:before{
+  width:70vw;height:70vw;left:-35vw;top:28rem;border:1px solid rgba(111,72,53,.13);
+  border-radius:46% 54% 62% 38%;transform:rotate(20deg);
+  box-shadow:0 0 0 55px rgba(169,105,77,.045),0 0 0 110px rgba(104,113,102,.035)
+}
+#angsf-album-page:after{
+  width:44vw;height:44vw;right:-19vw;bottom:7rem;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 18px,rgba(111,72,53,.055) 19px 21px)
+}
+.angsf-shell{width:min(1240px,100%);margin:auto}
+.angsf-hero{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.14fr);gap:clamp(30px,5vw,76px);align-items:center;padding:18px 0 46px}
+.angsf-art-wrap{position:relative;max-width:560px}
+.angsf-art-wrap:before{content:'';position:absolute;inset:-18px 18px 18px -18px;border:1px solid rgba(111,72,53,.28);border-radius:34px;transform:rotate(-2deg)}
+.angsf-art{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;box-shadow:var(--angsf-shadow);position:relative;background:#d8c7b8}
+.angsf-art-badge{position:absolute;right:-18px;bottom:26px;background:rgba(45,41,37,.92);color:var(--angsf-cream);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);padding:12px 18px;border-radius:999px;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.angsf-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;font-size:.78rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--angsf-brown)}
+.angsf-kicker:before{content:'';width:42px;height:2px;background:var(--angsf-clay)}
+.angsf-hero h1{font-family:'Lora',serif;font-size:clamp(3rem,6.6vw,6.6rem);line-height:.91;letter-spacing:-.055em;margin:0 0 24px;max-width:820px;text-wrap:balance}
+.angsf-hero h1 span{display:block;color:var(--angsf-clay);font-style:italic;font-weight:600}
+.angsf-lede{font-size:clamp(1rem,1.45vw,1.23rem);line-height:1.72;color:rgba(45,41,37,.82);max-width:760px;margin:0 0 28px}
+.angsf-actions{display:flex;flex-wrap:wrap;gap:12px}
+.angsf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 21px;border-radius:999px;text-decoration:none;font-weight:700;transition:.25s ease;border:1px solid transparent}
+.angsf-btn-primary{background:var(--angsf-brown);color:var(--angsf-cream)}
+.angsf-btn-primary:hover{transform:translateY(-2px);background:var(--angsf-clay);color:#fff}
+.angsf-btn-secondary{border-color:rgba(111,72,53,.32);color:var(--angsf-brown);background:rgba(255,255,255,.40)}
+.angsf-btn-secondary:hover{background:rgba(255,255,255,.72);color:var(--angsf-brown)}
+.angsf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:34px;background:rgba(111,72,53,.16);border:1px solid rgba(111,72,53,.13);border-radius:18px;overflow:hidden;max-width:650px}
+.angsf-stat{padding:17px 18px;background:rgba(255,250,243,.50)}
+.angsf-stat strong{display:block;font-family:'Lora',serif;font-size:1.45rem;color:var(--angsf-clay)}
+.angsf-stat span{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(45,41,37,.64)}
+.angsf-story{margin:8px 0 62px;padding:clamp(24px,4vw,50px);background:rgba(255,250,243,.68);border:1px solid rgba(111,72,53,.16);border-radius:28px;box-shadow:0 18px 50px rgba(57,39,29,.09);backdrop-filter:blur(10px)}
+.angsf-story-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:28px;align-items:start}
+.angsf-story h2{font-family:'Lora',serif;font-size:clamp(2.1rem,4.5vw,4.7rem);line-height:.95;letter-spacing:-.05em;margin:0;color:var(--angsf-brown)}
+.angsf-story-intro{font-size:1.5rem;line-height:1.75;margin:0;color:rgba(45,41,37,.82)}
+
+.angsf-story-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:24px;
+  min-height:48px;
+  padding:0 20px;
+  border:1px solid rgba(111,72,53,.28);
+  border-radius:999px;
+  background:var(--angsf-brown);
+  color:var(--angsf-cream);
+  font:700 .92rem 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:transform .25s ease,background .25s ease;
+}
+.angsf-story-toggle:hover,
+.angsf-story-toggle:focus-visible{
+  transform:translateY(-2px);
+  background:var(--angsf-clay);
+  outline:none;
+}
+.angsf-story-toggle .angsf-toggle-icon{
+  display:inline-block;
+  font-size:1.2rem;
+  line-height:1;
+  transition:transform .25s ease;
+}
+.angsf-story-toggle[aria-expanded="true"] .angsf-toggle-icon{
+  transform:rotate(45deg);
+}
+.angsf-story-panel{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0;
+  transition:grid-template-rows .4s ease,opacity .3s ease,margin-top .4s ease;
+  margin-top:0;
+}
+.angsf-story-panel.is-open{
+  grid-template-rows:1fr;
+  opacity:1;
+  margin-top:32px;
+}
+.angsf-story-panel-inner{
+  min-height:0;
+  overflow:hidden;
+}
+.angsf-story-body{columns:2;column-gap:44px;margin-top:32px}
+.angsf-story-body p{break-inside:avoid;margin:0 0 1.2em;line-height:1.72;color:rgba(45,41,37,.82)}
+.angsf-track-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin:0 0 24px}
+.angsf-track-head h2{font-family:'Lora',serif;font-size:clamp(2.2rem,4vw,4.4rem);letter-spacing:-.05em;margin:0;color:var(--angsf-brown)}
+.angsf-track-head p{margin:0;max-width:460px;color:rgba(45,41,37,.70);line-height:1.6}
+.angsf-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.angsf-search{width:100%;border:1px solid rgba(111,72,53,.22);background:rgba(255,250,243,.62);color:var(--angsf-ink);border-radius:999px;padding:14px 20px;outline:none;font:inherit}
+.angsf-search::placeholder{color:rgba(45,41,37,.48)}
+.angsf-search:focus{border-color:var(--angsf-clay);box-shadow:0 0 0 4px rgba(169,105,77,.12)}
+.angsf-count{white-space:nowrap;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--angsf-brown)}
+.angsf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.angsf-card{position:relative;border:1px solid rgba(111,72,53,.16);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(245,238,229,.88));box-shadow:0 14px 35px rgba(57,39,29,.12);cursor:pointer;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;color:var(--angsf-ink);text-align:left;padding:0;font:inherit}
+.angsf-card:hover,.angsf-card:focus-visible{transform:translateY(-7px);border-color:var(--angsf-clay);box-shadow:0 22px 44px rgba(57,39,29,.20);outline:none}
+.angsf-thumb{aspect-ratio:16/9;overflow:hidden;background:#3a302a;position:relative}
+.angsf-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease,filter .3s ease}
+.angsf-card:hover .angsf-thumb img{transform:scale(1.06);filter:saturate(1.08)}
+.angsf-play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(45,41,37,.84);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px);font-size:1rem}
+.angsf-card-copy{padding:17px 17px 19px}
+.angsf-number{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--angsf-clay);margin-bottom:7px}
+.angsf-title{font-family:'Lora',serif;font-size:1.08rem;line-height:1.28;margin:0;color:var(--angsf-ink)}
+.angsf-empty{display:none;grid-column:1/-1;padding:38px;text-align:center;border:1px dashed rgba(111,72,53,.28);border-radius:20px;color:rgba(45,41,37,.70)}
+.angsf-modal{display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(31,25,21,.92);backdrop-filter:blur(12px);padding:170px clamp(18px,4vw,54px) 40px;overflow-y:auto;box-sizing:border-box}
+.angsf-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.angsf-dialog{width:min(1050px,100%);max-height:calc(100vh - 210px);overflow:auto;background:linear-gradient(145deg,#fffaf3,#eadbcf 52%,#caa494);border:1px solid rgba(255,255,255,.42);border-radius:28px;box-shadow:0 35px 110px rgba(0,0,0,.52);position:relative;color:var(--angsf-ink);scrollbar-color:var(--angsf-clay) var(--angsf-paper)}
+.angsf-close{position:sticky;top:14px;float:right;margin:14px 14px -58px 0;z-index:3;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(45,41,37,.86);color:white;font-size:1.6rem;cursor:pointer}
+.angsf-video{aspect-ratio:16/9;background:#000;border-radius:28px 28px 0 0;overflow:hidden}
+.angsf-video iframe{width:100%;height:100%;border:0;display:block}
+
+.angsf-share-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:16px clamp(24px,4vw,48px);
+  background:rgba(45,41,37,.07);
+  border-top:1px solid rgba(111,72,53,.14);
+  border-bottom:1px solid rgba(111,72,53,.18)
+}
+.angsf-share-label{
+  margin-right:auto;
+  font-size:.76rem;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--angsf-brown);
+  white-space:nowrap
+}
+.angsf-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.angsf-share-link,.angsf-share-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 13px;
+  border:1px solid rgba(111,72,53,.24);
+  border-radius:999px;
+  background:rgba(255,255,255,.52);
+  color:var(--angsf-brown);
+  text-decoration:none;
+  font:700 .78rem 'DM Sans',sans-serif;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease
+}
+.angsf-share-link:hover,.angsf-share-button:hover,
+.angsf-share-link:focus-visible,.angsf-share-button:focus-visible{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.86);
+  border-color:var(--angsf-clay);
+  color:var(--angsf-brown);
+  outline:none
+}
+.angsf-share-button.angsf-share-primary{
+  background:var(--angsf-brown);
+  border-color:var(--angsf-brown);
+  color:var(--angsf-cream)
+}
+.angsf-share-button.angsf-share-primary:hover,
+.angsf-share-button.angsf-share-primary:focus-visible{
+  background:var(--angsf-clay);
+  color:#fff
+}
+@media(max-width:620px){
+  .angsf-share-row{align-items:flex-start}
+  .angsf-share-label{width:100%;margin-right:0}
+  .angsf-share-actions{width:100%}
+  .angsf-share-link,.angsf-share-button{flex:1 1 auto}
+}
+
+.angsf-info{padding:clamp(24px,4vw,48px)}
+.angsf-info h3{font-family:'Lora',serif;font-size:clamp(1.9rem,4vw,3.8rem);letter-spacing:-.045em;line-height:1.05;margin:0 60px 22px 0;color:var(--angsf-brown)}
+.angsf-desc{white-space:pre-wrap;line-height:1.72;color:rgba(45,41,37,.88);font-size:.98rem}
+.angsf-tags{margin-top:28px;padding-top:20px;border-top:1px solid rgba(111,72,53,.20);color:var(--angsf-brown);font-size:.84rem;line-height:1.65}
+.angsf-watch{display:inline-flex;margin-top:20px;color:#fff;background:var(--angsf-brown);padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+@media(max-width:1040px){.angsf-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.angsf-hero{grid-template-columns:1fr}.angsf-art-wrap{max-width:620px}.angsf-story-head{grid-template-columns:1fr}.angsf-story-body{columns:1}.angsf-track-head{align-items:start;flex-direction:column}.angsf-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){#angsf-album-page{padding-inline:12px}.angsf-hero h1{font-size:3.1rem}.angsf-stats{grid-template-columns:1fr}.angsf-grid{grid-template-columns:1fr}.angsf-toolbar{align-items:stretch;flex-direction:column}.angsf-modal{padding:120px 10px 20px}.angsf-dialog{max-height:calc(100vh - 140px);border-radius:20px}.angsf-video{border-radius:20px 20px 0 0}}
+@media(prefers-reduced-motion:reduce){#angsf-album-page *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<div id="angsf-album-page">
+  <div class="angsf-shell">
+    <section class="angsf-hero" aria-labelledby="angsf-title">
+      <div class="angsf-art-wrap">
+        <img class="angsf-art" src="/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg" alt="All New Good Songs for Guitar album cover">
+        <div class="angsf-art-badge">Solo steel-string guitar</div>
+      </div>
+      <div>
+        <p class="angsf-kicker">Seth Peter Clark · Fingerstyle collection</p>
+        <h1 id="angsf-title">All New Good Songs <span>for Guitar</span></h1>
+        <p class="angsf-lede">All New Good Songs for Guitar is an intimate collection of solo acoustic fingerstyle compositions that translates the unique emotional frequencies of personal relationships into music. Built on a foundation of classical training and a deep exploration of alternate tunings, the album maps the distinct energy—the rhythm, tenderness, and mystery—of the composer's connections with both people and animals. At its core lies the guiding metaphor of the “Pet Tiger”: a musical tribute to those majestic, powerful forces that enter our lives to teach and protect us, inevitably depart, and yet miraculously return exactly when we need them the most.</p>
+        <div class="angsf-actions">
+          <a class="angsf-btn angsf-btn-primary" href="#angsf-tracks">Explore the tracks ↓</a>
+          <a class="angsf-btn angsf-btn-secondary" href="https://www.youtube.com/@SethPeterClark" target="_blank" rel="noopener">Visit YouTube ↗</a>
+        </div>
+        <div class="angsf-stats" aria-label="Album overview">
+          <div class="angsf-stat"><strong>14</strong><span>solo works</span></div>
+          <div class="angsf-stat"><strong>3+</strong><span>guitar tunings</span></div>
+          <div class="angsf-stat"><strong>1</strong><span>steel-string guitar</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="angsf-story" aria-labelledby="angsf-story-title">
+      <div class="angsf-story-head">
+        <h2 id="angsf-story-title">The music between people.</h2>
+        <div>
+          <p class="angsf-story-intro">Every piece begins with a relationship: its rhythm, pressure, tenderness, mystery, departure, or return. Together, the album becomes a map of those vibrations.</p>
+          <button class="angsf-story-toggle" id="angsfStoryToggle" type="button" aria-expanded="false" aria-controls="angsfStoryPanel">
+            <span class="angsf-toggle-label">Read the full album story</span>
+            <span class="angsf-toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+      <div class="angsf-story-panel" id="angsfStoryPanel" hidden>
+        <div class="angsf-story-panel-inner">
+          <div class="angsf-story-body">
+        <p>ALL NEW GOOD SONGS FOR GUITAR is my first album of instrumental fingerstyle guitar compositions. All songs were written for solo acoustic steel-string guitar.</p>
+<p>Collectively, the theme of each piece is the energy created by the interaction of myself and another person—or animal; I’m a big pet person. Each involvement with another strikes me as having a unique set of vibrations, a unique frequency and amplitude. In other words, each interaction has its own music, its own melody and force. This is the foundation upon which each piece is built. I begin by actually “hearing” various aspects of the relationship.</p>
+<p>I studied classical guitar when I was about twelve years old. My teacher was Ric Chrislip, the classical guitarist and lutenist for the Chicago Symphony. He showed me how to play melody, harmony, and counterpoint at once as a soloist. I didn’t much know what to do with this information at the time, because I was not yet in the ninth grade. But somehow the rudimentary skills that Ric taught me stuck with me.</p>
+<p>During my college years, my next serious teacher, Tony Sano of Albany, taught me the rudiments of working with alternate tunings. He transcribed for me The Beatles’ BLACKBIRD, which can be played in standard tuning; however, the “right” way to play the guitar part of the song is in Open G tuning: DGDGBD, low string to high string. Tony also taught me how to develop my own augmented, non-classical fingerstyle technique.</p>
+<p>After migrating to San Francisco, my close friend Grant Miller—a fingerstyle guitarist and fantastic composer—taught me how to write my way into the fingerstyle technique. He also taught me how to approach open tunings as a composer. Within about a year, I was working on three of my own original fingerstyle compositions: MULE, SUSAN BY THE RIVER, and SONG FOR JAY. SONG FOR JAY is in Open G tuning.</p>
+<p>As time has gone by, I realize that the various inspirations for these pieces lean heavily on what I call The Riddle of the Pet Tiger. The “Tiger” is a metaphor for a person or force that comes into one’s life and teaches an important lesson. But by nature, Tigers can’t stay in anyone’s life permanently. A person can’t keep a Tiger as a pet. These are beings of true force, and they cannot be shackled to anyone’s life but their own.</p>
+<p>Profound sadness, at least in my experience, always accompanies the departure of a Tiger. But they need to leave. That’s the order of the world; there’s no real choice in the matter. I’m willing to bet that the Tiger is sad too.</p>
+<p>I’ve thought about the conundrum of the Pet Tiger for decades, and I thought that I had learned the lesson completely. But then a few years ago I suffered a long hospitalization, which caused me to rethink the whole thing.</p>
+<p>Night after night I was alone; no one came to see me. Then one night I had a vivid dream.</p>
+<p>I was lying in a sleeping bag outside. The ground was flat, dirty, and barren. There was a small fire in front of me, casting strange shadows on the cold ground. I was alone. When I realized that I had no person or dog with me, as I normally would have in a camping situation, I became ill at ease. I was not so much frightened as disoriented.</p>
+<p>There was a long, low sound from something I couldn’t see. I could tell that I was not hearing the ground rumble; rather, I was hearing a growl erupt from the throat of something very large. I realized that my arms were pinned beside me in the sleeping bag. I couldn’t free myself.</p>
+<p>Another low growl, longer this time.</p>
+<p>I was terrified, but I was also very curious. How had I come to be on this barren plain? I felt the sense of being utterly alone, yet something else was also in this strange place. Something had found me while I slept alone.</p>
+<p>The first thing I saw was the tail flicking off to one side behind the fire. Then the Tiger walked toward me, into the light.</p>
+<p>This being was—well, majestic is the only word for it.</p>
+<p>The Tiger continued to growl in the same low register. After a moment, I realized that the animal was purring. She or he, I have no idea which, sat calmly on its haunches between me and the fire.</p>
+<p>The Tiger was protecting me.</p>
+<p>The next morning I discovered that overnight I had been contacted on Facebook by an old friend, a former musical mentor of mine, whom I hadn’t heard from in over forty years.</p>
+<p>The next night, three Tigers appeared in the dream. The next morning revealed two more overnight contacts from old friends. They were from the same era of my life as the first friend who had come to me out of the past the night before. I thought I had lost touch with these people forever. But here they were, over forty years later.</p>
+<p>And that’s how I figured out that sometimes, when you need them, the Tigers come back.</p>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="angsf-tracks" aria-labelledby="angsf-tracks-title">
+      <div class="angsf-track-head">
+        <h2 id="angsf-tracks-title">The songbook.</h2>
+        <p>Select a composition to watch the official video and read the complete story, tuning notes, credits, and tags without leaving the page.</p>
+      </div>
+      <div class="angsf-toolbar">
+        <input class="angsf-search" id="angsfSearch" type="search" placeholder="Search the album…" aria-label="Search tracks">
+        <span class="angsf-count" id="angsfCount">14 works</span>
+      </div>
+      <div class="angsf-grid" id="angsfGrid"></div>
+      <div class="angsf-empty" id="angsfEmpty">No tracks match that search.</div>
+    </section>
+  </div>
+
+  <div class="angsf-modal" id="angsfModal" aria-hidden="true">
+    <div class="angsf-dialog" role="dialog" aria-modal="true" aria-labelledby="angsfModalTitle">
+      <button class="angsf-close" type="button" aria-label="Close video">×</button>
+      <div class="angsf-video"><iframe id="angsfFrame" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="angsf-share-row" aria-label="Share this composition">
+        <span class="angsf-share-label">Share this composition</span>
+        <div class="angsf-share-actions">
+          <a class="angsf-share-link" id="angsfShareFacebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="angsf-share-link" id="angsfShareX" href="#" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="angsf-share-link" id="angsfShareBluesky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a>
+          <a class="angsf-share-link" id="angsfShareEmail" href="#">Email</a>
+          <button class="angsf-share-button" id="angsfShareCopy" type="button">Copy Link</button>
+          <button class="angsf-share-button angsf-share-primary" id="angsfShareNative" type="button">Share</button>
+        </div>
+      </div>
+      <div class="angsf-info">
+        <h3 id="angsfModalTitle"></h3>
+        <div class="angsf-desc" id="angsfDesc"></div>
+        <div class="angsf-tags" id="angsfTags"></div>
+        <a class="angsf-watch" id="angsfWatch" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const angsfVideos = [
+      {
+        id: 'skGMrIu-79Y',
+        title: '1. A Song For Smiling Pete',
+        desc: `YouTube.com/@sethpeterclark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+Written in 2007, this song is dedicated to my father Peter Clark.
+
+This is an instrumental fingerstyle piece composed in Open G tuning, DGDGBD.
+
+A SONG FOR SMILING PETE is the second song I wrote which is dedicated to my father, Peter Clark. I began writing this on the same 2007 Southbound road trip whereupon I wrote THE PEACEMAKER in 2 days. SMILING PETE took me about 6-7 weeks of practice time to write up during and after the trip.
+
+Dad always has always had a nice smile, even when he sometimes has to get me out of one jammed-up situation after another.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio. Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.
+Copyright 2021 Seth Peter Clark`,
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Mike Rutherford, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar]'
+      },
+      { 
+        id: 'iDoWpqcwyY4', 
+        title: '2. Alexis', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+I wrote this in 2012, for a woman that I was crazy about at the time.
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+If you knew Alexis, you would write her a song too.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'bzC59igf78o', 
+        title: '3. Alice The Inquisitive', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+Written in 2014, this song is dedicated to my paternal Grandmother Alice Clark.
+
+This is an instrumental fingerstyle piece composed in Open C tuning, CGCGCE.
+
+Grandma Alice was one of the most curious, introspective and insightful people that I have ever met. 
+
+Finding herself divorced at the age of 40, with only one year of college under her belt from 20 years prior, she returned to college, and quickly gained  her Batchelor's degree.   She then achieved not one but two Master’s degrees, one in Library Science, and one in art history, taking as her focus the Artist Wallace Nutting, who was largely unknown at the time.  
+
+Mr. Nutting's work is far more well-known now, since Grandma got ahold of him.
+
+During the summer of 1994 I was able to spend some real quality time with Grandma.  I moved in with her for a few months while getting on my feet after 2 years of residency at  Mills College.  We shared a two bedroom apartment in Davis, CA.   
+
+At that point I was transitioning into teaching full time at Cogswell College in Sunnyvale, CA.  I also worked for my Aunt Judith Hersh Clark's law office as a paralegal in Sacramento, CA, and on weekends I worked for my Uncle Bruce Clark doing maintenance on his properties in Davis and Winters, CA.  This was a seven day a week grind with a lot of commuting, but I was having a blast getting to know my Cogswell students, and beginning to teach on the college level, even if only as an adjunct.
+
+Alice was known amongst my other family members as a pretty straight arrow.  While we lived together we used to tuck into her kitchen breakfast nook, and talk about anything and everything.  Family, history, science, the importance of information preservation, my music, anything and everything. 
+
+It was during those conversations in the breakfast nook that I became aware of her abiding interest in paranormal phenomena.  She described at length some some of her own personal experiences with the inexplicable.  She also passed along other stories from other family members of paranormal events that they themselves had experienced.
+
+I had more or less been brought up to be a science-minded sceptic. The summer of 1994 was the first time I was invited by someone that I trusted to have a more open mind. 
+
+Grandma Clark certainly was inquisitive.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'xTicfeqdJ_g', 
+        title: "4. Sarah's Song", 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+I have had the privilege of being married to two wonderful women in my life.  This song is dedicated to my 2nd Wife Sarah.  This composition dates back roughly to 1998, the year that Sarah and I fell very very deeply in love.
+
+We split in 2005, and for a period of a year or two the title of this tune was changed to ATTACK OF THE KILLER SQUID.
+
+But time makes me more sentimental as it goes on, and so after a while,  I changed the title back.  I mean, I LIKE the song.  It's not like Sarah gave me nothing. . .
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'k191RqiVzII', 
+        title: "5. Little Molly's Big Idea", 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+LITTLE MOLLY’S BIG IDEA was written for my Sister for her 18th birthday. I started this in 1993, and worked it an re-worked it for years, until Molly turned 18 in 1998.  
+
+Since it’s a pretty difficult piece, I never played it competently for her until she was about thirty.
+
+Oh well. Can’t win ‘em all. 
+
+I can play it really well now. :-)
+
+Also on the bright side, she does have A LOT of big ideas.
+
+This is an instrumental fingerstyle piece composed in Open G tuning, DGDGBD.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'JdEHedqfWZ8', 
+        title: '6. Little Town', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+This is a simple song.  It's dedicated to my hometown, Oneonta NY.
+
+I was originally going to title this piece Smashing Little Town ("Smashing" as in :  "You look simply smashing, my dear!"),  But I was afraid my audience would then assume the song was about Tokyo and Godzilla, so that idea didn't work out at all. . .
+
+Nope.  This music feels like Oneonta.  Imagine yourself walking the streets of Center City in the early evening in the spring time, the air perfumed with the blooming with 1,000,000 different plants that you can smell and taste as the day folds into night. . .
+
+I wrote this piece to put the listener into that headspace.
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'JpNNfnWJAlI', 
+        title: "7. Mom's Song", 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+I composed this song for my Mother Angela Clark.  She is tremendous visual artist, just a powerful force of creation. It was she who inspired me to go into the arts.  Since I can't draw my way out of a paper bag, I settled on music.
+
+My Mother has been an absolutely outstanding, terrific Mother.  She remains an enormous force for good in the world.
+
+This is an instrumental fingerstyle piece composed in standard tuning EADGBE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'XzeazzD7u1g', 
+        title: '8. Mule', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+MULE is a very simple piece.  The music is essentially a 5-4-1 chord progression up and down the neck.  There are a lot of drone strings because I am using open chord forms high up the neck instead of bar chords.
+
+I call this piece MULE because  it’s a good workhorse piece. I wrote this in the early 1990’s and have played it approximately three million times.
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'X2KDi8lSZTA', 
+        title: '9. Song for Jack', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+Written in 2014, this song is dedicated to my nephew Jack Dunigan.  Jack was born in 2012, and gives me a lot of hope for the future of our family.  
+
+He'll keep things interesting, all right.  He writes his own comic books, and he's 14.
+
+I mean, good lord.  When I was 14 I could barely dress myself. . . 
+
+This is an instrumental fingerstyle piece composed in Open C tuning, CGCGCE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'dcxKE3i0qPU', 
+        title: '10. Song For Jay', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+SONG FOR JAY is the first instrumental fingerstyle piece I wrote for guitar. I wrote this in 1991, working off of the tutelage of Grant Miller, who spent months teaching me how to write INTO the fingerstyle guitar form.
+
+This is an instrumental fingerstyle piece composed in Open G tuning DGDGBD. 
+
+This song is written for an old friend.  He was my best friend in the world at the time that SONG FOR JAY was written. But time moves on, and we don’t really speak any more. 
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'ATXAbMizDNY', 
+        title: '11. Song of Myself', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+SONG OF MYSELF is closely related to LITTLE MOLLY’S BIG IDEA in terms of what my hands play on the guitar neck, particularly the descending melodic run in the chorus.  
+
+However, SONG OF MYSELF is written in standard tuning, whereas LITTLE MOLLY’S BIG IDEA is written in Open G tuning. The two pieces sound strangely similar, and yet morph away from each other at the same time.
+
+I’m a big fan of Walt Whitman, of course.
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: '6mxjHgMJs-4', 
+        title: '12. Susan by the River', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+Written in 1991-1992, this song is dedicated to my first wife Suzie Reusswig.
+
+This is an instrumental fingerstyle piece composed in regular tuning, EADGBE.
+
+This is only the second fingerstyle solo piece that I had written.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'qsEzV33oS-w', 
+        title: '13. The Peacemaker', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+Just like A SONG FOR SMILING PETE, this piece was written in 2007,  and is dedicated to my father Peter Clark.
+
+This is an instrumental fingerstyle piece composed in DADGAD tuning.
+
+As usual, Dad had just rescued me from a pretty tangled-up situation, and when I wrote this I was feeling the weight of many complications on my shoulders.  Maybe it was a sort of coping mechanism, but I started exploring some fairly complicated moves on the guitar.  A new tuning, an odd rhythmic structure, and lot's of double-stop hammer-ons.
+
+For whatever reason, this piece came together rather quickly.  I tend to spend weeks, if not months, composing a single piece.  This one manifested itself in it's complete form in less than 48 hours.
+
+This is the second-most difficult tune I play on guitar. NOT BECAUSE OF THE OPEN TUNING, but because of where my fingers need to go.  (You would no doubt be amazed at how much time in my life is devoted to processing thoughts like “Now where the pluperfect HELL DOES MY PINKIE GO AGAIN?”) :-)
+
+This version is featured on my 2022 album ALL NEW GOOD SONGS FOR GUITAR.
+I’m still trying to get a decent performance video of this one. This recording represents the ONLY time I’ve been able to record this piece in a single take.
+
+(For perspective, my first-most difficult piece has never been recorded, and hence remains in a very real way nothing more than a figment of my imagination.  Perhaps I’ll record it this weekend?  The Ugly Couch awaits. . .)
+
+This piece was written on a road trip with my father, Peter Clark.  Ironically, this being such a difficult piece to play, THE PEACEMAKER is by far my quickest writing  turn-around. Sometimes I can take several years writing a piece.  I got this one, fully and completely, in two days once we got to Florida that fall.  And since it’s so hard to play - it features several double-stop hammer-ons - I’ve been practicing it ever since. . .
+
+The title THE PEACEMAKER refers to my Father, who spent an entire lifetime trying to teach his son that peace is always the best option.
+
+This song is featured on my first solo fingerstyle guitar album, ALL NEW GOOD SONGS FOR GUITAR.
+
+The album was recorded November 20-21, 2021, in my Oneonta, NY studio.  Recording, engineering and mixing by Jerid Goss.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      },
+      { 
+        id: 'dIyLWP51rSU', 
+        title: '14. Pet Tiger', 
+        desc: `YouTube.com/@SethPeterClark  
+sethclarkmusic.com
+sethpeterclarkmusic.com
+
+Official Video
+
+As time has gone by, I realize that the various inspirations for these pieces lean heavily on what I call The Riddle Of The Pet Tiger.  The “Tiger” I’m speaking of is a metaphor for a person or force that comes into one’s life and teaches an important lesson.  
+
+But by nature, Tigers can’t stay in anyone’s life permanently.  A person can’t keep a Tiger as a pet.  These are beings of true force, and they cannot be shackled to anyone’s life but their own.
+
+Profound sadness, at least in my experience, always accompanies the departure of a Tiger.  But they need to leave, that’s the order of the world, there’s no real choice in the matter.  I’m willing to bet that the Tiger is sad too.
+
+I’ve thought about the conundrum of the Pet Tiger for decades, and I thought that I had learned the lesson completely.  But then a few years ago I suffered a long hospitalization, which caused me to rethink the whole thing.  
+
+Night after night I was alone, no one came to see me.  Then one night I had a vivid dream:
+I was laying in a sleeping bag outside.  The ground was flat, dirty and barren. There was a small fire in front of me, casting strange shadows on the cold ground.  I was alone.  When I realized that I had no person or dog with me, as I normally would have in a camping situation, I became ill at ease.  I was not so much frightened as disoriented.
+
+There was a long low sound from something I couldn’t see.  I could tell that I was not hearing the ground rumble, rather, I was hearing a growl erupt from the throat of something very large.  I realized that my arms were pinned beside me in the sleeping bag.  I couldn’t free myself.
+
+Another low growl, longer this time.
+
+I was terrified, but I was also very curious.  How had I come to be on this barren plain?  I felt the sense of being utterly alone, yet something else was also in this strange place.  Something had found me while I slept alone.
+
+The first thing I saw was the tail flicking off to one side behind the fire. Then the Tiger walked towards me, into the light. 
+
+ This being was, well, majestic is the only word for it.
+
+The Tiger continued to growl in the same low register.  After a moment, I realized that the animal was purring.  She or he, I have no idea which, sat calmly on its haunches between me and the fire.
+
+The tiger was protecting me.
+
+The next morning I discovered that overnight I had been contacted on Facebook by an old friend, a former musical mentor of mine, whom I hadn’t heard from in over 40 years.
+
+The next night, three Tigers appeared in the dream.  And the next morning revealed two more overnight contacts from old friends.  They were from the same era of my life as the first friend who had come to me out of the past the night before.  I thought I had lost touch with these people forever.  But here they were, over forty years later.
+
+And that’s how I figured out that sometimes, when you need them, the Tigers come back.
+
+This video was recorded on October 13, 2024.  Recorded and produced by Dan Velle.
+
+This version was recorded in a single take.
+
+Produced by Seth Peter Clark and Jerid Goss.  
+Copyright 2021 Seth Peter Clark`, 
+        tags: '[#Official Video, #SethPeterClark@YouTube.com, #sethclarkmusic.com, #sethpeterclarkmusic.com, #Instrumental Guitar, #Uplifting, #Open Tuning, #Trip Folk, #Progressice Rock, #Jorma Kaukonen, #Hot Tuna, #Classical Gas, #Original Guitar Music, #James Taylor, #Leo Kottke, #New Guitar Music, #Best Guitar Music, #Gordon Lightfoot, #Steve Howe, #Fingerstyle Guitar, #Music For Meditation, #Music For Relaxation, #Acid Folk, #Classical Guitar, #Solo Acoustic Guitar, #All New Good Songs For Guitar Album, #YES]' 
+      }
+    ];
+
+  const root = document.getElementById('angsf-album-page');
+  const grid = root.querySelector('#angsfGrid');
+  const modal = root.querySelector('#angsfModal');
+  const frame = root.querySelector('#angsfFrame');
+  const modalTitle = root.querySelector('#angsfModalTitle');
+  const desc = root.querySelector('#angsfDesc');
+  const tags = root.querySelector('#angsfTags');
+  const watch = root.querySelector('#angsfWatch');
+  const closeButton = root.querySelector('.angsf-close');
+  const shareFacebook = root.querySelector('#angsfShareFacebook');
+  const shareX = root.querySelector('#angsfShareX');
+  const shareBluesky = root.querySelector('#angsfShareBluesky');
+  const shareEmail = root.querySelector('#angsfShareEmail');
+  const shareCopy = root.querySelector('#angsfShareCopy');
+  const shareNative = root.querySelector('#angsfShareNative');
+  const search = root.querySelector('#angsfSearch');
+  const count = root.querySelector('#angsfCount');
+  const empty = root.querySelector('#angsfEmpty');
+  let previousFocus = null;
+  let activeTrackIndex = null;
+
+
+  const storyToggle = root.querySelector('#angsfStoryToggle');
+  const storyPanel = root.querySelector('#angsfStoryPanel');
+  const storyToggleLabel = root.querySelector('.angsf-toggle-label');
+
+  if (storyToggle && storyPanel) {
+    storyToggle.addEventListener('click', () => {
+      const isOpen = storyToggle.getAttribute('aria-expanded') === 'true';
+      storyToggle.setAttribute('aria-expanded', String(!isOpen));
+
+      if (isOpen) {
+        storyPanel.classList.remove('is-open');
+        storyToggleLabel.textContent = 'Read the full album story';
+        window.setTimeout(() => {
+          if (!storyPanel.classList.contains('is-open')) {
+            storyPanel.hidden = true;
+          }
+        }, 420);
+      } else {
+        storyPanel.hidden = false;
+        window.requestAnimationFrame(() => {
+          storyPanel.classList.add('is-open');
+        });
+        storyToggleLabel.textContent = 'Close the album story';
+      }
+    });
+  }
+
+  function youtubeThumb(id) {
+    return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  }
+
+  function youtubeWatch(id) {
+    return 'https://www.youtube.com/watch?v=' + id;
+  }
+
+  function youtubeEmbed(id) {
+    return 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+  }
+
+  const angsfAlbumPath = '/albums/all-new-good-songs-for-guitar';
+
+  function cleanTrackTitle(title) {
+    return String(title || '').replace(/^\d+\.\s*/, '').trim();
+  }
+
+  function trackSlug(video, index) {
+    const base = cleanTrackTitle(video.title)
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return base || ('track-' + (index + 1));
+  }
+
+  function trackShareUrl(index) {
+    const url = new URL(angsfAlbumPath, window.location.origin);
+    url.searchParams.set('track', trackSlug(angsfVideos[index], index));
+    return url.toString();
+  }
+
+  function setTrackUrl(index) {
+    const url = new URL(angsfAlbumPath, window.location.origin);
+    url.searchParams.set('track', trackSlug(angsfVideos[index], index));
+
+    /*
+      Only rewrite the browser address on the public album page.
+      This avoids changing the SP Page Builder administrator/editor URL.
+    */
+    if (window.location.pathname.replace(/\/$/, '') === angsfAlbumPath.replace(/\/$/, '')) {
+      window.history.replaceState({angsfTrack:index}, '', url);
+    }
+  }
+
+  function clearTrackUrl() {
+    if (window.location.pathname.replace(/\/$/, '') === angsfAlbumPath.replace(/\/$/, '')) {
+      const url = new URL(angsfAlbumPath, window.location.origin);
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  function updateShareRow(index) {
+    const video = angsfVideos[index];
+    const trackTitle = cleanTrackTitle(video.title);
+    const shareUrl = trackShareUrl(index);
+    const shareText = trackTitle + ' — Seth Peter Clark';
+
+    shareFacebook.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl);
+    shareX.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
+    shareBluesky.href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent(shareText + ' ' + shareUrl);
+    shareEmail.href = 'mailto:?subject=' + encodeURIComponent(shareText) + '&body=' + encodeURIComponent('Listen to ' + trackTitle + ':\n\n' + shareUrl);
+    shareCopy.dataset.url = shareUrl;
+    shareNative.dataset.url = shareUrl;
+    shareNative.dataset.title = trackTitle;
+  }
+
+  function render(list) {
+    grid.replaceChildren();
+    list.forEach((video) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'angsf-card';
+      button.setAttribute('aria-label', 'Play ' + video.title);
+
+      const thumb = document.createElement('div');
+      thumb.className = 'angsf-thumb';
+
+      const image = document.createElement('img');
+      image.loading = 'lazy';
+      image.alt = '';
+      image.src = youtubeThumb(video.id);
+
+      const play = document.createElement('span');
+      play.className = 'angsf-play';
+      play.setAttribute('aria-hidden', 'true');
+      play.textContent = '▶';
+
+      const copy = document.createElement('div');
+      copy.className = 'angsf-card-copy';
+
+      const number = document.createElement('span');
+      number.className = 'angsf-number';
+      number.textContent = 'Composition ' + String(angsfVideos.indexOf(video) + 1).padStart(2, '0');
+
+      const title = document.createElement('h3');
+      title.className = 'angsf-title';
+      title.textContent = video.title.replace(/^\d+\.\s*/, '');
+
+      thumb.append(image, play);
+      copy.append(number, title);
+      button.append(thumb, copy);
+      button.addEventListener('click', () => openModal(video, button));
+      grid.appendChild(button);
+    });
+
+    count.textContent = list.length + (list.length === 1 ? ' work' : ' works');
+    empty.style.display = list.length ? 'none' : 'block';
+  }
+
+  function openModal(video, trigger, syncUrl = true) {
+    const index = angsfVideos.indexOf(video);
+    activeTrackIndex = index;
+    previousFocus = trigger || document.activeElement;
+    frame.src = youtubeEmbed(video.id);
+    modalTitle.textContent = video.title;
+    desc.textContent = video.desc || '';
+    tags.textContent = video.tags || '';
+    watch.href = youtubeWatch(video.id);
+    updateShareRow(index);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (syncUrl) setTrackUrl(index);
+    closeButton.focus();
+  }
+
+  function closeModal(syncUrl = true) {
+    frame.src = '';
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    activeTrackIndex = null;
+    if (syncUrl) clearTrackUrl();
+    if (previousFocus) previousFocus.focus();
+  }
+
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    const filtered = angsfVideos.filter((video) =>
+      [video.title, video.desc, video.tags].join(' ').toLowerCase().includes(query)
+    );
+    render(filtered);
+  });
+
+  shareCopy.addEventListener('click', async () => {
+    const url = shareCopy.dataset.url || window.location.href;
+    const oldLabel = shareCopy.textContent;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      shareCopy.textContent = 'Copied!';
+    } catch (error) {
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      shareCopy.textContent = 'Copied!';
+    }
+
+    window.setTimeout(() => {
+      shareCopy.textContent = oldLabel;
+    }, 1600);
+  });
+
+  shareNative.addEventListener('click', async () => {
+    if (activeTrackIndex === null || activeTrackIndex < 0) return;
+
+    const video = angsfVideos[activeTrackIndex];
+    const trackTitle = cleanTrackTitle(video.title);
+    const url = shareNative.dataset.url || trackShareUrl(activeTrackIndex);
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: trackTitle + ' — Seth Peter Clark',
+          text: 'Listen to ' + trackTitle + ' by Seth Peter Clark.',
+          url: url
+        });
+      } catch (error) {
+        if (error && error.name !== 'AbortError') shareCopy.click();
+      }
+    } else {
+      shareCopy.click();
+    }
+  });
+
+  if (!navigator.share) shareNative.textContent = 'Copy & Share';
+
+  render(angsfVideos);
+
+  const incomingTrack = new URL(window.location.href).searchParams.get('track');
+  if (incomingTrack) {
+    const incomingIndex = angsfVideos.findIndex(
+      (video, index) => trackSlug(video, index) === incomingTrack
+    );
+
+    if (incomingIndex > -1) {
+      window.setTimeout(
+        () => openModal(angsfVideos[incomingIndex], null, false),
+        80
+      );
+    }
+  }
+})();
+</script>
