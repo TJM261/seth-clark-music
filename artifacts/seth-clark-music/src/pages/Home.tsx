@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import AlternateShowcase from '@/components/AlternateShowcase';
 import AboutSethFeature from '@/components/AboutSethFeature';
 import FeaturedAlbumsFeature from '@/components/FeaturedAlbumsFeature';
+import SignalBand from '@/components/SignalBand';
 import SoundBridge from '@/components/SoundBridge';
 import '../styles/home.css';
 
@@ -35,12 +36,7 @@ export default function Home() {
     <div id="spc-new-home">
       <AlternateShowcase />
 
-      <div className="snh-marquee" aria-hidden="true">
-        <div className="snh-marquee-track">
-          <span>Solo acoustic guitar</span><span>Electronic percussion orchestra</span><span>Direct digital synthesis</span><span>Alternate tunings</span><span>Science-fiction soundscapes</span>
-          <span>Solo acoustic guitar</span><span>Electronic percussion orchestra</span><span>Direct digital synthesis</span><span>Alternate tunings</span><span>Science-fiction soundscapes</span>
-        </div>
-      </div>
+      <SignalBand />
 
       <AboutSethFeature />
       <FeaturedAlbumsFeature />

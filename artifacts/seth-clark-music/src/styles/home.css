@@ -92,16 +92,6 @@
 .snh-badge-three{left:2%;top:2%;background:var(--spc-coral);transform:rotate(-8deg)}
 .snh-badge-four{right:19%;bottom:-10px;background:#f0d1bc;transform:rotate(6deg)}
 
-/* MARQUEE */
-.snh-marquee{overflow:hidden;border-block:1px solid var(--spc-ink);background:var(--spc-acid)}
-.snh-marquee-track{display:flex;width:max-content;animation:snhScroll 30s linear infinite}
-.snh-marquee span{
-  padding:14px 22px;white-space:nowrap;font:700 .84rem/1 'Space Grotesk';
-  letter-spacing:.13em;text-transform:uppercase
-}
-.snh-marquee span:after{content:'✦';margin-left:44px}
-@keyframes snhScroll{to{transform:translateX(-50%)}}
-
 /* SOUND BRIDGE SHOWCASE */
 .snh-bridge{padding:clamp(64px,8vw,112px) 0;background:#f7f0ea}
 .snh-bridge-heading{
@@ -334,7 +324,6 @@
 }
 
 @media(prefers-reduced-motion:reduce){
-  .snh-marquee-track{animation:none}
   .snh-bridge-wave span,.snh-bridge-art{animation:none}
   .snh-reveal{opacity:1;transform:none}
   #spc-new-home *{transition-duration:.01ms!important;scroll-behavior:auto!important}
