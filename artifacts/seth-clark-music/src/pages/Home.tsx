@@ -68,7 +68,8 @@ export default function Home() {
         </div>
       </section>
 
-      <AlternateShowcase />
+      <AlternateShowcase variant="classic" />
+      <AlternateShowcase variant="split" />
 
       <div className="snh-marquee" aria-hidden="true">
         <div className="snh-marquee-track">
