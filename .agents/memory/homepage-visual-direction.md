@@ -14,3 +14,9 @@ For the transition immediately below the showcase, avoid bright scrolling marque
 **Why:** The user rejected those approaches in successive attempts and asked for a completely new idea, not a restyling of the same strip.
 
 **How to apply:** If this transition needs another revision, reconsider its structure and purpose first rather than iterating on those motifs.
+
+The five original sound terms in the transition are required content, even when its visual treatment changes. The user prefers the chosen dark-plum ribbon without atmospheric blending above or below it.
+
+**Why:** An editorial rewrite lost the terms the user wanted to keep; after selecting a reference, the user explicitly reversed a request for surrounding haze and asked for only the solid bar.
+
+**How to apply:** Preserve the exact terms unless the user asks to change them. Keep the ribbon solid and distinct from neighboring sections unless they request a different transition.
