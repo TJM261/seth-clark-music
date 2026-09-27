@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import '../styles/header.css';
 
 const MENU_ITEMS = [
   { label: 'Home', href: '/', isLocal: true },
@@ -68,30 +69,31 @@ export default function Header() {
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex space-x-8">
+          <nav aria-label="Main navigation" className="scm-nav-ribbon hidden lg:flex">
             {MENU_ITEMS.map((item) => (
-              <div key={item.label} className="relative group">
+              <div key={item.label} className="scm-nav-item relative group">
                 {item.isLocal ? (
-                  <Link href={item.href} className="flex items-center text-white hover:text-[#50d1d1] font-medium tracking-wide py-2 transition-colors">
+                  <Link href={item.href} className="scm-nav-link" aria-current={location === item.href ? 'page' : undefined}>
                     {item.label}
                   </Link>
                 ) : (
-                  <a href={item.href} className="flex items-center text-white hover:text-[#50d1d1] font-medium tracking-wide py-2 transition-colors">
+                  <a href={item.href} className="scm-nav-link" aria-current={location === item.href ? 'page' : undefined}>
                     {item.label}
-                    {item.children && <ChevronDown className="ml-1 h-4 w-4 text-white/70 group-hover:text-[#50d1d1] transition-colors" />}
+                    {item.children && <ChevronDown className="scm-nav-chevron ml-1 h-4 w-4" aria-hidden="true" />}
                   </a>
                 )}
                 
                 {/* Desktop Dropdown */}
                 {item.children && (
-                  <div className="absolute left-0 mt-0 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 transform origin-top-left translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 z-50">
-                    <div className="bg-white rounded-lg shadow-xl ring-1 ring-black ring-opacity-5 overflow-hidden border border-gray-100 mt-2">
-                      <div className="py-2">
+                  <div className="scm-dropdown">
+                    <div className="scm-dropdown-panel">
+                      <div className="scm-dropdown-list">
                         {item.children.map((child) => (
                           <a 
                             key={child.label} 
                             href={child.href} 
-                            className="block px-4 py-3 text-sm text-gray-700 hover:bg-slate-50 hover:text-cyan-600 transition-colors"
+                            className="scm-dropdown-link"
+                            aria-current={location === child.href ? 'page' : undefined}
                           >
                             {child.label}
                           </a>
@@ -108,11 +110,11 @@ export default function Header() {
           <div className="flex items-center lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-               className="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-[#50d1d1] hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#50d1d1] transition-colors"
+              className="scm-menu-trigger"
               aria-expanded={isOpen}
-               aria-controls="mobile-navigation"
+              aria-controls="mobile-navigation"
             >
-               <span className="sr-only">{isOpen ? 'Close main menu' : 'Open main menu'}</span>
+              <span className="sr-only">{isOpen ? 'Close main menu' : 'Open main menu'}</span>
               {isOpen ? (
                 <X className="block h-6 w-6" aria-hidden="true" />
               ) : (
@@ -124,8 +126,8 @@ export default function Header() {
       </div>
 
       {/* Mobile menu */}
-       <div id="mobile-navigation" className={`lg:hidden absolute w-full bg-white border-b border-gray-200 transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[calc(100vh-96px)] opacity-100 visible overflow-y-auto' : 'max-h-0 opacity-0 invisible overflow-hidden'}`}>
-        <div className="px-4 pt-2 pb-6 space-y-1 sm:px-6">
+      <div id="mobile-navigation" className={`scm-mobile-menu lg:hidden absolute w-full transition-all duration-300 ease-in-out ${isOpen ? 'max-h-[calc(100vh-96px)] opacity-100 visible overflow-y-auto' : 'max-h-0 opacity-0 invisible overflow-hidden'}`}>
+        <div className="scm-mobile-inner">
           {MENU_ITEMS.map((item) => (
             <MobileMenuItem key={item.label} item={item} />
           ))}
@@ -139,14 +141,14 @@ function MobileMenuItem({ item }: { item: any }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="block border-b border-gray-100 last:border-0">
+    <div className="scm-mobile-item">
       <div className="flex items-center justify-between">
         {item.isLocal ? (
-          <Link href={item.href} className="flex-1 block py-4 text-base font-medium text-gray-900 hover:text-cyan-600">
+          <Link href={item.href} className="scm-mobile-link">
             {item.label}
           </Link>
         ) : (
-          <a href={item.href} className="flex-1 block py-4 text-base font-medium text-gray-900 hover:text-cyan-600">
+          <a href={item.href} className="scm-mobile-link">
             {item.label}
           </a>
         )}
@@ -154,7 +156,7 @@ function MobileMenuItem({ item }: { item: any }) {
         {item.children && (
           <button 
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-4 text-gray-500 hover:text-cyan-600 focus:outline-none"
+            className="scm-mobile-expand"
             aria-expanded={isExpanded}
             aria-label={`Toggle ${item.label} submenu`}
           >
@@ -169,7 +171,7 @@ function MobileMenuItem({ item }: { item: any }) {
             <a 
               key={child.label} 
               href={child.href} 
-              className="block py-3 text-sm font-medium text-gray-600 hover:text-cyan-600"
+              className="scm-mobile-sublink"
             >
               {child.label}
             </a>

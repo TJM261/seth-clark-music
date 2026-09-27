@@ -1,0 +1,190 @@
+.scm-nav-ribbon {
+  align-items: center;
+  gap: 28px;
+  padding: 0 22px;
+  border: 1px solid #d7a977;
+  border-radius: 999px;
+  background: #2b102f;
+  box-shadow: 0 8px 26px rgba(16, 8, 22, .28);
+  color: #f8dfc6;
+}
+
+.scm-nav-item + .scm-nav-item::before {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: -19px;
+  transform: translateY(-50%);
+  color: #edbf8b;
+  font-size: .67rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.scm-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: #f8e9d8;
+  font: 600 .88rem/1.2 'DM Sans', sans-serif;
+  letter-spacing: .025em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.scm-nav-link:hover,
+.scm-nav-link:focus-visible,
+.scm-nav-link[aria-current="page"],
+.scm-nav-item:focus-within > .scm-nav-link {
+  color: #edbf8b;
+}
+
+.scm-nav-chevron {
+  color: #edbf8b;
+  transition: transform .2s ease;
+}
+
+.scm-nav-item:hover .scm-nav-chevron,
+.scm-nav-item:focus-within .scm-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.scm-nav-link:focus-visible,
+.scm-dropdown-link:focus-visible,
+.scm-menu-trigger:focus-visible,
+.scm-mobile-link:focus-visible,
+.scm-mobile-expand:focus-visible,
+.scm-mobile-sublink:focus-visible {
+  outline: 2px solid #edbf8b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.scm-dropdown {
+  position: absolute;
+  z-index: 60;
+  top: 100%;
+  left: -14px;
+  width: 268px;
+  padding-top: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(7px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.scm-nav-item:nth-last-child(2) .scm-dropdown {
+  left: auto;
+  right: -14px;
+}
+
+.scm-nav-item:hover .scm-dropdown,
+.scm-nav-item:focus-within .scm-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scm-dropdown-panel {
+  overflow: hidden;
+  border: 1px solid #d7a977;
+  border-radius: 14px;
+  background: #2b102f;
+  box-shadow: 0 18px 40px rgba(12, 6, 20, .5);
+}
+
+.scm-dropdown-list { padding: 7px 0; }
+
+.scm-dropdown-link {
+  display: block;
+  padding: 11px 16px;
+  color: #f8e9d8;
+  font: 500 .86rem/1.4 'DM Sans', sans-serif;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease;
+}
+
+.scm-dropdown-link + .scm-dropdown-link {
+  border-top: 1px solid rgba(215, 169, 119, .16);
+}
+
+.scm-dropdown-link:hover,
+.scm-dropdown-link:focus-visible,
+.scm-dropdown-link[aria-current="page"] {
+  background: rgba(237, 191, 139, .13);
+  color: #edbf8b;
+}
+
+.scm-menu-trigger {
+  display: inline-flex;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7a977;
+  border-radius: 14px;
+  background: #2b102f;
+  color: #f8e9d8;
+  box-shadow: 0 8px 22px rgba(16, 8, 22, .27);
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease;
+}
+
+.scm-menu-trigger:hover { background: #3b1940; color: #edbf8b; }
+
+.scm-mobile-menu {
+  border-top: 1px solid #d7a977;
+  border-bottom: 1px solid #d7a977;
+  background: #2b102f;
+  color: #f8e9d8;
+  box-shadow: 0 18px 36px rgba(12, 6, 20, .4);
+}
+
+.scm-mobile-inner { padding: 8px 24px 22px; }
+.scm-mobile-item { border-bottom: 1px solid rgba(215, 169, 119, .28); }
+.scm-mobile-item:last-child { border-bottom: 0; }
+
+.scm-mobile-link {
+  display: block;
+  flex: 1;
+  padding: 15px 0;
+  color: #f8e9d8;
+  font: 600 1rem/1.35 'DM Sans', sans-serif;
+  text-decoration: none;
+}
+
+.scm-mobile-expand {
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  color: #edbf8b;
+  cursor: pointer;
+}
+
+.scm-mobile-sublink {
+  display: block;
+  padding: 11px 0;
+  color: #e8cbb0;
+  font: 500 .88rem/1.4 'DM Sans', sans-serif;
+  text-decoration: none;
+}
+
+.scm-mobile-link:hover,
+.scm-mobile-link:focus-visible,
+.scm-mobile-sublink:hover,
+.scm-mobile-sublink:focus-visible,
+.scm-mobile-expand:hover {
+  color: #edbf8b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scm-nav-ribbon *,
+  .scm-mobile-menu *,
+  .scm-menu-trigger,
+  .scm-dropdown {
+    transition: none;
+  }
+}
