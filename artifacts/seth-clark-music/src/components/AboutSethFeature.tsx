@@ -5,6 +5,9 @@ const portrait = 'https://sethpeterclarkmusic.com/images/2026/06/17/seth-peter-c
 export default function AboutSethFeature() {
   return (
     <section id="about-seth-feature" className="asf" aria-labelledby="asf-title">
+      <div className="asf-ripples" aria-hidden="true">
+        <span /><span /><span /><span />
+      </div>
       <div className="asf-inner">
         <div className="asf-topline snh-reveal">
           <span className="asf-section-number">01 / THE PERSON BEHIND THE SOUND</span>

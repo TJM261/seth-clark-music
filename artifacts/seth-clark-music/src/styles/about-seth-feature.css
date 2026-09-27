@@ -1,6 +1,6 @@
 .asf {
-  --asf-blue: #103b49;
-  --asf-deep: #092d39;
+  --asf-blue: #32163d;
+  --asf-deep: #240f30;
   --asf-cream: #f8eddf;
   --asf-coral: #ee9b80;
   position: relative;
@@ -14,11 +14,56 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: .32;
-  background: radial-gradient(ellipse at 85% 68%, #27616b 0%, transparent 46%);
+  opacity: .17;
+  background: url('https://sethpeterclarkmusic.com/images/bagallery/original/dance.jpeg') center / cover no-repeat;
+  mix-blend-mode: screen;
+}
+.asf::after {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 71% 52%, rgba(159,96,196,.23), transparent 49%),
+    radial-gradient(ellipse at 21% 72%, rgba(113,51,118,.3), transparent 44%);
+  animation: asf-water-drift 17s ease-in-out infinite alternate;
+}
+.asf-ripples {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.asf-ripples span {
+  position: absolute;
+  top: 52%;
+  left: 72%;
+  width: min(92vw, 1100px);
+  aspect-ratio: 1;
+  border: 1.5px solid rgba(225,184,248,.45);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(217,153,255,.18), inset 0 0 22px rgba(217,153,255,.12);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.18);
+  animation: asf-ripple 12s cubic-bezier(.23,.45,.6,1) infinite;
+}
+.asf-ripples span:nth-child(2) { animation-delay: -3s; }
+.asf-ripples span:nth-child(3) { animation-delay: -6s; }
+.asf-ripples span:nth-child(4) { animation-delay: -9s; }
+@keyframes asf-ripple {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.18); }
+  16% { opacity: .42; }
+  72% { opacity: .2; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.48); }
+}
+@keyframes asf-water-drift {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.08); }
 }
 .asf-inner {
   position: relative;
+  z-index: 2;
   width: min(1360px, calc(100% - 80px));
   margin: 0 auto;
   padding: 35px 0 32px;
@@ -31,7 +76,7 @@
   font: 700 .64rem/1.3 'DM Sans', sans-serif;
   letter-spacing: .2em;
 }
-.asf-topline { color: #a9d1cc; }
+.asf-topline { color: #d7bbdc; }
 .asf-topline-rule { flex: 1; height: 1px; background: rgba(248,237,223,.26); }
 .asf-topline-end { color: var(--asf-cream); }
 .asf-layout {
@@ -84,7 +129,7 @@
 .asf-detail {
   max-width: 500px;
   margin: 0;
-  color: #bad1d0;
+  color: #dcc8de;
   font: 400 clamp(.95rem, 1.1vw, 1.04rem)/1.78 'DM Sans', sans-serif;
 }
 .asf-link {
@@ -132,7 +177,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 76%, rgba(9,45,57,.62));
+  background: linear-gradient(180deg, transparent 76%, rgba(36,15,48,.65));
 }
 .asf-image-index {
   position: absolute;
@@ -148,7 +193,7 @@
   justify-content: space-between;
   gap: 18px;
   padding-top: 18px;
-  color: #bad1d0;
+  color: #dcc8de;
   font: 700 .58rem/1.5 'DM Sans', sans-serif;
   letter-spacing: .13em;
 }
@@ -161,7 +206,7 @@
 .asf-footer {
   padding-top: 22px;
   border-top: 1px solid rgba(248,237,223,.26);
-  color: #bad1d0;
+  color: #dcc8de;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -180,6 +225,7 @@
   .asf-image-wrap { aspect-ratio: 1.15; }
 }
 @media (max-width: 620px) {
+  .asf-ripples span { top: 58%; left: 55%; width: 140vw; }
   .asf-inner { width: calc(100% - 36px); padding: 24px 0 25px; }
   .asf-topline { gap: 10px; font-size: .54rem; letter-spacing: .11em; }
   .asf-topline-end { display: none; }
@@ -197,4 +243,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .asf-link, #spc-new-home .asf-image-wrap img { transition: none; }
+  .asf::after, .asf-ripples span { animation: none; }
+  .asf-ripples span:first-child { opacity: .22; transform: translate(-50%, -50%) scale(.85); }
 }
