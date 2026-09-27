@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import SoundBridge from '@/components/SoundBridge';
 import '../styles/home.css';
 
 export default function Home() {
@@ -72,6 +73,8 @@ export default function Home() {
           <span>Solo acoustic guitar</span><span>Electronic percussion orchestra</span><span>Direct digital synthesis</span><span>Alternate tunings</span><span>Science-fiction soundscapes</span>
         </div>
       </div>
+
+      <SoundBridge />
 
       <section className="snh-section snh-intro">
         <div className="snh-shell snh-intro-grid">
