@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import AlternateShowcase from '@/components/AlternateShowcase';
 import AboutSethFeature from '@/components/AboutSethFeature';
+import FeaturedAlbumsFeature from '@/components/FeaturedAlbumsFeature';
 import SoundBridge from '@/components/SoundBridge';
 import '../styles/home.css';
 
@@ -42,6 +43,7 @@ export default function Home() {
       </div>
 
       <AboutSethFeature />
+      <FeaturedAlbumsFeature />
 
       <SoundBridge />
 
@@ -116,38 +118,6 @@ export default function Home() {
                 <a className="snh-btn" href="/albums/electronica-for-mammals">Hear the pre-release →</a>
               </div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="snh-section snh-about">
-        <div className="snh-shell snh-about-grid">
-          <div className="snh-about-image snh-reveal">
-            <img src="https://sethpeterclarkmusic.com/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg" alt="Seth Peter Clark" />
-            <div className="snh-note">Composer, fingerstyle guitarist, electronic musician, teacher, and lifelong explorer of sound.</div>
-          </div>
-
-          <div className="snh-about-copy snh-reveal">
-            <span className="snh-kicker" style={{ color: 'var(--spc-cyan)' }}>About Seth</span>
-            <h2 className="snh-display">Classical foundations. Eclectic roots. No fixed destination.</h2>
-            <p>The journey began with classical guitar lessons as a Beatles-obsessed twelve-year-old in upstate New York, expanded through jazz ensemble, marching percussion, and concert band, and eventually moved into alternate tunings, electronic composition, and radical sound design.</p>
-
-            <div className="snh-journey">
-              <div className="snh-journey-item">
-                <span className="snh-journey-number">01</span>
-                <div><h3>Acoustic revelation</h3><p>Fingerstyle composition became a way to combine melody, harmony, counterpoint, and personal narrative in a single performance.</p></div>
-              </div>
-              <div className="snh-journey-item">
-                <span className="snh-journey-number">02</span>
-                <div><h3>Electronic frontier</h3><p>Studies in algorithmic composition, recording media, synthesis, improvisation, and experimental systems opened an entirely different sonic language.</p></div>
-              </div>
-              <div className="snh-journey-item">
-                <span className="snh-journey-number">03</span>
-                <div><h3>Synthesizing two worlds</h3><p>Today, acoustic intimacy and science-fiction scale continue to inform and challenge one another.</p></div>
-              </div>
-            </div>
-
-            <a className="snh-btn snh-btn-light" href="/about-me">Read the complete biography →</a>
           </div>
         </div>
       </section>

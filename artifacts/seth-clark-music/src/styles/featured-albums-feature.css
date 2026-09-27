@@ -1,0 +1,331 @@
+.faf {
+  --faf-ink: #11141e;
+  --faf-paper: #f3ede5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #11141e;
+  color: var(--faf-paper);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.faf,
+.faf * { box-sizing: border-box; }
+
+/* Both moving layers are confined to the scenery. The content itself never shifts. */
+.faf::before,
+.faf::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -4%;
+  background: url('https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg') center / cover no-repeat;
+}
+.faf::before {
+  opacity: .17;
+  animation: faf-horizon-breathe 19s ease-in-out infinite alternate;
+}
+.faf::after {
+  opacity: .08;
+  background-position: 52% center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 35%, #000 48%, transparent 61%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 35%, #000 48%, transparent 61%, transparent 100%);
+  animation: faf-heat-pass 11s ease-in-out infinite alternate;
+}
+@keyframes faf-horizon-breathe {
+  from { transform: translate3d(-.6%, -.25%, 0) scale(1.008) skewX(-.18deg); }
+  to { transform: translate3d(.6%, .35%, 0) scale(1.035) skewX(.18deg); }
+}
+@keyframes faf-heat-pass {
+  from { transform: translate3d(-12%, .35%, 0) scale(1.016) skewY(-.25deg); }
+  to { transform: translate3d(12%, -.35%, 0) scale(1.038) skewY(.25deg); }
+}
+
+.faf-inner {
+  width: min(1380px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: clamp(80px, 9vw, 136px) 0 72px;
+}
+.faf-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(275px, .65fr);
+  align-items: end;
+  gap: clamp(40px, 8vw, 140px);
+  margin-bottom: clamp(72px, 9vw, 138px);
+}
+.faf-kicker,
+.faf-overline,
+.faf-record-index,
+.faf-record-foot,
+.faf-bottomline {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.faf-kicker { display: inline-flex; align-items: center; gap: 16px; color: #7bdbda; }
+.faf-kicker::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+.faf-masthead h2 {
+  max-width: 930px;
+  margin: 27px 0 0;
+  font: 500 clamp(3.8rem, 7.6vw, 8.8rem)/.91 'Space Grotesk', sans-serif;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.faf-masthead h2 span { display: block; }
+.faf-masthead h2 em {
+  color: #a7d8d1;
+  font: 400 .76em/1.05 'Lora', serif;
+  letter-spacing: -.07em;
+}
+.faf-intro {
+  max-width: 340px;
+  padding: 22px 0 4px 24px;
+  border-left: 1px solid rgba(215,225,224,.39);
+  color: #c8c6c7;
+  font-size: clamp(.96rem, 1.2vw, 1.1rem);
+  line-height: 1.8;
+}
+
+.faf-sequence { position: relative; }
+.faf-sequence::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 25px;
+  bottom: 48px;
+  width: 1px;
+  background: linear-gradient(to bottom, #7bdbda, #dfb29b 32%, #b6c885 64%, #b39cb0);
+  opacity: .5;
+}
+.faf-record {
+  --accent: #89d9d5;
+  --surface: #122c39;
+  --halo: rgba(69,168,182,.22);
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: clamp(21px, 3vw, 44px);
+}
+.faf-record + .faf-record { margin-top: clamp(42px, 6.8vw, 104px); }
+.faf-record-marker {
+  position: relative;
+  z-index: 2;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: #11141e;
+  color: var(--accent);
+  font: 600 .72rem/1 'Space Grotesk', sans-serif;
+}
+.faf-record-panel {
+  position: relative;
+  min-height: 525px;
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 31%, transparent);
+  box-shadow: 0 27px 65px rgba(1,3,12,.22);
+}
+.faf-record-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 8% 92%, var(--halo), transparent 63%);
+}
+.faf-art {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 525px;
+  margin: 0;
+  overflow: hidden;
+  background: #1a2532;
+}
+.faf-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 65%, var(--surface) 100%);
+}
+.faf-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.faf-record-panel:hover .faf-art img { transform: scale(1.045); }
+.faf-art figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 26px;
+  bottom: 24px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.38);
+  background: rgba(15,19,24,.74);
+  color: #eae9e4;
+  font: 700 .57rem/1.4 'DM Sans', sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.faf-record-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(30px, 4.6vw, 68px) clamp(30px, 5vw, 76px) 35px;
+}
+.faf-overline { color: var(--accent); }
+.faf-record-index { margin-left: auto; color: rgba(243,237,229,.42); }
+.faf-record-top { width: 100%; display: flex; align-items: start; justify-content: space-between; gap: 15px; }
+.faf-record-copy h3 {
+  max-width: 670px;
+  margin: auto 0 24px;
+  padding-top: 35px;
+  color: #f4f0e8;
+  font: 500 clamp(2.8rem, 4.5vw, 5.4rem)/.94 'Space Grotesk', sans-serif;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.faf-record-copy p {
+  max-width: 520px;
+  margin: 0 0 30px;
+  color: #d0d0ce;
+  font-size: clamp(.96rem, 1.18vw, 1.08rem);
+  line-height: 1.75;
+}
+.faf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 48px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--accent);
+  color: #f4f0e8 !important;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color .25s ease, gap .25s ease;
+}
+.faf-cta span:last-child { color: var(--accent); font-size: 1.35rem; line-height: 1; }
+.faf-cta:hover { color: var(--accent) !important; gap: 41px; }
+.faf-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.faf-record-foot {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-top: 42px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(243,237,229,.22);
+  color: rgba(243,237,229,.53);
+  letter-spacing: .13em;
+}
+.faf-record-foot span:last-child { color: var(--accent); text-align: right; }
+
+/* One continuous itinerary, four completely different rooms. */
+.faf-record--guitar { --accent: #ebc2a8; --surface: #302626; --halo: rgba(205,135,100,.25); }
+.faf-record--guitar .faf-record-panel { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
+.faf-record--guitar .faf-art { grid-column: 2; grid-row: 1; }
+.faf-record--guitar .faf-art::after { background: linear-gradient(270deg, transparent 66%, var(--surface) 100%); }
+.faf-record--guitar .faf-record-copy { grid-column: 1; grid-row: 1; }
+.faf-record--guitar .faf-record-copy h3 { font-family: 'Lora', serif; font-weight: 400; letter-spacing: -.06em; line-height: 1.05; }
+.faf-record--guitar .faf-record-panel::before { background: radial-gradient(ellipse at 22% 80%, var(--halo), transparent 62%); }
+
+.faf-record--mantis { --accent: #bfce89; --surface: #1b2921; --halo: rgba(119,153,80,.22); }
+.faf-record--mantis .faf-record-panel { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+.faf-record--mantis .faf-art img { object-position: center 34%; }
+.faf-record--mantis .faf-art::after { background: linear-gradient(90deg, transparent 63%, var(--surface) 100%); }
+.faf-record--mantis .faf-record-copy h3 { font-size: clamp(4rem, 7vw, 8rem); }
+
+.faf-record--mammals { --accent: #e7ac91; --surface: #292638; --halo: rgba(163,100,119,.25); }
+.faf-record--mammals .faf-record-panel { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
+.faf-record--mammals .faf-art { grid-column: 2; grid-row: 1; }
+.faf-record--mammals .faf-art::after { background: linear-gradient(270deg, transparent 63%, var(--surface) 100%); }
+.faf-record--mammals .faf-art img { object-position: center 48%; }
+.faf-record--mammals .faf-record-copy { grid-column: 1; grid-row: 1; }
+.faf-record--mammals .faf-record-panel::before { background: radial-gradient(ellipse at 16% 82%, var(--halo), transparent 63%); }
+.faf-record--mammals .faf-overline { display: inline-flex; align-items: center; gap: 10px; }
+.faf-record--mammals .faf-overline::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.faf-bottomline {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: clamp(72px, 9vw, 120px) 0 0 90px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(243,237,229,.29);
+  color: rgba(243,237,229,.55);
+}
+.faf-bottomline span:last-child { color: #a7d8d1; }
+
+@media (max-width: 1050px) {
+  .faf-inner { width: min(100% - 48px, 900px); }
+  .faf-masthead { grid-template-columns: 1fr; gap: 20px; }
+  .faf-intro { max-width: 600px; }
+  .faf-record-panel,
+  .faf-record--guitar .faf-record-panel,
+  .faf-record--mantis .faf-record-panel,
+  .faf-record--mammals .faf-record-panel { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .faf-record--guitar .faf-record-panel,
+  .faf-record--mammals .faf-record-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .faf-record-copy { padding: 31px 30px; }
+  .faf-record-copy h3 { font-size: clamp(2.55rem, 4.5vw, 4.1rem); }
+  .faf-record--mantis .faf-record-copy h3 { font-size: clamp(4rem, 7vw, 6rem); }
+  .faf-art { min-height: 510px; }
+}
+@media (max-width: 700px) {
+  .faf-inner { width: calc(100% - 32px); padding: 73px 0 35px; }
+  .faf-masthead { margin-bottom: 63px; }
+  .faf-masthead h2 { font-size: clamp(3.4rem, 12.8vw, 5.8rem); }
+  .faf-masthead h2 span { display: inline; }
+  .faf-masthead h2 em { display: block; margin-top: 4px; }
+  .faf-intro { padding-left: 17px; }
+  .faf-sequence::before { left: 12px; }
+  .faf-record { grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+  .faf-record + .faf-record { margin-top: 38px; }
+  .faf-record-marker { width: 26px; height: 26px; font-size: .55rem; }
+  .faf-record-panel,
+  .faf-record--guitar .faf-record-panel,
+  .faf-record--mantis .faf-record-panel,
+  .faf-record--mammals .faf-record-panel { display: flex; flex-direction: column; min-height: 0; }
+  .faf-art,
+  .faf-record--guitar .faf-art,
+  .faf-record--mammals .faf-art { order: 0; width: 100%; min-height: 0; height: auto; aspect-ratio: 1.16; }
+  .faf-art::after,
+  .faf-record--guitar .faf-art::after,
+  .faf-record--mantis .faf-art::after,
+  .faf-record--mammals .faf-art::after { background: linear-gradient(180deg, transparent 72%, var(--surface) 100%); }
+  .faf-record-copy,
+  .faf-record--guitar .faf-record-copy,
+  .faf-record--mammals .faf-record-copy { order: 1; padding: 22px 22px 26px; }
+  .faf-record-copy h3 { margin: 28px 0 18px; padding: 0; font-size: clamp(2.5rem, 9vw, 4rem); }
+  .faf-record--mantis .faf-record-copy h3 { font-size: clamp(3.8rem, 15vw, 6rem); }
+  .faf-record-copy p { margin-bottom: 22px; font-size: .94rem; }
+  .faf-record-foot { margin-top: 34px; font-size: .58rem; }
+  .faf-art figcaption { left: 15px; bottom: 15px; font-size: .52rem; }
+  .faf-bottomline { margin: 65px 0 0 36px; font-size: .57rem; }
+}
+@media (max-width: 390px) {
+  .faf-record-copy { padding-inline: 17px; }
+  .faf-record-index { display: none; }
+  .faf-bottomline span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faf::before, .faf::after { animation: none; transform: none; }
+  .faf-art img, .faf-cta { transition: none; }
+}

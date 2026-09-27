@@ -237,27 +237,6 @@
 
 
 
-/* ABOUT */
-.snh-about{position:relative;background:var(--spc-plum);color:#fff}
-.snh-about:before{
-  content:'';position:absolute;inset:0;opacity:.10;
-  background:url('https://sethpeterclarkmusic.com/images/bagallery/original/dance.jpeg') center/cover no-repeat;mix-blend-mode:screen
-}
-.snh-about-grid{position:relative;display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(44px,7vw,95px);align-items:center}
-.snh-about-image{position:relative;max-width:510px}
-.snh-about-image img{aspect-ratio:.82;object-fit:cover;border-radius:260px 260px 28px 28px;border:1px solid rgba(255,255,255,.25);box-shadow:var(--spc-shadow)}
-.snh-note{
-  width:76%;margin:-35px 12px 0 auto;position:relative;padding:18px 20px;
-  background:var(--spc-coral);color:var(--spc-ink);font-weight:700;transform:rotate(-2deg)
-}
-.snh-about h2{font-size:clamp(2.8rem,5.8vw,5.9rem);line-height:.93;margin:13px 0 24px}
-.snh-about-copy>p{font-size:1.08rem;line-height:1.8;color:rgba(255,255,255,.78)}
-.snh-journey{margin:34px 0;border-top:1px solid rgba(255,255,255,.18)}
-.snh-journey-item{display:grid;grid-template-columns:44px 1fr;gap:17px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.snh-journey-number{color:var(--spc-acid);font:700 .92rem 'Space Grotesk'}
-.snh-journey-item h3{font:700 1.2rem 'Space Grotesk';margin:0 0 6px}
-.snh-journey-item p{margin:0;color:rgba(255,255,255,.66);line-height:1.58}
-
 /* LISTEN */
 .snh-listen{background:var(--spc-paper)}
 .snh-listen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:50px}
@@ -313,7 +292,7 @@
 
 @media(max-width:980px){
   .snh-hero{min-height:auto}
-  .snh-hero-grid,.snh-intro-grid,.snh-about-grid,.snh-closing-grid{grid-template-columns:1fr}
+  .snh-hero-grid,.snh-intro-grid,.snh-closing-grid{grid-template-columns:1fr}
   .snh-bridge-heading{grid-template-columns:1fr;gap:18px}
   .snh-bridge-panel{grid-template-columns:1fr;gap:0}
   .snh-bridge-tabs{margin-bottom:28px}
@@ -321,7 +300,6 @@
   .snh-collage{min-height:440px;max-width:620px;width:100%;margin:auto}
   .snh-album-grid,.snh-listen-grid{grid-template-columns:1fr}
   .snh-album{min-height:590px}
-  .snh-about-image{max-width:520px}
   .snh-section-head{display:block}
 }
 @media(max-width:620px){
