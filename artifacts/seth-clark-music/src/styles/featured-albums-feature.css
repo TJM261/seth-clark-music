@@ -126,9 +126,10 @@
 }
 .faf-record-panel {
   position: relative;
-  min-height: 525px;
+  height: 600px;
   display: grid;
   grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--accent) 31%, transparent);
@@ -146,7 +147,8 @@
   position: relative;
   z-index: 1;
   min-width: 0;
-  min-height: 525px;
+  min-height: 0;
+  height: 100%;
   margin: 0;
   overflow: hidden;
   background: #1a2532;
@@ -160,6 +162,8 @@
 }
 .faf-art img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -275,6 +279,7 @@
 
 @media (max-width: 1050px) {
   .faf-inner { width: min(100% - 48px, 900px); }
+  .faf-record-panel { height: 640px; }
   .faf-masthead { grid-template-columns: 1fr; gap: 20px; }
   .faf-intro { max-width: 600px; }
   .faf-record-panel,
@@ -286,7 +291,6 @@
   .faf-record-copy { padding: 31px 30px; }
   .faf-record-copy h3 { font-size: clamp(2.55rem, 4.5vw, 4.1rem); }
   .faf-record--mantis .faf-record-copy h3 { font-size: clamp(4rem, 7vw, 6rem); }
-  .faf-art { min-height: 510px; }
 }
 @media (max-width: 700px) {
   .faf-inner { width: calc(100% - 32px); padding: 73px 0 35px; }
@@ -302,17 +306,17 @@
   .faf-record-panel,
   .faf-record--guitar .faf-record-panel,
   .faf-record--mantis .faf-record-panel,
-  .faf-record--mammals .faf-record-panel { display: flex; flex-direction: column; min-height: 0; }
+  .faf-record--mammals .faf-record-panel { display: flex; flex-direction: column; height: var(--faf-mobile-panel-height, 760px); }
   .faf-art,
   .faf-record--guitar .faf-art,
-  .faf-record--mammals .faf-art { order: 0; width: 100%; min-height: 0; height: auto; aspect-ratio: 1.16; }
+  .faf-record--mammals .faf-art { order: 0; flex: 0 0 auto; width: 100%; height: clamp(230px, 55vw, 330px); }
   .faf-art::after,
   .faf-record--guitar .faf-art::after,
   .faf-record--mantis .faf-art::after,
   .faf-record--mammals .faf-art::after { background: linear-gradient(180deg, transparent 72%, var(--surface) 100%); }
   .faf-record-copy,
   .faf-record--guitar .faf-record-copy,
-  .faf-record--mammals .faf-record-copy { order: 1; padding: 22px 22px 26px; }
+  .faf-record--mammals .faf-record-copy { order: 1; flex: 1; min-height: 0; padding: 22px 22px 26px; }
   .faf-record-copy h3 { margin: 28px 0 18px; padding: 0; font-size: clamp(2.5rem, 9vw, 4rem); }
   .faf-record--mantis .faf-record-copy h3 { font-size: clamp(3.8rem, 15vw, 6rem); }
   .faf-record-copy p { margin-bottom: 22px; font-size: .94rem; }
@@ -321,6 +325,7 @@
   .faf-bottomline { margin: 65px 0 0 36px; font-size: .57rem; }
 }
 @media (max-width: 390px) {
+  .faf { --faf-mobile-panel-height: 810px; }
   .faf-record-copy { padding-inline: 17px; }
   .faf-record-index { display: none; }
   .faf-bottomline span:last-child { display: none; }
