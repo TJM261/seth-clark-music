@@ -9,12 +9,6 @@ export default function AboutSethFeature() {
         <span /><span /><span /><span />
       </div>
       <div className="asf-inner">
-        <div className="asf-topline snh-reveal">
-          <span className="asf-section-number">01 / THE PERSON BEHIND THE SOUND</span>
-          <span className="asf-topline-rule" aria-hidden="true" />
-          <span className="asf-topline-end">SETH PETER CLARK</span>
-        </div>
-
         <div className="asf-layout">
           <div className="asf-story snh-reveal">
             <span className="asf-eyebrow"><span className="asf-eyebrow-mark" aria-hidden="true" /> About Seth</span>
