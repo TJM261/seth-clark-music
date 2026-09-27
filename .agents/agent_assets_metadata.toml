@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "JMJzwESeAMQTXjnBeAvb3"
+uri = "file://artifacts/seth-clark-music/public/media/sound-bridge-pingpong.mp4"
+type = "video"
+title = "Forward-and-reverse video loop"
+description = "Silent, seamless 15.9-second MP4 used behind the alternate showcase."
+logical_id = "c52188e4-42ce-44cb-9df6-cfebdf3b8825"
+content_hash = "sha256:2f5c1bcc215982600281f685ed115f02a491661323aaa58057c9f8e0fe5d2a19"
+size = 8620228
+mtime_ms = 1790479398925
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:46b9bcf9-2b40-44f3-9268-ad003187aea8/c52188e4-42ce-44cb-9df6-cfebdf3b8825/c6717984-956a-4f5c-89ab-90579a4026a3"
+storage_version_token = "1790479514526329"
+content_type = "video/mp4"

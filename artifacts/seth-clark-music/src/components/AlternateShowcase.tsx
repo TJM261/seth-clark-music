@@ -1,21 +1,14 @@
 import '../styles/alternate-showcase.css';
 
 export default function AlternateShowcase() {
+  const mediaBase = `${import.meta.env.BASE_URL}media/`;
+
   return (
     <section id="alternate-showcase" className="as-showcase" aria-labelledby="as-title">
       <div className="as-world as-world-acoustic" aria-hidden="true">
-        <img
-          src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
-          alt=""
-          loading="lazy"
-        />
-      </div>
-      <div className="as-world as-world-electronic" aria-hidden="true">
-        <img
-          src="https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg"
-          alt=""
-          loading="lazy"
-        />
+        <video autoPlay muted loop playsInline preload="metadata" poster={`${mediaBase}sound-bridge-poster.jpg`}>
+          <source src={`${mediaBase}sound-bridge-pingpong.mp4`} type="video/mp4" />
+        </video>
       </div>
       <div className="as-colorwash" aria-hidden="true" />
 
@@ -73,7 +66,9 @@ export default function AlternateShowcase() {
           </a>
         </div>
       </div>
-      <span className="as-side-label" aria-hidden="true">WOOD & STEEL&nbsp; / &nbsp;WAVE & WIRE</span>
+      <div className="as-world as-world-electronic">
+        <img src={`${mediaBase}event-horizon.jpeg`} alt="Event Horizon artwork by Seth Peter Clark" loading="lazy" />
+      </div>
     </section>
   );
 }
