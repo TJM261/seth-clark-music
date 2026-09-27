@@ -1,1 +1,2 @@
 - [Homepage showcase scale](homepage-showcase-scale.md) — On this music site, “showcase” means a full-bleed, hero-scale masthead, distinct from a body row.
+- [Homepage visual direction](homepage-visual-direction.md) — New sections should share the hero’s crisp finish without copying its design.
