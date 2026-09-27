@@ -31,45 +31,7 @@ export default function Home() {
 
   return (
     <div id="spc-new-home">
-      <section className="snh-hero" aria-labelledby="snh-home-title">
-        <div className="snh-shell snh-hero-grid">
-          <div className="snh-hero-copy snh-reveal">
-            <span className="snh-kicker">Welcome. I’m Seth Peter Clark.</span>
-            <h1 id="snh-home-title" className="snh-display">Two paths.<span>One musical life.</span></h1>
-            <p>Acoustic fingerstyle storytelling meets electronic composition, percussion orchestras, Mutation Synthesis, direct digital synthesis, and science-fiction sound worlds.</p>
-            <div className="snh-actions">
-              <a className="snh-btn snh-btn-light" href="/albums">Explore the albums →</a>
-              <a className="snh-btn snh-btn-outline" href="/about-me">Read my story</a>
-            </div>
-          </div>
-
-          <div className="snh-collage snh-reveal" aria-label="Selected Seth Peter Clark albums and gallery artwork">
-            <div className="snh-collage-card snh-collage-one">
-              <img src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg" alt="Mantis album artwork" />
-            </div>
-            <div className="snh-collage-card snh-collage-two">
-              <img src="https://sethpeterclarkmusic.com/images/bagallery/original/casteneda-s-bridge.jpeg" alt="Casteneda's Bridge artwork" />
-            </div>
-            <div className="snh-collage-card snh-collage-three">
-              <img src="https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg" alt="Promethean Conception album artwork" />
-            </div>
-            <div className="snh-collage-card snh-collage-four">
-              <img src="https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg" alt="Event Horizon artwork" />
-            </div>
-            <div className="snh-collage-card snh-collage-five">
-              <img src="https://sethpeterclarkmusic.com/images/bagallery/original/before-the-storm.jpeg" alt="Before the Storm artwork" />
-            </div>
-
-            <div className="snh-collage-badge snh-badge-one">Fingerstyle<br />＋<br />Electronic</div>
-            <div className="snh-collage-badge snh-badge-two">Sound<br />＋<br />Image</div>
-            <div className="snh-collage-badge snh-badge-three">Acoustic<br />＋<br />Memory</div>
-            <div className="snh-collage-badge snh-badge-four">Synthesis<br />＋<br />Story</div>
-          </div>
-        </div>
-      </section>
-
-      <AlternateShowcase variant="classic" />
-      <AlternateShowcase variant="split" />
+      <AlternateShowcase />
 
       <div className="snh-marquee" aria-hidden="true">
         <div className="snh-marquee-track">

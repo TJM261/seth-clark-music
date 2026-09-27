@@ -11,6 +11,6 @@ Treat a homepage “showcase” for this music site as an edge-to-edge, hero-sca
 
 For media swaps within an existing showcase, preserve the established text and artwork composition unless the user explicitly asks for a redesign. A new background video belongs only in the exposed background area, not in a new layout that reduces the artwork to a floating image.
 
-**Why:** The user rejected a split-layout revision because it moved and resized the artwork and copy instead of merely replacing the empty background. They asked to retain that rejected version as a separate comparison, not to lose it.
+**Why:** The user rejected a split-layout revision because it moved and resized the artwork and copy instead of merely replacing the empty background. They first asked to retain that revision for comparison, then confirmed the full-bleed arrangement as the right one when consolidating to a single showcase.
 
 **How to apply:** Treat background-video requests as layer changes. When the user asks to keep a variant, preserve it as a distinct version while placing the corrected version first for comparison.
