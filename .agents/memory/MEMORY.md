@@ -1,0 +1,1 @@
+- [Homepage showcase scale](homepage-showcase-scale.md) — On this music site, “showcase” means a full-bleed, hero-scale masthead, distinct from a body row.

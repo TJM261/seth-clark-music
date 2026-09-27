@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import AlternateShowcase from '@/components/AlternateShowcase';
 import SoundBridge from '@/components/SoundBridge';
 import '../styles/home.css';
 
@@ -66,6 +67,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <AlternateShowcase />
 
       <div className="snh-marquee" aria-hidden="true">
         <div className="snh-marquee-track">
