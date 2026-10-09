@@ -246,6 +246,92 @@
     </section>
 
     <section class="panel">
+      <button class="panel-head" type="button">Text</button>
+      <div class="panel-body">
+        <div class="row">
+          <button class="btn" id="addText" type="button">Add text</button>
+          <button class="btn ghost" id="dupText" type="button">Duplicate</button>
+        </div>
+        <ul class="layer-list" id="textList"></ul>
+        <p class="hint" id="noTextHint">No text yet — add one above.</p>
+
+        <div id="textEditor" hidden>
+          <label class="field">
+            <span>Content</span>
+            <textarea id="txContent" rows="3" placeholder="Type here — Enter makes a new line"></textarea>
+          </label>
+
+          <div class="sub">Type</div>
+          <label class="field"><span>Font</span><select id="txFont"></select></label>
+          <label class="field"><span>Weight</span>
+            <select id="txWeight">
+              <option value="300">Light</option>
+              <option value="400">Regular</option>
+              <option value="600">Semibold</option>
+              <option value="700">Bold</option>
+              <option value="900">Black</option>
+            </select>
+          </label>
+          <label class="field range"><span>Size <b id="vTxSize"></b></span>
+            <input type="range" id="txSize" min="0.01" max="0.4" step="0.002"></label>
+          <label class="field range"><span>Letter spacing <b id="vTxTrack"></b></span>
+            <input type="range" id="txTracking" min="-0.1" max="0.6" step="0.005"></label>
+          <label class="field range"><span>Line height <b id="vTxLH"></b></span>
+            <input type="range" id="txLineHeight" min="0.8" max="2.5" step="0.01"></label>
+          <label class="check"><input type="checkbox" id="txItalic"><span>Italic</span></label>
+          <label class="check"><input type="checkbox" id="txCaps"><span>ALL CAPS</span></label>
+
+          <div class="sub">Placement</div>
+          <label class="field"><span>Align</span>
+            <select id="txAlign">
+              <option value="left">Left</option>
+              <option value="center">Centre</option>
+              <option value="right">Right</option>
+            </select>
+          </label>
+          <label class="field range"><span>Horizontal <b id="vTxX"></b></span>
+            <input type="range" id="txX" min="-0.1" max="1.1" step="0.005"></label>
+          <label class="field range"><span>Vertical <b id="vTxY"></b></span>
+            <input type="range" id="txY" min="-0.1" max="1.1" step="0.005"></label>
+          <label class="field range"><span>Rotation <b id="vTxRot"></b></span>
+            <input type="range" id="txRot" min="-180" max="180" step="1"></label>
+
+          <div class="sub">Colour &amp; effects</div>
+          <label class="field"><span>Colour</span><input type="color" id="txColor"></label>
+          <label class="field range"><span>Opacity <b id="vTxOp"></b></span>
+            <input type="range" id="txOpacity" min="0" max="1" step="0.01"></label>
+          <label class="field range"><span>Outline <b id="vTxStroke"></b></span>
+            <input type="range" id="txStrokeWidth" min="0" max="1" step="0.01"></label>
+          <label class="field"><span>Outline colour</span><input type="color" id="txStrokeColor"></label>
+          <label class="field range"><span>Shadow <b id="vTxShadow"></b></span>
+            <input type="range" id="txShadow" min="0" max="2" step="0.01"></label>
+          <label class="field"><span>Shadow colour</span><input type="color" id="txShadowColor"></label>
+          <label class="check"><input type="checkbox" id="txBoxOn"><span>Background box</span></label>
+          <div id="txBoxOpts" hidden>
+            <label class="field"><span>Box colour</span><input type="color" id="txBoxColor"></label>
+            <label class="field range"><span>Box opacity <b id="vTxBoxOp"></b></span>
+              <input type="range" id="txBoxOpacity" min="0" max="1" step="0.01"></label>
+            <label class="field range"><span>Box padding <b id="vTxBoxPad"></b></span>
+              <input type="range" id="txBoxPad" min="0" max="2" step="0.01"></label>
+            <label class="field range"><span>Box corners <b id="vTxBoxRad"></b></span>
+              <input type="range" id="txBoxRadius" min="0" max="1" step="0.01"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="txPulse"><span>Pulse on the beat</span></label>
+
+          <div class="sub">Timing</div>
+          <label class="check"><input type="checkbox" id="txTimed"><span>Only show for part of the track</span></label>
+          <div id="txTimeOpts" hidden>
+            <div class="row">
+              <input type="text" id="txFrom" placeholder="from 0:00">
+              <input type="text" id="txTo" placeholder="to 0:15">
+            </div>
+            <button class="btn ghost wide" id="txMatchClip" type="button">Match the clip range</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
       <button class="panel-head" type="button">Export</button>
       <div class="panel-body">
         <label class="field">
@@ -273,6 +359,29 @@
             <option value="30">30 fps</option>
           </select>
         </label>
+        <label class="check">
+          <input type="checkbox" id="clipOn"><span>Record a clip, not the whole track</span>
+        </label>
+        <div id="clipOpts" hidden>
+          <label class="field">
+            <span>Start at <b id="vClipStart"></b></span>
+            <div class="row">
+              <input type="text" id="clipStart" placeholder="0:00" inputmode="numeric">
+              <button class="btn" id="clipHere" type="button" title="Use the current playhead position">Playhead</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Length</span>
+            <select id="clipLen"></select>
+          </label>
+          <label class="field" id="clipCustomField" hidden>
+            <span>Seconds</span>
+            <input type="text" id="clipCustom" inputmode="numeric">
+          </label>
+          <div class="platforms" id="platformNotes"></div>
+          <button class="btn ghost wide" id="clipPreview" type="button">Preview clip</button>
+        </div>
+
         <button class="btn record" id="recordBtn" type="button">
           <span class="rec-dot"></span><span id="recordLabel">Record video</span>
         </button>
@@ -319,7 +428,10 @@
     <div class="transport">
       <button class="btn play" id="playBtn" type="button" disabled aria-label="Play">▶</button>
       <span class="time" id="curTime">0:00</span>
-      <input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled>
+      <div class="seek-wrap">
+        <div class="clip-range" id="clipRange" hidden></div>
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" disabled>
+      </div>
       <span class="time" id="durTime">0:00</span>
       <label class="vol">
         <span aria-hidden="true">♪</span>
@@ -334,6 +446,7 @@
 <script src="js/util.js"></script>
 <script src="js/palettes.js"></script>
 <script src="js/layers.js"></script>
+<script src="js/overlays.js"></script>
 <script src="js/audio-engine.js"></script>
 <script src="js/scenes/bars.js"></script>
 <script src="js/scenes/radial.js"></script>

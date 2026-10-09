@@ -133,3 +133,24 @@ Viz.softDisc = function (ctx, x, y, r, inner, outer) {
   ctx.arc(x, y, Math.max(0.01, r), 0, Math.PI * 2);
   ctx.fill();
 };
+
+/* "1:23" or "83" or "83.5" -> seconds. Returns null if it makes no sense. */
+Viz.parseTime = function (text) {
+  if (text === null || text === undefined) return null;
+  const s = String(text).trim();
+  if (!s) return null;
+  if (s.indexOf(":") >= 0) {
+    const parts = s.split(":").map((x) => parseFloat(x));
+    if (parts.some((n) => isNaN(n))) return null;
+    return parts.reduce((acc, n) => acc * 60 + n, 0);
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? null : n;
+};
+
+Viz.fmtTime = function (sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ":" + String(s).padStart(2, "0");
+};

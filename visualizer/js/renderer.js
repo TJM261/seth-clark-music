@@ -283,6 +283,74 @@ Viz.Renderer = class {
     ctx.restore();
   }
 
+  /* Free-standing text, drawn on the composited canvas so motion trails
+     never smear it. Timed items key off the track position, not wall clock. */
+  _drawTexts(ctx, w, h, a) {
+    const list = this.state.texts || [];
+    if (!list.length) return;
+    const unit = Math.min(w, h);
+    const at = this.engine && this.engine.ready ? this.engine.currentTime : 0;
+
+    list.forEach((tx) => {
+      if (!tx.on) return;
+      if (tx.timed && (at < tx.from || at > tx.to)) return;
+      const raw = tx.content || "";
+      if (!raw.trim()) return;
+      const lines = (tx.caps ? raw.toUpperCase() : raw).split("\n");
+
+      const fontPx = Math.max(1, tx.size * unit);
+      const lineGap = fontPx * tx.lineHeight;
+      const pulse = tx.pulse ? 1 + a.beatEnv * 0.07 : 1;
+
+      ctx.save();
+      ctx.globalAlpha = Viz.clamp(tx.opacity, 0, 1);
+      ctx.translate(tx.x * w, tx.y * h);
+      if (tx.rot) ctx.rotate((tx.rot * Math.PI) / 180);
+      if (pulse !== 1) ctx.scale(pulse, pulse);
+
+      const style = (tx.italic ? "italic " : "") + (tx.weight || "400") + " ";
+      ctx.font = style + fontPx + "px " + Viz.fontStack(tx.font);
+      /* Letter spacing is ignored where unsupported rather than throwing. */
+      if ("letterSpacing" in ctx) ctx.letterSpacing = (tx.tracking || 0) + "em";
+      ctx.textAlign = tx.align;
+      ctx.textBaseline = "top";
+
+      let maxW = 0;
+      lines.forEach((ln) => { maxW = Math.max(maxW, ctx.measureText(ln).width); });
+      const blockH = lineGap * lines.length;
+
+      if (tx.boxOn) {
+        const pad = tx.boxPad * fontPx;
+        const left = tx.align === "center" ? -maxW / 2 : tx.align === "right" ? -maxW : 0;
+        ctx.save();
+        ctx.globalAlpha *= Viz.clamp(tx.boxOpacity, 0, 1);
+        ctx.fillStyle = tx.boxColor;
+        Viz.roundRect(ctx, left - pad, -pad, maxW + pad * 2, blockH + pad * 2,
+          tx.boxRadius * fontPx);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (tx.shadow > 0) {
+        ctx.shadowBlur = tx.shadow * fontPx * 0.6;
+        ctx.shadowColor = tx.shadowColor;
+        ctx.shadowOffsetY = tx.shadow * fontPx * 0.06;
+      }
+
+      if (tx.strokeWidth > 0) {
+        ctx.lineJoin = "round";
+        ctx.miterLimit = 2;
+        ctx.lineWidth = tx.strokeWidth * fontPx * 0.18;
+        ctx.strokeStyle = tx.strokeColor;
+        lines.forEach((ln, i) => ctx.strokeText(ln, 0, i * lineGap));
+      }
+
+      ctx.fillStyle = tx.color;
+      lines.forEach((ln, i) => ctx.fillText(ln, 0, i * lineGap));
+      ctx.restore();
+    });
+  }
+
   /* The path being outlined, shown while the user is placing points. */
   _drawPathPreview(ctx, w, h) {
     const pv = this.pathPreview;
@@ -373,6 +441,7 @@ Viz.Renderer = class {
     this._drawVignette(ctx, w, h, this.state.bg.vignette);
     this._drawGrain(ctx, w, h, this.state.bg.grain);
     this._drawOverlay(ctx, w, h, a);
+    this._drawTexts(ctx, w, h, a);
     this._drawPathPreview(ctx, w, h);
 
     if (this.onFrame) this.onFrame(a);

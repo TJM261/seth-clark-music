@@ -22,7 +22,10 @@
     },
     exportSize: "1920x1080",
     fps: 60,
-    format: "webm"
+    format: "webm",
+    clip: { on: false, start: 0, len: 30 },
+    texts: [],
+    activeText: 0
   });
 
   let state = defaults();
@@ -36,6 +39,9 @@
 
   /* The layer being edited. */
   const L = () => state.layers[state.active] || null;
+
+  /* The text overlay being edited. */
+  const T = () => state.texts[state.activeText] || null;
 
   /* Outlining a region on the preview, for the flow scene. */
   let pathEdit = null;
@@ -97,6 +103,12 @@
       return Viz.applySceneDefaults(layer);
     });
     merged.active = Viz.clamp(merged.active | 0, 0, merged.layers.length - 1);
+
+    merged.clip = Object.assign(base.clip, saved.clip);
+    merged.texts = Array.isArray(saved.texts)
+      ? saved.texts.map((t) => Object.assign(Viz.newText(), t))
+      : [];
+    merged.activeText = Viz.clamp(merged.activeText | 0, 0, Math.max(0, merged.texts.length - 1));
     return merged;
   }
 
@@ -445,6 +457,141 @@
     });
   }
 
+  /* ---------- text overlays ---------- */
+
+  function textLabel(tx) {
+    const first = (tx.content || "").split("\n")[0].trim();
+    return first ? (first.length > 22 ? first.slice(0, 22) + "…" : first) : "(empty)";
+  }
+
+  function selectText(i) {
+    state.activeText = Viz.clamp(i, 0, state.texts.length - 1);
+    refreshTextUI();
+    save();
+  }
+
+  function refreshTextUI() {
+    renderTextList();
+    syncFns.forEach((fn) => fn());
+    const has = !!T();
+    $("textEditor").hidden = !has;
+    $("noTextHint").hidden = has;
+    $("dupText").disabled = !has;
+    if (has) {
+      $("txBoxOpts").hidden = !T().boxOn;
+      $("txTimeOpts").hidden = !T().timed;
+      $("txFrom").value = Viz.fmtTime(T().from);
+      $("txTo").value = Viz.fmtTime(T().to);
+    }
+    paintAllRanges();
+  }
+
+  function renderTextList() {
+    const list = $("textList");
+    list.innerHTML = "";
+    for (let i = state.texts.length - 1; i >= 0; i--) {
+      const tx = state.texts[i];
+      const li = document.createElement("li");
+      li.className = "layer-row" + (tx.on ? "" : " off");
+      li.setAttribute("aria-selected", String(i === state.activeText));
+
+      const name = document.createElement("button");
+      name.type = "button";
+      name.className = "layer-name";
+      name.textContent = textLabel(tx);
+      name.addEventListener("click", () => selectText(i));
+      li.appendChild(name);
+
+      const mk = (glyph, title, fn, disabled) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "layer-btn";
+        b.title = title;
+        b.textContent = glyph;
+        b.disabled = !!disabled;
+        b.addEventListener("click", (e) => { e.stopPropagation(); fn(); });
+        li.appendChild(b);
+      };
+
+      mk(tx.on ? "👁" : "◌", tx.on ? "Hide" : "Show", () => {
+        tx.on = !tx.on; refreshTextUI(); save();
+      });
+      mk("↑", "Move up", () => moveText(i, 1), i === state.texts.length - 1);
+      mk("↓", "Move down", () => moveText(i, -1), i === 0);
+      mk("✕", "Delete", () => deleteText(i));
+      list.appendChild(li);
+    }
+  }
+
+  function moveText(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= state.texts.length) return;
+    const [tx] = state.texts.splice(i, 1);
+    state.texts.splice(j, 0, tx);
+    state.activeText = j;
+    refreshTextUI();
+    save();
+  }
+
+  function deleteText(i) {
+    state.texts.splice(i, 1);
+    state.activeText = Viz.clamp(state.activeText > i ? state.activeText - 1 : state.activeText,
+      0, Math.max(0, state.texts.length - 1));
+    refreshTextUI();
+    save();
+  }
+
+  function addText() {
+    const tx = Viz.newText(state.texts.length ? "New text" : (state.overlay.title || "Your text"));
+    state.texts.push(tx);
+    state.activeText = state.texts.length - 1;
+    refreshTextUI();
+    save();
+  }
+
+  function buildTextPanel() {
+    const fontSel = $("txFont");
+    Viz.FONTS.forEach(([key, label]) => {
+      const o = document.createElement("option");
+      o.value = key;
+      o.textContent = label;
+      fontSel.appendChild(o);
+    });
+
+    $("addText").addEventListener("click", addText);
+    $("dupText").addEventListener("click", () => {
+      const cur = T();
+      if (!cur) return;
+      const copy = JSON.parse(JSON.stringify(cur));
+      copy.id = Viz.newText().id;
+      copy.y = Viz.clamp(copy.y + 0.08, 0, 1);
+      state.texts.splice(state.activeText + 1, 0, copy);
+      state.activeText += 1;
+      refreshTextUI();
+      save();
+    });
+
+    const parseInto = (id, key) => {
+      $(id).addEventListener("input", () => {
+        const v = Viz.parseTime($(id).value);
+        const tx = T();
+        if (tx && v !== null && v >= 0) { tx[key] = v; save(); }
+      });
+    };
+    parseInto("txFrom", "from");
+    parseInto("txTo", "to");
+
+    $("txMatchClip").addEventListener("click", () => {
+      const tx = T();
+      if (!tx) return;
+      tx.from = state.clip.start;
+      tx.to = clipEnd();
+      $("txFrom").value = Viz.fmtTime(tx.from);
+      $("txTo").value = Viz.fmtTime(tx.to);
+      save();
+    });
+  }
+
   /* ---------- palette ---------- */
 
   function buildPalettePicker() {
@@ -550,6 +697,7 @@
     $("seek").disabled = false;
     $("durTime").textContent = fmtTime(engine.duration);
     engine.setVolume(parseFloat($("volume").value));
+    paintClipRange();
 
     if (!state.overlay.title) {
       state.overlay.title = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
@@ -567,7 +715,7 @@
     if (!engine.ready) { alert("Load a track first."); return; }
     if (!Viz.Recorder.supported) { alert("This browser cannot record canvas video. Chrome or Edge work best."); return; }
 
-    engine.currentTime = 0;
+    engine.currentTime = state.clip.on ? state.clip.start : 0;
     try { await engine.play(); } catch (e) { alert("Could not start playback."); return; }
     try {
       recorder.start(state.fps, state.format);
@@ -581,7 +729,9 @@
     $("recordBtn").classList.add("armed");
     $("recordLabel").textContent = "Stop & save";
     $("recBadge").hidden = false;
-    $("recordHint").textContent = "Recording — leave this tab visible and in the foreground.";
+    $("recordHint").textContent = state.clip.on
+      ? `Recording ${state.clip.len}s from ${Viz.fmtTime(state.clip.start)} — keep this tab in front.`
+      : "Recording — leave this tab visible and in the foreground.";
     engine.el.addEventListener("ended", onTrackEnded);
     paintPlayButton();
   }
@@ -600,7 +750,7 @@
     $("recordBtn").classList.remove("armed");
     $("recordLabel").textContent = "Record video";
     $("recBadge").hidden = true;
-    $("recordHint").textContent = "Records in real time, from the start of the track.";
+    paintClip();
 
     if (!blob || !blob.size) {
       $("recordHint").textContent = "Recording produced no data — try again.";
@@ -610,9 +760,13 @@
     const [w, h] = state.exportSize.split("x");
     const base = (state.overlay.title || "visualizer").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const ext = recorder.extension;
+    /* Name clips by where they start, so several from one track stay apart. */
+    const clipTag = state.clip.on
+      ? `-${Math.round(state.clip.start)}s-${state.clip.len}s`
+      : "";
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `${base || "visualizer"}-${w}x${h}.${ext}`;
+    a.download = `${base || "visualizer"}${clipTag}-${w}x${h}.${ext}`;
     a.textContent = `⬇ ${a.download} — ${(blob.size / 1048576).toFixed(1)} MB`;
     $("downloads").prepend(a);
   }
@@ -629,6 +783,8 @@
     paintFormatHint();
     applyExportSize();
     refreshLayerUI();
+    refreshTextUI();
+    paintClip();
     paintAllRanges();
     paintStageBadge();
     /* Last: refreshLayerUI repaints every bound label, which would
@@ -646,6 +802,134 @@
     state.bg.blur = 0;
     $("vBgBlur").textContent = "unsupported";
     $("vBgBlur").title = "This browser cannot blur canvas content.";
+  }
+
+  /* ---------- clip range ---------- */
+
+  function clipEnd() { return state.clip.start + state.clip.len; }
+
+  function buildClipLengths() {
+    const sel = $("clipLen");
+    sel.innerHTML = "";
+    Viz.CLIP_LENGTHS.forEach((n) => {
+      const o = document.createElement("option");
+      o.value = String(n);
+      o.textContent = n + " seconds";
+      sel.appendChild(o);
+    });
+    const custom = document.createElement("option");
+    custom.value = "custom";
+    custom.textContent = "Custom…";
+    sel.appendChild(custom);
+
+    sel.addEventListener("input", () => {
+      if (sel.value === "custom") {
+        $("clipCustomField").hidden = false;
+        $("clipCustom").value = String(state.clip.len);
+      } else {
+        $("clipCustomField").hidden = true;
+        state.clip.len = Number(sel.value);
+      }
+      paintClip();
+      save();
+    });
+
+    $("clipCustom").addEventListener("input", () => {
+      const v = Viz.parseTime($("clipCustom").value);
+      if (v !== null && v > 0) {
+        state.clip.len = Math.min(v, 3600);
+        paintClip();
+        save();
+      }
+    });
+
+    $("clipStart").addEventListener("input", () => {
+      const v = Viz.parseTime($("clipStart").value);
+      if (v !== null && v >= 0) {
+        state.clip.start = v;
+        paintClip(true);
+        save();
+      }
+    });
+
+    $("clipHere").addEventListener("click", () => {
+      state.clip.start = engine.ready ? engine.currentTime : 0;
+      $("clipStart").value = Viz.fmtTime(state.clip.start);
+      paintClip();
+      save();
+    });
+
+    $("clipPreview").addEventListener("click", previewClip);
+  }
+
+  /* `keepField` avoids rewriting the box the user is typing into. */
+  function paintClip(keepField) {
+    const on = state.clip.on;
+    $("clipOpts").hidden = !on;
+    if (!keepField) $("clipStart").value = Viz.fmtTime(state.clip.start);
+    $("vClipStart").textContent = on ? Viz.fmtTime(state.clip.start) + " → " + Viz.fmtTime(clipEnd()) : "";
+
+    const sel = $("clipLen");
+    const preset = Viz.CLIP_LENGTHS.indexOf(state.clip.len) >= 0;
+    sel.value = preset ? String(state.clip.len) : "custom";
+    $("clipCustomField").hidden = preset;
+    if (!preset && document.activeElement !== $("clipCustom")) $("clipCustom").value = String(state.clip.len);
+
+    paintPlatformNotes();
+    paintClipRange();
+    /* Keep the idle hint honest about what Record will actually capture. */
+    if (!recorder.active) {
+      $("recordHint").textContent = on
+        ? `Records ${state.clip.len}s from ${Viz.fmtTime(state.clip.start)}, in real time.`
+        : "Records in real time, from the start of the track.";
+    }
+  }
+
+  function paintPlatformNotes() {
+    const host = $("platformNotes");
+    host.innerHTML = "";
+    if (!state.clip.on) return;
+    Viz.platformFit(state.clip.len).forEach((pf) => {
+      const row = document.createElement("div");
+      row.className = pf.ok ? "yes" : "no";
+      row.title = pf.note;
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = pf.ok ? "✓" : "✕";
+      const name = document.createElement("span");
+      name.className = "pname" + (pf.firm ? "" : " soft");
+      name.textContent = pf.name;
+      const why = document.createElement("span");
+      why.className = "why";
+      why.textContent = pf.ok ? pf.note : pf.why;
+      row.append(mark, name, why);
+      host.appendChild(row);
+    });
+    const caveat = document.createElement("p");
+    caveat.className = "platform-caveat";
+    caveat.textContent = "Checked Oct 2026. Names marked ~ vary by account and change often — the upload screen is the real answer. Shorter nearly always performs better than the maximum.";
+    host.appendChild(caveat);
+  }
+
+  function paintClipRange() {
+    const bar = $("clipRange");
+    const d = engine.duration;
+    if (!state.clip.on || !d) { bar.hidden = true; return; }
+    const from = Viz.clamp(state.clip.start / d, 0, 1);
+    const to = Viz.clamp(clipEnd() / d, 0, 1);
+    bar.hidden = false;
+    bar.style.left = (from * 100) + "%";
+    bar.style.width = Math.max(0.5, (to - from) * 100) + "%";
+  }
+
+  let previewing = false;
+
+  async function previewClip() {
+    if (!engine.ready) { alert("Load a track first."); return; }
+    engine.currentTime = state.clip.start;
+    previewing = true;
+    try { await engine.play(); } catch (e) { previewing = false; }
+    paintPlayButton();
   }
 
   /* MP4 is only offered when the browser can really encode H.264. */
@@ -775,6 +1059,41 @@
     bind("ovLogoSize", () => state.overlay.logoSize, (v) => (state.overlay.logoSize = v), { label: "vLogoSize", fmt: pct });
     bind("ovLogoPulse", () => state.overlay.logoPulse, (v) => (state.overlay.logoPulse = v));
 
+    const tset = (key) => (v) => { const t = T(); if (t) t[key] = v; };
+    const tget = (key, fallback) => () => { const t = T(); return t ? t[key] : fallback; };
+
+    bind("txContent", tget("content", ""), (v) => { tset("content")(v); renderTextList(); });
+    bind("txFont", tget("font", "system"), tset("font"));
+    bind("txWeight", tget("weight", "700"), tset("weight"));
+    bind("txSize", tget("size", 0.07), tset("size"), { label: "vTxSize", fmt: pct });
+    bind("txTracking", tget("tracking", 0), tset("tracking"), { label: "vTxTrack", fmt: (v) => Number(v).toFixed(3) + "em" });
+    bind("txLineHeight", tget("lineHeight", 1.15), tset("lineHeight"), { label: "vTxLH", fmt: mult });
+    bind("txItalic", tget("italic", false), tset("italic"));
+    bind("txCaps", tget("caps", false), tset("caps"));
+    bind("txAlign", tget("align", "left"), tset("align"));
+    bind("txX", tget("x", 0.08), tset("x"), { label: "vTxX", fmt: pct });
+    bind("txY", tget("y", 0.82), tset("y"), { label: "vTxY", fmt: pct });
+    bind("txRot", tget("rot", 0), tset("rot"), { label: "vTxRot", fmt: deg });
+    bind("txColor", tget("color", "#ffffff"), tset("color"));
+    bind("txOpacity", tget("opacity", 1), tset("opacity"), { label: "vTxOp", fmt: pct });
+    bind("txStrokeWidth", tget("strokeWidth", 0), tset("strokeWidth"), { label: "vTxStroke", fmt: pct });
+    bind("txStrokeColor", tget("strokeColor", "#000000"), tset("strokeColor"));
+    bind("txShadow", tget("shadow", 0.45), tset("shadow"), { label: "vTxShadow", fmt: mult });
+    bind("txShadowColor", tget("shadowColor", "#000000"), tset("shadowColor"));
+    bind("txBoxOn", tget("boxOn", false), tset("boxOn"), {
+      after: () => { const t = T(); $("txBoxOpts").hidden = !(t && t.boxOn); }
+    });
+    bind("txBoxColor", tget("boxColor", "#000000"), tset("boxColor"));
+    bind("txBoxOpacity", tget("boxOpacity", 0.55), tset("boxOpacity"), { label: "vTxBoxOp", fmt: pct });
+    bind("txBoxPad", tget("boxPad", 0.4), tset("boxPad"), { label: "vTxBoxPad", fmt: mult });
+    bind("txBoxRadius", tget("boxRadius", 0.25), tset("boxRadius"), { label: "vTxBoxRad", fmt: mult });
+    bind("txPulse", tget("pulse", false), tset("pulse"));
+    bind("txTimed", tget("timed", false), tset("timed"), {
+      after: () => { const t = T(); $("txTimeOpts").hidden = !(t && t.timed); }
+    });
+
+    bind("clipOn", () => state.clip.on, (v) => (state.clip.on = v), { after: () => paintClip() });
+
     bind("exSize", () => state.exportSize, (v) => (state.exportSize = v), {
       after: () => { applyExportSize(); paintStageBadge(); }
     });
@@ -785,11 +1104,21 @@
   }
 
   function bindPanels() {
-    document.querySelectorAll(".panel-head").forEach((head) => {
-      head.addEventListener("click", () => {
-        const panel = head.parentElement;
-        panel.dataset.open = panel.dataset.open === "true" ? "false" : "true";
+    const panels = [...document.querySelectorAll(".panel")];
+    /* Only one section open at a time, so the sidebar stays short. */
+    panels.forEach((panel) => {
+      panel.querySelector(".panel-head").addEventListener("click", () => {
+        const wasOpen = panel.dataset.open === "true";
+        panels.forEach((other) => { other.dataset.open = "false"; });
+        panel.dataset.open = wasOpen ? "false" : "true";
+        if (!wasOpen) panel.scrollIntoView({ block: "nearest" });
       });
+    });
+    /* The markup opens two by default; collapse to the first. */
+    let seen = false;
+    panels.forEach((panel) => {
+      if (panel.dataset.open === "true" && seen) panel.dataset.open = "false";
+      else if (panel.dataset.open === "true") seen = true;
     });
   }
 
@@ -972,6 +1301,17 @@
       paintRange(seekEl);
     }
     if (recorder.active) $("recTime").textContent = fmtTime(recorder.elapsed);
+
+    /* End a clip on the track's own clock rather than a timer, so a stall
+       in playback cannot cut the capture short. */
+    if (state.clip.on && engine.ready) {
+      if (recorder.active && engine.currentTime >= clipEnd()) stopRecording();
+      if (previewing && engine.currentTime >= clipEnd()) {
+        previewing = false;
+        engine.pause();
+        paintPlayButton();
+      }
+    }
   };
 
   /* ---------- boot ---------- */
@@ -979,6 +1319,8 @@
   loadSaved();
   renderer.state = state;
   buildSceneSelects();
+  buildTextPanel();
+  buildClipLengths();
   buildPalettePicker();
   bindAll();
   bindPanels();

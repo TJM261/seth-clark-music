@@ -567,7 +567,79 @@ input[type="range"]:disabled { opacity: 0.4; cursor: default; }
 .stage-badge b { color: var(--text); font-weight: 500; }
 .stage-badge span { opacity: 0.4; }
 
-.transport #seek { flex: 1; }
+.seek-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+.seek-wrap #seek { flex: 1; }
+
+/* The stretch of track a clip will capture, under the scrubber. */
+.clip-range {
+  position: absolute;
+  top: 50%;
+  height: 6px;
+  margin-top: -3px;
+  background: var(--accent);
+  opacity: 0.5;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.clip-range::before,
+.clip-range::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+.clip-range::before { left: 0; }
+.clip-range::after { right: 0; }
+
+.platforms {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0;
+  font-size: 11px;
+}
+
+.platforms div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  color: var(--muted);
+}
+
+.platforms .mark { width: 11px; flex: none; text-align: center; }
+.platforms .yes .mark { color: #4ade80; }
+.platforms .no { opacity: 0.5; }
+.platforms .no .mark { color: #f87171; }
+.platforms .pname { color: var(--text); }
+.platforms .why { font-size: 10px; }
+.platforms .soft::after { content: "~"; color: var(--muted); margin-left: 2px; }
+
+.platform-caveat {
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.8;
+  margin: 2px 0 8px;
+  line-height: 1.35;
+}
+
+textarea {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 56px;
+}
+
+textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .time {
   font-size: 12px;

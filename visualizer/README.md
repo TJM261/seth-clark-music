@@ -71,6 +71,38 @@ uploaded anywhere.
 **Keep the tab visible and in the foreground while recording.** Browsers
 throttle animation in background tabs, which drops frames in the capture.
 
+### Recording a clip
+
+By default the whole track is captured. Tick **Record a clip** under
+**Export** to take a fixed stretch instead.
+
+- **Start at** accepts `1:23` or plain seconds. **Playhead** fills in
+  wherever you are in the track, so you can scrub to the drop and grab it.
+- **Length** offers 8, 15, 30, 45, 60 and 90 seconds, or a custom value.
+- **Preview clip** plays exactly what will be captured, without recording.
+- The stretch is marked on the scrubber, and the file is named with its
+  start and length (`track-42s-15s-1080x1920.mp4`), so several clips from
+  one song stay apart.
+
+Recording stops on the track's own clock rather than a timer, so a stall in
+playback cannot cut the capture short.
+
+**Platform lengths.** With a clip length set, the Export panel lists which
+platforms it suits. These were checked in October 2026 and live in one place
+— `Viz.PLATFORMS` in `js/overlays.js` — so they are easy to correct.
+
+| Platform | Length | How firm |
+| --- | --- | --- |
+| Spotify Canvas | 3–8s, loops, vertical 9:16 | Official spec, firm |
+| YouTube Shorts | up to 3 min, vertical or square | Firm |
+| Snapchat Spotlight | about 5–60s | Sources disagree; some now say 3 min |
+| Instagram Reels | usually up to 3 min | Varies by account |
+| TikTok | 10 min in app | Longer uploads on some accounts |
+
+Names marked `~` in the app are the unreliable ones. Treat the app's own
+upload screen as the real answer, and remember that shorter nearly always
+performs better than the maximum — the limits are ceilings, not targets.
+
 ### Choosing a format
 
 Under **Export**, pick the file format:
@@ -113,6 +145,10 @@ bottom-up, so the top row of the list sits in front.
 
 Each row has: **👁** show/hide, **↑ ↓** reorder, **⧉** duplicate, **✕** delete.
 Click a layer's name to edit it.
+
+The sidebar is an accordion: opening a section closes whichever was open, so
+the controls stay a screen rather than a scroll. Click an open heading to
+close it and see them all at once.
 
 **Placement** applies to every scene, so anything can go anywhere:
 
@@ -228,6 +264,27 @@ recomposed only when you change a setting or the export size.
 
 Artwork (under **Overlay**) is a separate thing: a square cover-art badge
 placed in the frame, not a background. Its **✕** removes it too.
+
+## Text
+
+The **Text** panel adds free-standing text, separately from the title and
+artist in **Overlay**. Add as many items as you like; each has its own
+content, styling, placement and timing. They draw above everything, so
+motion trails never smear them.
+
+- **Type** — font, weight, size, letter spacing, line height, italic, caps.
+  Enter makes a new line.
+- **Placement** — alignment, horizontal and vertical position, rotation.
+  Position is a fraction of the frame, so it survives a format change.
+- **Colour & effects** — colour and opacity, an outline, a drop shadow, a
+  rounded background box with its own colour, opacity, padding and corners,
+  and an optional pulse on the beat.
+- **Timing** — tick **Only show for part of the track** to give an item a
+  window in seconds. **Match the clip range** snaps it to whatever clip you
+  have set up, which is the quick way to caption a 15-second cut.
+
+Fonts are the ones already on the machine rather than webfonts, so nothing
+is downloaded and the app still works with no internet connection.
 
 ## Presets
 
