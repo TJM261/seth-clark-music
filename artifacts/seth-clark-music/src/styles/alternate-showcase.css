@@ -1,4 +1,4 @@
-/* The homepage's single full-bleed showcase. Motion is confined to the exposed left background. */
+/* The homepage's single full-bleed showcase. Background motion stays behind the copy. */
 .as-showcase {
   --as-ivory: #f8eedf;
   --as-aqua: #78d9d5;
@@ -18,10 +18,22 @@
 .as-world-acoustic video {
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%;
 }
-.as-world-electronic { right: 0; width: 55%; background: #173c53; }
-.as-world-electronic img {
-  display: block; width: 100%; height: 100%; object-fit: cover;
+.as-world-electronic {
+  right: 0; width: 55%; background: #173c53;
+  container-type: size;
+}
+#spc-new-home .as-world-electronic img {
+  position: absolute;
+  top: 50%; left: 50%;
+  /* A square larger than the container diagonal covers every rotation angle. */
+  width: 145cqmax; height: 145cqmax; max-width: none !important;
+  display: block; object-fit: cover;
   object-position: 53% center; opacity: .83;
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: as-artwork-turn 180s linear infinite;
+}
+@keyframes as-artwork-turn {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 .as-colorwash {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
@@ -102,6 +114,6 @@
   .as-signal { width: 185%; left: -35%; top: 42%; height: 175px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .as-signal { animation: none; }
+  .as-signal, #spc-new-home .as-world-electronic img { animation: none; }
   .as-showcase a { transition: none; }
 }
