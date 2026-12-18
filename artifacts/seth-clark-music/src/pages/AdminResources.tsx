@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'wouter';
 import {
+  ArrowUpDown,
   Calendar,
   Check,
   CheckCircle2,
@@ -9,6 +10,7 @@ import {
   FileCheck2,
   FileText,
   KeyRound,
+  LayoutTemplate,
   LogOut,
   Mail,
   MessageSquare,
@@ -20,6 +22,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import {
+  MARKETING_EVENTS_2027,
+  MARKETING_GUARDRAILS_2027,
+  MARKETING_MONTHS_2027,
+  MARKETING_PLAN_2027_SHEET_URL,
+  PROPOSED_LANDING_PAGES_2027,
+} from '../data/marketing-plan-2027';
 import '../styles/admin.css';
 
 type CategoryId =
@@ -29,7 +38,9 @@ type CategoryId =
   | 'docs-for-review'
   | 'content-for-review';
 
-type SidebarTabId = CategoryId | 'marketing-plan-2027';
+type SidebarTabId = CategoryId | 'marketing-plan-2027' | 'landing-pages';
+
+type SortOrder = 'oldest' | 'newest' | 'updated';
 
 type ResourceStatus =
   | 'Draft'
@@ -72,40 +83,40 @@ const CATEGORIES: {
     id: 'social-media-posts',
     label: 'Social media posts',
     description:
-      'Upcoming YouTube, Instagram, Facebook, and Spotify promotional posts queued for review and scheduling.',
-    subtitlePlaceholder: 'e.g. Instagram · Promethean Conception Clip',
+      'Upcoming Facebook, Instagram, X, and LinkedIn posts queued for review and scheduling across 2027.',
+    subtitlePlaceholder: 'e.g. Fingerstyle · Choose your listening path',
     icon: Share2,
   },
   {
     id: 'email-blasts',
     label: 'Email blasts',
     description:
-      'Release announcements, show invitations, and targeted listener email campaigns.',
-    subtitlePlaceholder: 'e.g. Subject: New Video Release This Friday',
+      'Tuesday Listening Emails, Friday Studio Emails, and Welcome / Follow-Up drafts.',
+    subtitlePlaceholder: 'e.g. Listening Email · Electronic · Campaign',
     icon: Mail,
   },
   {
     id: 'newsletters',
     label: 'Newsletters',
     description:
-      'Monthly and seasonal Seth Peter Clark Music newsletters planned across the year.',
-    subtitlePlaceholder: 'e.g. Issue #01 · Q1 2027 Newsletter',
+      'Complete monthly Seth Peter Clark Music newsletters planned from January through December 2027.',
+    subtitlePlaceholder: 'e.g. NEWS-01 · Choose your listening path',
     icon: Newspaper,
   },
   {
     id: 'docs-for-review',
     label: 'Docs for review',
     description:
-      'Press kits, one-sheets, licensing docs, and internal PDFs kept private for team sign-off.',
-    subtitlePlaceholder: 'e.g. Press Kit · 2027 One-Sheet PDF',
+      'Proposed landing page briefs, hashtag rules, and link attribution docs kept private for team sign-off.',
+    subtitlePlaceholder: 'e.g. Internal Reference · Proposed Brief',
     icon: FileText,
   },
   {
     id: 'content-for-review',
     label: 'Content for review',
     description:
-      'Draft track stories, website copy, press releases, and talking points awaiting feedback.',
-    subtitlePlaceholder: 'e.g. Website Copy · Gallery Notes',
+      'Proposed live sessions, streams, and long-form editorial items awaiting approval.',
+    subtitlePlaceholder: 'e.g. Proposed Live Session · 30 minutes',
     icon: FileCheck2,
   },
 ];
@@ -133,6 +144,14 @@ function statusClass(status: string): string {
   }
 }
 
+function dateSortKey(scheduledDate: string, fallbackHigh: boolean): string {
+  const trimmed = (scheduledDate || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) {
+    return trimmed.slice(0, 10);
+  }
+  return fallbackHigh ? '9999-99-99' : '0000-00-00';
+}
+
 interface EditorDraft {
   id?: number;
   category: CategoryId;
@@ -154,9 +173,12 @@ export default function AdminResources() {
   const [activeTab, setActiveTab] = useState<SidebarTabId>('marketing-plan-2027');
 
   const activeCategory: CategoryId =
-    activeTab === 'marketing-plan-2027' ? 'social-media-posts' : activeTab;
+    activeTab === 'marketing-plan-2027' || activeTab === 'landing-pages'
+      ? 'social-media-posts'
+      : activeTab;
 
   const [statusFilter, setStatusFilter] = useState<string>('All');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('oldest');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
@@ -255,7 +277,7 @@ export default function AdminResources() {
 
   const visibleItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return items.filter((item) => {
+    const filtered = items.filter((item) => {
       if (item.category !== activeCategory) return false;
       if (statusFilter !== 'All' && item.status !== statusFilter) return false;
       if (!q) return true;
@@ -263,10 +285,30 @@ export default function AdminResources() {
         item.title.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
         item.body.toLowerCase().includes(q) ||
-        item.reviewNotes.toLowerCase().includes(q)
+        item.reviewNotes.toLowerCase().includes(q) ||
+        item.scheduledDate.toLowerCase().includes(q)
       );
     });
-  }, [items, activeCategory, statusFilter, searchQuery]);
+
+    return [...filtered].sort((a, b) => {
+      if (sortOrder === 'oldest') {
+        const ka = dateSortKey(a.scheduledDate, true);
+        const kb = dateSortKey(b.scheduledDate, true);
+        if (ka !== kb) return ka.localeCompare(kb);
+        return a.id - b.id;
+      }
+      if (sortOrder === 'newest') {
+        const ka = dateSortKey(a.scheduledDate, false);
+        const kb = dateSortKey(b.scheduledDate, false);
+        if (ka !== kb) return kb.localeCompare(ka);
+        return b.id - a.id;
+      }
+      const ua = new Date(a.updatedAt).getTime() || 0;
+      const ub = new Date(b.updatedAt).getTime() || 0;
+      if (ua !== ub) return ub - ua;
+      return b.id - a.id;
+    });
+  }, [items, activeCategory, statusFilter, searchQuery, sortOrder]);
 
   async function handleSignOut() {
     await fetch(`${import.meta.env.BASE_URL}api/admin/logout`, {
@@ -297,14 +339,14 @@ export default function AdminResources() {
     setDraft({
       id: item.id,
       category: item.category,
-      title: item.title,
-      subtitle: item.subtitle,
-      status: item.status,
-      scheduledDate: item.scheduledDate,
-      body: item.body,
-      linkUrl: item.linkUrl,
-      linkLabel: item.linkLabel,
-      reviewNotes: item.reviewNotes,
+      title: item.title ?? '',
+      subtitle: item.subtitle ?? '',
+      status: item.status ?? 'Ready for Review',
+      scheduledDate: item.scheduledDate ?? '',
+      body: item.body ?? '',
+      linkUrl: item.linkUrl ?? '',
+      linkLabel: item.linkLabel ?? '',
+      reviewNotes: item.reviewNotes ?? '',
     });
     setEditorOpen(true);
   }
@@ -552,7 +594,7 @@ export default function AdminResources() {
                   <Calendar size={17} />
                   <span>2027 Marketing Plan</span>
                 </span>
-                <span className="ad-sidebar-count">Ready</span>
+                <span className="ad-sidebar-count">12 mo</span>
               </button>
             </li>
 
@@ -582,6 +624,30 @@ export default function AdminResources() {
                 </li>
               );
             })}
+
+            <li className="ad-sidebar-divider">
+              <button
+                type="button"
+                className={`ad-sidebar-btn ${
+                  activeTab === 'landing-pages' ? 'active' : ''
+                }`}
+                aria-current={
+                  activeTab === 'landing-pages' ? 'page' : undefined
+                }
+                onClick={() => {
+                  setActiveTab('landing-pages');
+                  setSearchQuery('');
+                }}
+              >
+                <span className="ad-sidebar-btn-left">
+                  <LayoutTemplate size={17} />
+                  <span>Landing pages</span>
+                </span>
+                <span className="ad-sidebar-count">
+                  {PROPOSED_LANDING_PAGES_2027.length}
+                </span>
+              </button>
+            </li>
           </ul>
 
           <div className="ad-sidebar-note">
@@ -598,54 +664,190 @@ export default function AdminResources() {
             <>
               <div className="ad-panel-head">
                 <div>
-                  <h2>2027 Marketing Plan Overview</h2>
+                  <h2>2027 Seth Peter Clark Marketing Plan Overview</h2>
                   <p>
-                    This section is ready for Seth Peter Clark’s 2027 marketing
-                    plan, monthly campaign roadmap, and master spreadsheet link.
-                    Use the sidebar tabs to post and review individual social
-                    posts, email blasts, newsletters, and documents right away.
+                    12-month campaign roadmap, operating guardrails, and
+                    calendar hooks pulled from the master 2027 plan. All 104
+                    dated social posts, 99 email blasts &amp; follow-ups, 12
+                    complete newsletters, 16 docs, and 6 session proposals are
+                    loaded in the sidebar tabs for review and approval.
                   </p>
                 </div>
-                <button
-                  type="button"
+                <a
+                  href={MARKETING_PLAN_2027_SHEET_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="ad-btn"
-                  onClick={() => openNewModal('social-media-posts')}
                 >
-                  <Plus size={16} />
-                  Post First Resource
-                </button>
+                  Open Master 2027 Sheet
+                  <ExternalLink size={15} />
+                </a>
               </div>
 
-              <div className="ad-empty" style={{ marginTop: 22 }}>
-                <h3>Ready for your 2027 Marketing Plan</h3>
-                <p>
-                  Once your 2027 plan is finalized, we can load the 12-month
-                  calendar, key release dates, guardrails, and master sheet link
-                  directly into this overview tab.
-                </p>
-                <div className="ad-plan-placeholder-grid">
-                  <div className="ad-plan-card">
-                    <strong>Monthly Campaign Roadmap</strong>
-                    <p>
-                      Track monthly themes, release hooks, social post targets,
-                      and email dates across all 12 months.
-                    </p>
+              <div className="ad-cards-list" style={{ marginTop: 20 }}>
+                {/* Guardrails */}
+                <article className="ad-item-card">
+                  <div className="ad-item-top">
+                    <div className="ad-item-meta">
+                      <span className="ad-status approved">Operating Rules</span>
+                      <span className="ad-date-chip">
+                        104 Social · 12 Newsletters · 92 Short Emails · 7 Welcome
+                      </span>
+                    </div>
                   </div>
-                  <div className="ad-plan-card">
-                    <strong>Review &amp; Approval Queue</strong>
-                    <p>
-                      Draft social posts, newsletters, email blasts, and docs
-                      with one-click Approve, Needs Revision, and inline notes.
-                    </p>
+                  <h3>Core 2027 Guardrails, Channel Rhythm &amp; Naming Rules</h3>
+                  <div className="ad-plan-placeholder-grid">
+                    {MARKETING_GUARDRAILS_2027.map((g) => (
+                      <div key={g.title} className="ad-plan-card">
+                        <strong>{g.title}</strong>
+                        <p>{g.detail}</p>
+                      </div>
+                    ))}
                   </div>
-                  <div className="ad-plan-card">
-                    <strong>Shared Links &amp; Assets</strong>
-                    <p>
-                      Attach Google Docs, Sheets, Drive folders, YouTube links,
-                      or press assets to any item in the library.
-                    </p>
+                </article>
+
+                {/* 12-Month Roadmap */}
+                <article className="ad-item-card">
+                  <div className="ad-item-top">
+                    <div className="ad-item-meta">
+                      <span className="ad-status scheduled">
+                        12-Month Calendar
+                      </span>
+                      <span className="ad-date-chip">
+                        Jan–Dec 2027 · Oldest to Newest
+                      </span>
+                    </div>
                   </div>
+                  <h3>Monthly Campaign Roadmap</h3>
+                  <div className="ad-roadmap-list">
+                    {MARKETING_MONTHS_2027.map((m) => (
+                      <div key={m.month} className="ad-roadmap-row">
+                        <div className="ad-roadmap-head">
+                          <strong>
+                            {m.month} — {m.campaign}
+                          </strong>
+                          <span className="ad-date-chip">
+                            Lead: {m.leadWork} · {m.socialThemes} social ·{' '}
+                            {m.emailSlots} emails
+                          </span>
+                        </div>
+                        <p className="ad-roadmap-obj">{m.objective}</p>
+                        <div className="ad-roadmap-meta">
+                          <span>Newsletter: {m.newsletterDate}</span>
+                          {m.calendarHooks && (
+                            <span>Hooks: {m.calendarHooks}</span>
+                          )}
+                          {m.assetIds && (
+                            <span>Internal Assets: {m.assetIds}</span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+
+                {/* 2027 Events */}
+                <article className="ad-item-card">
+                  <div className="ad-item-top">
+                    <div className="ad-item-meta">
+                      <span className="ad-status review">
+                        Calendar Hooks &amp; Events
+                      </span>
+                      <span className="ad-date-chip">
+                        {MARKETING_EVENTS_2027.length} tracked dates
+                      </span>
+                    </div>
+                  </div>
+                  <h3>2027 Key Dates, Anniversaries &amp; Regional Listings</h3>
+                  <div className="ad-roadmap-list">
+                    {MARKETING_EVENTS_2027.map((ev, idx) => (
+                      <div
+                        key={`${ev.startDate}-${ev.name}-${idx}`}
+                        className="ad-roadmap-row"
+                      >
+                        <div className="ad-roadmap-head">
+                          <strong>{ev.name}</strong>
+                          <span className="ad-date-chip">
+                            {ev.startDate}
+                            {ev.endDate && ev.endDate !== ev.startDate
+                              ? ` → ${ev.endDate}`
+                              : ''}{' '}
+                            · {ev.type}
+                          </span>
+                        </div>
+                        <p className="ad-roadmap-obj">{ev.angle}</p>
+                        <div className="ad-roadmap-meta">
+                          <span>Scope: {ev.location}</span>
+                          <span>Audience: {ev.audience}</span>
+                          {ev.calendarUse && (
+                            <span>Use: {ev.calendarUse}</span>
+                          )}
+                          {ev.sourceUrl && (
+                            <a
+                              href={ev.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ad-inline-link"
+                            >
+                              Source ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              </div>
+            </>
+          ) : activeTab === 'landing-pages' ? (
+            <>
+              <div className="ad-panel-head">
+                <div>
+                  <h2>Proposed 2027 Landing Pages &amp; Offers</h2>
+                  <p>
+                    Internal reference inventory for the 14 proposed listener
+                    landing pages. Keep LP01–LP14 codes strictly internal —
+                    never display them on public pages or in publishable social
+                    or email copy.
+                  </p>
                 </div>
+                <a
+                  href={MARKETING_PLAN_2027_SHEET_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ad-btn"
+                >
+                  Open Master Sheet
+                  <ExternalLink size={15} />
+                </a>
+              </div>
+
+              <div className="ad-cards-list" style={{ marginTop: 20 }}>
+                {PROPOSED_LANDING_PAGES_2027.map((lp) => (
+                  <article key={lp.id} className="ad-item-card">
+                    <div className="ad-item-top">
+                      <div className="ad-item-meta">
+                        <span className="ad-status draft">
+                          Internal Code: {lp.id}
+                        </span>
+                        <span className="ad-status review">
+                          {lp.availability}
+                        </span>
+                        <span className="ad-date-chip">
+                          Windows: {lp.campaignWindows}
+                        </span>
+                      </div>
+                    </div>
+                    <h3>{lp.title}</h3>
+                    <div className="ad-item-subtitle">
+                      Audience: {lp.audience} · Proposed Headline: “
+                      {lp.headline}”
+                    </div>
+                    <div className="ad-item-body">
+                      {`Deliverable: ${lp.deliverable}\nPurpose: ${lp.purpose}\nPage Content: ${lp.pageContent}\nCTA Button: ${lp.cta}\nProposed URL: ${lp.proposedUrl}\nProposed Thank-You: ${lp.thankYouUrl}`}
+                    </div>
+                  </article>
+                ))}
               </div>
             </>
           ) : (
@@ -666,41 +868,64 @@ export default function AdminResources() {
               </div>
 
               <div className="ad-toolbar">
-                <label className="ad-search-wrap">
-                  <Search size={16} aria-hidden="true" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={`Search ${activeCategoryMeta.label.toLowerCase()}…`}
-                  />
-                </label>
+                <div className="ad-toolbar-row">
+                  <label className="ad-search-wrap">
+                    <Search size={16} aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={`Search ${activeCategoryMeta.label.toLowerCase()} by title, date, or copy…`}
+                    />
+                  </label>
 
-                <div className="ad-status-tabs" role="tablist">
-                  {['All', ...STATUSES].map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      role="tab"
-                      aria-selected={statusFilter === st}
-                      className={`ad-filter-pill ${
-                        statusFilter === st ? 'active' : ''
-                      }`}
-                      onClick={() => setStatusFilter(st)}
+                  <label className="ad-sort-wrap">
+                    <ArrowUpDown size={15} aria-hidden="true" />
+                    <select
+                      aria-label="Sort items"
+                      value={sortOrder}
+                      onChange={(e) =>
+                        setSortOrder(e.target.value as SortOrder)
+                      }
                     >
-                      {st}
-                    </button>
-                  ))}
+                      <option value="oldest">Oldest to Newest</option>
+                      <option value="newest">Newest to Oldest</option>
+                      <option value="updated">Recently Updated</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="ad-toolbar-bottom">
+                  <div className="ad-status-tabs" role="tablist">
+                    {['All', ...STATUSES].map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        role="tab"
+                        aria-selected={statusFilter === st}
+                        className={`ad-filter-pill ${
+                          statusFilter === st ? 'active' : ''
+                        }`}
+                        onClick={() => setStatusFilter(st)}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                  <span className="ad-showing-count">
+                    Showing {visibleItems.length} of{' '}
+                    {countsByCategory[activeCategory]}
+                  </span>
                 </div>
               </div>
 
               <div className="ad-cards-list">
                 {visibleItems.length === 0 ? (
                   <div className="ad-empty">
-                    <h3>No items in {activeCategoryMeta.label} yet</h3>
+                    <h3>No items match this view</h3>
                     <p>
-                      Add a draft, paste copy, or attach a link so Seth and
-                      Jared can review and approve it here.
+                      Try clearing your search or status filter, or create a new
+                      item in {activeCategoryMeta.label}.
                     </p>
                     <button
                       type="button"
@@ -708,7 +933,7 @@ export default function AdminResources() {
                       onClick={() => openNewModal(activeCategory)}
                     >
                       <Plus size={16} />
-                      Create First Item
+                      Add New Item
                     </button>
                   </div>
                 ) : (
@@ -964,7 +1189,7 @@ export default function AdminResources() {
                   onChange={(e) =>
                     setDraft((d) => ({ ...d, title: e.target.value }))
                   }
-                  placeholder="e.g. Q1 Newsletter — Promethean Conception Stories"
+                  placeholder="e.g. Two paths, and a place to begin"
                 />
               </label>
 
@@ -992,7 +1217,7 @@ export default function AdminResources() {
                     onChange={(e) =>
                       setDraft((d) => ({ ...d, scheduledDate: e.target.value }))
                     }
-                    placeholder="e.g. 2027-01-15 or Mid-January"
+                    placeholder="YYYY-MM-DD (e.g. 2027-01-05)"
                   />
                 </label>
               </div>
@@ -1000,7 +1225,7 @@ export default function AdminResources() {
               <label className="ad-field">
                 <span>Post Copy / Notes / Body</span>
                 <textarea
-                  rows={6}
+                  rows={8}
                   value={draft.body}
                   onChange={(e) =>
                     setDraft((d) => ({ ...d, body: e.target.value }))
@@ -1013,12 +1238,13 @@ export default function AdminResources() {
                 <label className="ad-field">
                   <span>External Link URL (optional)</span>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={draft.linkUrl}
                     onChange={(e) =>
                       setDraft((d) => ({ ...d, linkUrl: e.target.value }))
                     }
-                    placeholder="https://docs.google.com/..."
+                    placeholder="https://sethpeterclarkmusic.com/..."
                   />
                 </label>
 
@@ -1030,7 +1256,7 @@ export default function AdminResources() {
                     onChange={(e) =>
                       setDraft((d) => ({ ...d, linkLabel: e.target.value }))
                     }
-                    placeholder="e.g. Open Google Doc"
+                    placeholder="e.g. Hear the full piece"
                   />
                 </label>
               </div>
