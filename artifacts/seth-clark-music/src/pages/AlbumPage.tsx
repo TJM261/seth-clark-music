@@ -59,6 +59,20 @@ function ensureMosaicStyles() {
   const style = document.createElement('style');
   style.id = MOSAIC_STYLE_ID;
   style.textContent = `
+    .pc-card,
+    .ma-card,
+    .angsf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    .pc-thumb,
+    .ma-thumb,
+    .angsf-thumb {
+      width: 100%;
+      flex-shrink: 0;
+    }
     .scm-mosaic-thumb {
       overflow: hidden;
       position: relative;
