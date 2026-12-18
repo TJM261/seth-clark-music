@@ -131,6 +131,73 @@
 .pc-card-copy{padding:17px 17px 19px}
 .pc-number{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pc-pink);margin-bottom:7px}
 .pc-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.28;margin:0;color:white}
+.pc-card-cta{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+  padding:22px 20px 20px;
+  text-decoration:none;
+  border-color:rgba(22,184,215,.44);
+  background:
+    radial-gradient(circle at 88% 12%,rgba(22,184,215,.26),transparent 58%),
+    radial-gradient(circle at 12% 92%,rgba(230,160,170,.24),transparent 58%),
+    linear-gradient(155deg,rgba(10,50,69,.92),rgba(7,29,45,.96));
+}
+.pc-card-cta:hover,.pc-card-cta:focus-visible{
+  border-color:var(--pc-cyan);
+  box-shadow:0 22px 44px rgba(0,0,0,.32),0 0 0 1px rgba(22,184,215,.35);
+}
+.pc-card-cta-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--pc-blush);
+}
+.pc-card-cta-kicker:before{
+  content:'';
+  width:22px;
+  height:2px;
+  background:var(--pc-cyan);
+}
+.pc-card-cta-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.28rem;
+  line-height:1.14;
+  letter-spacing:-.03em;
+  margin:10px 0 8px;
+  color:#fff;
+}
+.pc-card-cta-desc{
+  margin:0;
+  font-size:.86rem;
+  line-height:1.52;
+  color:rgba(255,250,250,.78);
+}
+.pc-card-cta-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  align-self:flex-start;
+  min-height:38px;
+  padding:0 16px;
+  border-radius:999px;
+  background:var(--pc-cyan);
+  color:var(--pc-ink);
+  font-size:.82rem;
+  font-weight:700;
+  transition:background .2s ease,transform .2s ease;
+}
+.pc-card-cta:hover .pc-card-cta-action,
+.pc-card-cta:focus-visible .pc-card-cta-action{
+  background:#49d3e8;
+  transform:translateX(2px);
+}
 .pc-empty{display:none;grid-column:1/-1;padding:38px;text-align:center;border:1px dashed rgba(255,255,255,.28);border-radius:20px;color:rgba(255,255,255,.75)}
 .pc-modal{display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(2,15,25,.92);backdrop-filter:blur(12px);padding:170px clamp(18px,4vw,54px) 40px;overflow-y:auto;box-sizing:border-box}
 .pc-modal.is-open{display:flex;align-items:flex-start;justify-content:center}
@@ -1142,6 +1209,34 @@ Copyright 1994, 2010 Seth Peter Clark`,
       button.addEventListener('click',()=>openModal(originalIndex,button));
       grid.appendChild(button);
     });
+    if(!search.value.trim()){
+      const cta=document.createElement('a');
+      cta.href='/albums';
+      cta.className='pc-card pc-card-cta';
+      cta.setAttribute('aria-label','Listen to my other albums — visit the main Albums page');
+
+      const ctaTop=document.createElement('div');
+
+      const ctaKicker=document.createElement('span');
+      ctaKicker.className='pc-card-cta-kicker';
+      ctaKicker.textContent='Find Out More';
+
+      const ctaTitle=document.createElement('h3');
+      ctaTitle.className='pc-card-cta-title';
+      ctaTitle.textContent='Listen to my other albums';
+
+      const ctaDesc=document.createElement('p');
+      ctaDesc.className='pc-card-cta-desc';
+      ctaDesc.textContent='Explore all four acoustic and electronic collections by Seth Peter Clark.';
+
+      const ctaAction=document.createElement('span');
+      ctaAction.className='pc-card-cta-action';
+      ctaAction.textContent='All albums →';
+
+      ctaTop.append(ctaKicker,ctaTitle,ctaDesc);
+      cta.append(ctaTop,ctaAction);
+      grid.appendChild(cta);
+    }
     count.textContent=items.length+(items.length===1?' work':' works');
     empty.style.display=items.length?'none':'block';
   }

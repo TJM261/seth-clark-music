@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { useLocation } from 'wouter';
 import guitar from '@assets/Pasted--style-import-url-https-fonts-googleapis-com-css2-famil_1790213585225.txt?raw';
 import promethean from '@assets/Pasted--style-import-url-https-fonts-googleapis-com-css2-famil_1790213637756.txt?raw';
 import mantis from '@assets/Pasted--Mantis-album-page-Joomla-SP-Page-Builder-body-HTML-sty_1790213619200.txt?raw';
@@ -29,6 +30,7 @@ function prepareSource(source: string) {
 
 export default function AlbumPage({ album }: { album: AlbumName }) {
   const container = useRef<HTMLDivElement>(null);
+  const [, setLocation] = useLocation();
   const page = useMemo(() => prepareSource(sources[album]), [album]);
 
   useEffect(() => {
@@ -42,12 +44,29 @@ export default function AlbumPage({ album }: { album: AlbumName }) {
     host.appendChild(script);
     script.remove();
 
+    const handleInternalClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === '_blank') return;
+      const href = anchor.getAttribute('href');
+      if (href && href.startsWith('/') && !href.startsWith('//')) {
+        event.preventDefault();
+        setLocation(href);
+      }
+    };
+
+    host.addEventListener('click', handleInternalClick);
+
     return () => {
+      host.removeEventListener('click', handleInternalClick);
       host.querySelectorAll('iframe').forEach((frame) => frame.removeAttribute('src'));
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [page]);
+  }, [page, setLocation]);
 
   return <div ref={container} dangerouslySetInnerHTML={{ __html: page.html }} />;
 }
