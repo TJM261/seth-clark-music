@@ -12,6 +12,7 @@ import CompleteJourney from '@/pages/CompleteJourney';
 import AlbumsOverview from '@/pages/AlbumsOverview';
 import Gallery from '@/pages/Gallery';
 import Contact from '@/pages/Contact';
+import Sitemap from '@/pages/Sitemap';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
 
@@ -28,6 +29,7 @@ const descriptions: Record<string, [string, string]> = {
   '/albums/electronica-for-mammals': ['Electronica For Mammals | Seth Peter Clark Music', 'Hear the pre-release tracks and story of Electronica For Mammals.'],
   '/gallery': ['Gallery | Seth Peter Clark Music', 'Explore 39 original visual works, portraits, and speculative landscapes from Seth Peter Clark.'],
   '/contact': ['Contact Us | Seth Peter Clark Music', 'Get in touch with Seth Peter Clark for licensing, collaborations, commissions, press, or listener notes.'],
+  '/sitemap': ['Sitemap | Seth Peter Clark Music', 'Browse every page, album collection, biography chapter, and artwork gallery on Seth Peter Clark Music.'],
   '/admin/login': ['Admin Login | Seth Peter Clark Music', 'Private team login for Seth Peter Clark Music marketing resources.'],
   '/admin/resources': ['Admin Portal | Seth Peter Clark Music', 'Private marketing resources and review hub for Seth Peter Clark Music.'],
 };
@@ -77,6 +79,7 @@ function Router() {
             <Route path="/albums" component={AlbumsOverview} />
             <Route path="/gallery" component={Gallery} />
             <Route path="/contact" component={Contact} />
+            <Route path="/sitemap" component={Sitemap} />
             <Route path="/admin">{() => <Redirect to="/admin/resources" />}</Route>
             <Route path="/admin/login" component={AdminLogin} />
             <Route path="/admin/resources" component={AdminResources} />

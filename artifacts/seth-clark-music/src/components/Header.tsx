@@ -42,6 +42,19 @@ const ALBUM_MEGA_ITEMS: AlbumMegaItem[] = [
   },
 ];
 
+const HOME_CHILDREN = [
+  {
+    label: 'Sitemap',
+    description: 'Browse every page, album collection, and visual gallery.',
+    href: '/sitemap',
+  },
+  {
+    label: 'Admin Portal',
+    description: 'Private team login for marketing materials and review.',
+    href: '/admin/login',
+  },
+];
+
 const ABOUT_CHILDREN = [
   {
     label: 'Meet Seth Peter Clark',
@@ -98,12 +111,14 @@ const SOCIAL_LINKS = [
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileAlbumsOpen, setMobileAlbumsOpen] = useState(false);
   const [location] = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
+    setMobileHomeOpen(false);
     setMobileAboutOpen(false);
     setMobileAlbumsOpen(false);
   }, [location]);
@@ -119,6 +134,7 @@ export default function Header() {
     };
   }, [isOpen]);
 
+  const isHomeActive = location === '/' || location === '/sitemap' || location.startsWith('/admin');
   const isAboutActive = location.startsWith('/about-me');
   const isAlbumsActive = location.startsWith('/albums');
   const isContactActive = location === '/contact';
@@ -182,14 +198,33 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav aria-label="Main navigation" className="scm-desktop-nav hidden lg:flex">
-            <div className="scm-nav-item">
+            <div className="scm-nav-item group">
               <Link
                 href="/"
                 className="scm-nav-link"
-                aria-current={location === '/' ? 'page' : undefined}
+                aria-current={isHomeActive ? 'page' : undefined}
               >
                 Home
+                <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
+
+              <div className="scm-dropdown scm-dropdown--about">
+                <div className="scm-dropdown-panel">
+                  <div className="scm-dropdown-list">
+                    {HOME_CHILDREN.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        className="scm-dropdown-link"
+                        aria-current={location === child.href ? 'page' : undefined}
+                      >
+                        <span className="scm-dropdown-title">{child.label}</span>
+                        <span className="scm-dropdown-desc">{child.description}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="scm-nav-item group">
@@ -320,9 +355,29 @@ export default function Header() {
       >
         <div className="scm-mobile-inner">
           <div className="scm-mobile-item">
-            <Link href="/" className="scm-mobile-link" aria-current={location === '/' ? 'page' : undefined}>
-              Home
-            </Link>
+            <div className="flex items-center justify-between">
+              <Link href="/" className="scm-mobile-link" aria-current={isHomeActive ? 'page' : undefined}>
+                Home
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileHomeOpen(!mobileHomeOpen)}
+                className="scm-mobile-expand"
+                aria-expanded={mobileHomeOpen}
+                aria-label="Toggle Home submenu"
+              >
+                <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${mobileHomeOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+            {mobileHomeOpen && (
+              <div className="scm-mobile-sublist">
+                {HOME_CHILDREN.map((child) => (
+                  <Link key={child.href} href={child.href} className="scm-mobile-sublink">
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="scm-mobile-item">
