@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
+import { LANDING_PAGES } from '@/data/landing-pages';
 import '../styles/sitemap.css';
 
 interface SitemapItem {
@@ -44,6 +45,12 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
           '39 original visual works, portraits, speculative landscapes, and atmospheric studies with full-screen lightbox viewing.',
       },
       {
+        label: 'Resources',
+        href: '/resources',
+        description:
+          'Fourteen dedicated listening packs, tuning guides, synthesis field notes, archive stories, and presenter kits.',
+      },
+      {
         label: 'Contact Us',
         href: '/contact',
         description:
@@ -86,6 +93,15 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
           'Pre-release collaborative electronic percussion orchestra and multi-timbral soundscapes.',
       },
     ],
+  },
+  {
+    eyebrow: 'Listening Guides & Kits',
+    title: 'Resources & Landing Pages',
+    links: LANDING_PAGES.map((lp) => ({
+      label: lp.title,
+      href: lp.path,
+      description: lp.subtitle,
+    })),
   },
 ];
 

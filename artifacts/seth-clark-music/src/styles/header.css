@@ -214,7 +214,7 @@
   transition: transform 0.2s ease;
 }
 
-.scm-nav-item:hover .scm-nav-chevron,
+.scm-nav-item.is-menu-open .scm-nav-chevron,
 .scm-nav-item:focus-within .scm-nav-chevron {
   transform: rotate(180deg);
 }
@@ -235,7 +235,7 @@
   border-radius: 6px;
 }
 
-/* ABOUT DROPDOWN */
+/* DROPDOWN MENUS */
 .scm-dropdown {
   position: absolute;
   z-index: 70;
@@ -250,7 +250,13 @@
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
 
-.scm-nav-item:hover .scm-dropdown,
+.scm-dropdown--resources {
+  left: auto;
+  right: -24px;
+  width: 340px;
+}
+
+.scm-nav-item.is-menu-open .scm-dropdown,
 .scm-nav-item:focus-within .scm-dropdown {
   opacity: 1;
   visibility: visible;
@@ -319,7 +325,7 @@
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
 }
 
-.scm-nav-item--mega:hover .scm-mega,
+.scm-nav-item--mega.is-menu-open .scm-mega,
 .scm-nav-item--mega:focus-within .scm-mega {
   opacity: 1;
   visibility: visible;

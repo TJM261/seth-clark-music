@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X, ChevronDown, Mail, ArrowUpRight } from 'lucide-react';
 import '../styles/header.css';
@@ -68,6 +68,57 @@ const ABOUT_CHILDREN = [
   },
 ];
 
+const RESOURCE_CHILDREN = [
+  {
+    label: 'All Listening Resources',
+    description: 'Browse all 14 listening packs, guides, stories, and kits.',
+    href: '/resources',
+  },
+  {
+    label: 'Start Here: Guitar + Electronic',
+    description: 'Choose your listening path with two contrasting works.',
+    href: '/start-here',
+  },
+  {
+    label: 'The Fingerstyle Listening Pack',
+    description: 'Three solo guitar works with tuning notes and stories.',
+    href: '/fingerstyle-listening-pack',
+  },
+  {
+    label: 'The Sound Laboratory',
+    description: 'Plain-language field notes on Mutation & granular synthesis.',
+    href: '/sound-laboratory',
+  },
+  {
+    label: 'Open Tunings, Open Possibilities',
+    description: 'Open G, Open C, DADGAD, and standard tuning listening guide.',
+    href: '/open-tunings',
+  },
+  {
+    label: 'Press + Performance Kit',
+    description: 'Bios, portraits, technical summary, and presenter inquiries.',
+    href: '/press-performance',
+  },
+];
+
+const RESOURCE_PATHS = [
+  '/resources',
+  '/start-here',
+  '/fingerstyle-listening-pack',
+  '/pet-tiger-story',
+  '/oneonta-in-a-song',
+  '/sound-laboratory',
+  '/mantis-listening-companion',
+  '/imaginary-forest',
+  '/oakland-tapes',
+  '/electronica-for-mammals-updates',
+  '/open-tunings',
+  '/listening-room',
+  '/guitar-album-download',
+  '/listener-collection',
+  '/press-performance',
+];
+
 const SOCIAL_LINKS = [
   {
     label: 'YouTube',
@@ -109,19 +160,57 @@ const SOCIAL_LINKS = [
   },
 ];
 
+type DesktopMenuKey = 'home' | 'about' | 'albums' | 'resources' | null;
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<DesktopMenuKey>(null);
   const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileAlbumsOpen, setMobileAlbumsOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [location] = useLocation();
+  const navCloseTimer = useRef<number | null>(null);
+
+  function cancelNavClose() {
+    if (navCloseTimer.current !== null) {
+      window.clearTimeout(navCloseTimer.current);
+      navCloseTimer.current = null;
+    }
+  }
+
+  function openNavMenu(key: Exclude<DesktopMenuKey, null>) {
+    cancelNavClose();
+    setOpenMenu(key);
+  }
+
+  function scheduleNavClose() {
+    cancelNavClose();
+    navCloseTimer.current = window.setTimeout(() => {
+      setOpenMenu(null);
+      navCloseTimer.current = null;
+    }, 450);
+  }
+
+  function closeAllMenus() {
+    cancelNavClose();
+    setOpenMenu(null);
+    setIsOpen(false);
+  }
 
   useEffect(() => {
+    cancelNavClose();
+    setOpenMenu(null);
     setIsOpen(false);
     setMobileHomeOpen(false);
     setMobileAboutOpen(false);
     setMobileAlbumsOpen(false);
+    setMobileResourcesOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    return () => cancelNavClose();
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -137,6 +226,8 @@ export default function Header() {
   const isHomeActive = location === '/' || location === '/sitemap' || location.startsWith('/admin');
   const isAboutActive = location.startsWith('/about-me');
   const isAlbumsActive = location.startsWith('/albums');
+  const isResourcesActive =
+    RESOURCE_PATHS.includes(location) || location.startsWith('/thank-you/');
   const isContactActive = location === '/contact';
 
   return (
@@ -198,17 +289,26 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav aria-label="Main navigation" className="scm-desktop-nav hidden lg:flex">
-            <div className="scm-nav-item group">
+            <div
+              className={`scm-nav-item ${openMenu === 'home' ? 'is-menu-open' : ''}`}
+              onMouseEnter={() => openNavMenu('home')}
+              onMouseLeave={scheduleNavClose}
+            >
               <Link
                 href="/"
                 className="scm-nav-link"
                 aria-current={isHomeActive ? 'page' : undefined}
+                onClick={closeAllMenus}
               >
                 Home
                 <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <div className="scm-dropdown scm-dropdown--about">
+              <div
+                className="scm-dropdown scm-dropdown--about"
+                onMouseEnter={() => openNavMenu('home')}
+                onMouseLeave={scheduleNavClose}
+              >
                 <div className="scm-dropdown-panel">
                   <div className="scm-dropdown-list">
                     {HOME_CHILDREN.map((child) => (
@@ -217,6 +317,7 @@ export default function Header() {
                         href={child.href}
                         className="scm-dropdown-link"
                         aria-current={location === child.href ? 'page' : undefined}
+                        onClick={closeAllMenus}
                       >
                         <span className="scm-dropdown-title">{child.label}</span>
                         <span className="scm-dropdown-desc">{child.description}</span>
@@ -227,17 +328,26 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="scm-nav-item group">
+            <div
+              className={`scm-nav-item ${openMenu === 'about' ? 'is-menu-open' : ''}`}
+              onMouseEnter={() => openNavMenu('about')}
+              onMouseLeave={scheduleNavClose}
+            >
               <Link
                 href="/about-me"
                 className="scm-nav-link"
                 aria-current={isAboutActive ? 'page' : undefined}
+                onClick={closeAllMenus}
               >
                 About Me
                 <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <div className="scm-dropdown scm-dropdown--about">
+              <div
+                className="scm-dropdown scm-dropdown--about"
+                onMouseEnter={() => openNavMenu('about')}
+                onMouseLeave={scheduleNavClose}
+              >
                 <div className="scm-dropdown-panel">
                   <div className="scm-dropdown-list">
                     {ABOUT_CHILDREN.map((child) => (
@@ -246,6 +356,7 @@ export default function Header() {
                         href={child.href}
                         className="scm-dropdown-link"
                         aria-current={location === child.href ? 'page' : undefined}
+                        onClick={closeAllMenus}
                       >
                         <span className="scm-dropdown-title">{child.label}</span>
                         <span className="scm-dropdown-desc">{child.description}</span>
@@ -256,25 +367,36 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="scm-nav-item scm-nav-item--mega group">
+            <div
+              className={`scm-nav-item scm-nav-item--mega ${openMenu === 'albums' ? 'is-menu-open' : ''}`}
+              onMouseEnter={() => openNavMenu('albums')}
+              onMouseLeave={scheduleNavClose}
+            >
               <Link
                 href="/albums"
                 className="scm-nav-link"
                 aria-current={isAlbumsActive ? 'page' : undefined}
                 data-testid="link-nav-albums"
+                onClick={closeAllMenus}
               >
                 Albums
                 <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <div className="scm-mega" role="region" aria-label="Albums mega menu">
+              <div
+                className="scm-mega"
+                role="region"
+                aria-label="Albums mega menu"
+                onMouseEnter={() => openNavMenu('albums')}
+                onMouseLeave={scheduleNavClose}
+              >
                 <div className="scm-mega-panel">
                   <div className="scm-mega-head">
                     <div>
                       <span className="scm-mega-kicker">The Discography</span>
                       <p className="scm-mega-subtitle">Four collections across acoustic guitar and electronic sound worlds.</p>
                     </div>
-                    <Link href="/albums" className="scm-mega-all">
+                    <Link href="/albums" className="scm-mega-all" onClick={closeAllMenus}>
                       <span>View all albums</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
@@ -287,6 +409,7 @@ export default function Header() {
                         href={album.href}
                         className="scm-mega-card"
                         aria-current={location === album.href ? 'page' : undefined}
+                        onClick={closeAllMenus}
                       >
                         <img
                           src={album.thumbnail}
@@ -311,9 +434,50 @@ export default function Header() {
                 href="/gallery"
                 className="scm-nav-link"
                 aria-current={location === '/gallery' ? 'page' : undefined}
+                onClick={closeAllMenus}
               >
                 Gallery
               </Link>
+            </div>
+
+            <div
+              className={`scm-nav-item ${openMenu === 'resources' ? 'is-menu-open' : ''}`}
+              onMouseEnter={() => openNavMenu('resources')}
+              onMouseLeave={scheduleNavClose}
+            >
+              <Link
+                href="/resources"
+                className="scm-nav-link"
+                aria-current={isResourcesActive ? 'page' : undefined}
+                data-testid="link-nav-resources"
+                onClick={closeAllMenus}
+              >
+                Resources
+                <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
+              </Link>
+
+              <div
+                className="scm-dropdown scm-dropdown--resources"
+                onMouseEnter={() => openNavMenu('resources')}
+                onMouseLeave={scheduleNavClose}
+              >
+                <div className="scm-dropdown-panel">
+                  <div className="scm-dropdown-list">
+                    {RESOURCE_CHILDREN.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        className="scm-dropdown-link"
+                        aria-current={location === child.href ? 'page' : undefined}
+                        onClick={closeAllMenus}
+                      >
+                        <span className="scm-dropdown-title">{child.label}</span>
+                        <span className="scm-dropdown-desc">{child.description}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="scm-nav-item">
@@ -322,6 +486,7 @@ export default function Header() {
                 className="scm-nav-link"
                 aria-current={isContactActive ? 'page' : undefined}
                 data-testid="link-nav-contact"
+                onClick={closeAllMenus}
               >
                 Contact Us
               </Link>
@@ -440,6 +605,32 @@ export default function Header() {
             <Link href="/gallery" className="scm-mobile-link" aria-current={location === '/gallery' ? 'page' : undefined}>
               Gallery
             </Link>
+          </div>
+
+          <div className="scm-mobile-item">
+            <div className="flex items-center justify-between">
+              <Link href="/resources" className="scm-mobile-link" aria-current={isResourcesActive ? 'page' : undefined}>
+                Resources
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+                className="scm-mobile-expand"
+                aria-expanded={mobileResourcesOpen}
+                aria-label="Toggle Resources submenu"
+              >
+                <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${mobileResourcesOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+            {mobileResourcesOpen && (
+              <div className="scm-mobile-sublist">
+                {RESOURCE_CHILDREN.map((child) => (
+                  <Link key={child.href} href={child.href} className="scm-mobile-sublink">
+                    {child.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="scm-mobile-item">

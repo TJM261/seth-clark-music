@@ -1,0 +1,1087 @@
+export type ResourceCategory =
+  | 'acoustic'
+  | 'electronic'
+  | 'stories'
+  | 'community';
+
+export interface LandingFormField {
+  key: string;
+  label: string;
+  type: 'text' | 'select' | 'textarea';
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+}
+
+export interface LandingTrackLink {
+  title: string;
+  album: string;
+  note: string;
+  href: string;
+}
+
+export interface LandingPageConfig {
+  slug: string;
+  path: string;
+  thankYouPath: string;
+  category: ResourceCategory;
+  categoryLabel: string;
+  badge: string;
+  title: string;
+  headline: string;
+  subtitle: string;
+  heroImage: string;
+  deliverableSummary: string;
+  audienceLabel: string;
+  highlights: string[];
+  storyHeading: string;
+  storyParagraphs: string[];
+  featuredTracks: LandingTrackLink[];
+  formTitle: string;
+  formSubtitle: string;
+  ctaLabel: string;
+  optInLabel: string;
+  extraFields: LandingFormField[];
+  thankYouHeading: string;
+  thankYouBody: string;
+}
+
+const ART_PROMETHEAN =
+  'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg';
+const ART_GUITAR =
+  'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg';
+const ART_MANTIS =
+  'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg';
+const ART_MAMMALS =
+  'https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg';
+
+export const LANDING_PAGES: LandingPageConfig[] = [
+  {
+    slug: 'start-here',
+    path: '/start-here',
+    thankYouPath: '/thank-you/start-here',
+    category: 'stories',
+    categoryLabel: 'New Listeners',
+    badge: 'Listening Guide',
+    title: 'Start Here: Guitar + Electronic',
+    headline: 'Choose your listening path.',
+    subtitle:
+      'Seth Peter Clark works across two distinct worlds—intimate solo fingerstyle guitar and adventurous electronic sound synthesis. Start with the side that speaks to you most, or explore one piece from each.',
+    heroImage: ART_PROMETHEAN,
+    deliverableSummary: 'Two contrasting listening paths plus a 2-page personal listening card',
+    audienceLabel: 'New & Returning Listeners',
+    highlights: [
+      'Side-by-side entry points into solo acoustic guitar and experimental electronic synthesis',
+      'A concise introduction to Seth Peter Clark’s four album collections',
+      'Curated listening order tailored to your musical mood',
+      'Choose how often you hear from Seth—from monthly letters to major releases only',
+    ],
+    storyHeading: 'Two musical paths from one lifelong studio',
+    storyParagraphs: [
+      'Some listeners arrive through the warmth of a single acoustic guitar tuned to Open G or DADGAD—songs about family, hometown streets, animals, and return. Others discover Seth through the kinetic, science-fiction percussion and waveform transformations of Promethean Conception and Mantis.',
+      'This Start Here card brings both worlds onto one quiet page so you can choose your first two tracks without guessing where to begin.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Pet Tiger',
+        album: 'All New Good Songs for Guitar',
+        note: 'Intimate fingerstyle storytelling on solo acoustic guitar.',
+        href: '/albums/all-new-good-songs-for-guitar?track=pet-tiger',
+      },
+      {
+        title: 'The Great Green Boat Race',
+        album: 'Promethean Conception',
+        note: 'Direct Digital Synthesis and electronic percussion energy.',
+        href: '/albums/promethean-conception?track=the-great-green-boat-race',
+      },
+    ],
+    formTitle: 'Choose Your Listening Path',
+    formSubtitle: 'Tell Seth which side of the catalog you want to explore first.',
+    ctaLabel: 'Hear Your First Two Tracks',
+    optInLabel: 'Send me occasional studio letters and new listening notes from Seth.',
+    extraFields: [
+      {
+        key: 'listeningPath',
+        label: 'Preferred Listening Path',
+        type: 'select',
+        required: true,
+        options: [
+          'Solo acoustic fingerstyle guitar',
+          'Experimental electronic & sound worlds',
+          'Both — send me one of each',
+        ],
+      },
+      {
+        key: 'updateFrequency',
+        label: 'How Often Would You Like Updates?',
+        type: 'select',
+        options: [
+          'Monthly newsletter only',
+          'New music & listening notes',
+          'Major releases only',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'What Drew You In? (Optional)',
+        type: 'textarea',
+        placeholder: 'A track title, guitar tuning, electronic sound, or how you found Seth’s music…',
+      },
+    ],
+    thankYouHeading: 'Your listening path is confirmed.',
+    thankYouBody:
+      'Thank you for introducing yourself. Explore both starting tracks below right now, and watch your inbox for Seth’s listening card.',
+  },
+  {
+    slug: 'fingerstyle-listening-pack',
+    path: '/fingerstyle-listening-pack',
+    thankYouPath: '/thank-you/fingerstyle-listening-pack',
+    category: 'acoustic',
+    categoryLabel: 'Acoustic Guitar',
+    badge: 'Listening Pack',
+    title: 'The Fingerstyle Listening Pack',
+    headline: 'One guitar. More than one voice.',
+    subtitle:
+      'Three solo acoustic compositions—Mule, Song For Jay, and Little Town—paired with tuning notes and the real-life stories behind each piece.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: 'Three featured solo guitar pieces plus a 4-page companion listening booklet',
+    audienceLabel: 'Acoustic & Fingerstyle Listeners',
+    highlights: [
+      'Featured listening focus on Mule, Song For Jay, and Little Town',
+      'Exact tuning labels and playing notes for each composition',
+      'Behind-the-scenes stories of friendship, place, and acoustic arrangement',
+      'Direct links to watch and listen on All New Good Songs for Guitar',
+    ],
+    storyHeading: 'Polyphonic storytelling on six strings',
+    storyParagraphs: [
+      'Each piece in All New Good Songs for Guitar treats the acoustic guitar as a small ensemble—bass line, inner harmony, and melody moving together in real time.',
+      'This companion pack pairs three anchor tracks from the record with the tunings and personal memories that shaped them, designed for unhurried listening.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Mule',
+        album: 'All New Good Songs for Guitar',
+        note: 'Rhythmic acoustic momentum and grounded thumb-driven groove.',
+        href: '/albums/all-new-good-songs-for-guitar?track=mule',
+      },
+      {
+        title: 'Song For Jay',
+        album: 'All New Good Songs for Guitar',
+        note: 'Warm melodic tribute built on lyrical fingerstyle phrasing.',
+        href: '/albums/all-new-good-songs-for-guitar?track=song-for-jay',
+      },
+      {
+        title: 'Little Town',
+        album: 'All New Good Songs for Guitar',
+        note: 'A quiet portrait of hometown streets and returning memory.',
+        href: '/albums/all-new-good-songs-for-guitar?track=little-town',
+      },
+    ],
+    formTitle: 'Request the Fingerstyle Listening Pack',
+    formSubtitle: 'Receive the 4-page companion notes and curated acoustic listening links.',
+    ctaLabel: 'Get the Guitar Listening Pack',
+    optInLabel: 'Keep me updated on new fingerstyle guitar recordings and stories.',
+    extraFields: [
+      {
+        key: 'guitarBackground',
+        label: 'Do You Play Guitar?',
+        type: 'select',
+        required: true,
+        options: [
+          'Yes — acoustic / fingerstyle',
+          'Yes — other styles',
+          'No — I just love listening to acoustic guitar',
+        ],
+      },
+      {
+        key: 'favoriteMood',
+        label: 'Favorite Acoustic Mood',
+        type: 'select',
+        options: [
+          'Intimate & reflective',
+          'Rhythmic & story-driven',
+          'Open-tuning explorations',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'Listening Note (Optional)',
+        type: 'textarea',
+        placeholder: 'Any favorite acoustic guitarists, tunings, or questions for Seth…',
+      },
+    ],
+    thankYouHeading: 'Your Fingerstyle Listening Pack request is in.',
+    thankYouBody:
+      'Thank you for listening closely. Dive straight into Mule, Song For Jay, and Little Town on the album page while your companion notes arrive.',
+  },
+  {
+    slug: 'pet-tiger-story',
+    path: '/pet-tiger-story',
+    thankYouPath: '/thank-you/pet-tiger-story',
+    category: 'stories',
+    categoryLabel: 'Track Story',
+    badge: 'Illustrated Story Card',
+    title: 'The Riddle of the Pet Tiger',
+    headline: 'Some connections return when we need them.',
+    subtitle:
+      'Step inside the story behind Pet Tiger—one of Seth Peter Clark’s most personal solo guitar compositions—paired with the performance video and an illustrated 4-page story card.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: '4-page illustrated Pet Tiger story card and performance listening guide',
+    audienceLabel: 'Story & Relationship Listeners',
+    highlights: [
+      'Original behind-the-song story card written by Seth Peter Clark',
+      'Direct pairing with the official Pet Tiger solo guitar performance',
+      'An invitation to pause and reflect on the connections that stay with us',
+      'Ideal introduction for listeners who love narrative instrumental music',
+    ],
+    storyHeading: 'A melody carried across years',
+    storyParagraphs: [
+      'Pet Tiger began as a musical riddle about companionship, memory, and the unexpected ways certain moments resurface when we need them most.',
+      'Request the illustrated story card to read the full background alongside the recording, and share a quiet reflection if the piece brings a memory to mind.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Pet Tiger',
+        album: 'All New Good Songs for Guitar',
+        note: 'Watch the official solo guitar performance and read the track notes.',
+        href: '/albums/all-new-good-songs-for-guitar?track=pet-tiger',
+      },
+    ],
+    formTitle: 'Read and Hear Pet Tiger',
+    formSubtitle: 'Request the illustrated story card and listening notes.',
+    ctaLabel: 'Read and Hear Pet Tiger',
+    optInLabel: 'Send me future behind-the-song stories and seasonal letters from Seth.',
+    extraFields: [
+      {
+        key: 'discovery',
+        label: 'How Did You Discover Pet Tiger?',
+        type: 'select',
+        options: [
+          'All New Good Songs for Guitar album page',
+          'Social media post',
+          'Friend or newsletter',
+          'Web search',
+        ],
+      },
+      {
+        key: 'reflection',
+        label: 'Optional Private Reflection',
+        type: 'textarea',
+        placeholder: 'If the piece brought a memory or story to mind, feel free to share it with Seth…',
+      },
+    ],
+    thankYouHeading: 'Thank you for stepping into the story of Pet Tiger.',
+    thankYouBody:
+      'Your request is recorded. You can watch and listen to Pet Tiger right now using the link below.',
+  },
+  {
+    slug: 'oneonta-in-a-song',
+    path: '/oneonta-in-a-song',
+    thankYouPath: '/thank-you/oneonta-in-a-song',
+    category: 'community',
+    categoryLabel: 'Hometown & Regional',
+    badge: 'Listening Postcard',
+    title: 'Oneonta in a Song',
+    headline: 'Hear a hometown through one guitar.',
+    subtitle:
+      'A regional listening postcard centered on Little Town—celebrating Oneonta, Otsego County, and the quiet Upstate New York landscapes woven into Seth’s acoustic writing.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: '2-page Oneonta hometown listening postcard paired with Little Town',
+    audienceLabel: 'Oneonta, Otsego & Upstate NY Listeners',
+    highlights: [
+      'Featured listening focus on Little Town from All New Good Songs for Guitar',
+      'Short place essay reflecting on hometown memory and Upstate New York',
+      'Stay in the loop for regional listening gatherings and local announcements',
+      'Share your own connection to Oneonta or Otsego County',
+    ],
+    storyHeading: 'How a place stays in your fingertips',
+    storyParagraphs: [
+      'Little Town captures the cadence of familiar streets, seasonal shifts, and the way a hometown stays audible long after you travel away and return.',
+      'Whether you live in Oneonta today, went to school in the valley, or simply love music rooted in real places, this postcard is made for you.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Little Town',
+        album: 'All New Good Songs for Guitar',
+        note: 'Solo acoustic portrait of place and return.',
+        href: '/albums/all-new-good-songs-for-guitar?track=little-town',
+      },
+    ],
+    formTitle: 'Get the Oneonta Listening Postcard',
+    formSubtitle: 'Let Seth know where you are listening from.',
+    ctaLabel: 'Get the Oneonta Listening Postcard',
+    optInLabel: 'Notify me about Oneonta / Upstate NY listening events and studio updates.',
+    extraFields: [
+      {
+        key: 'region',
+        label: 'City or Region',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Oneonta, Cooperstown, Otsego County, or your city',
+      },
+      {
+        key: 'connection',
+        label: 'Connection to Oneonta / Upstate NY',
+        type: 'select',
+        options: [
+          'Live here now',
+          'Grew up or went to school here',
+          'Frequent visitor / Upstate NY fan',
+          'Just love hometown songs',
+        ],
+      },
+      {
+        key: 'localNote',
+        label: 'Note for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Favorite local venue, listening spot, or memory…',
+      },
+    ],
+    thankYouHeading: 'Your Oneonta Listening Postcard is on the way.',
+    thankYouBody:
+      'Thank you for connecting from your corner of the map. Listen to Little Town below anytime.',
+  },
+  {
+    slug: 'sound-laboratory',
+    path: '/sound-laboratory',
+    thankYouPath: '/thank-you/sound-laboratory',
+    category: 'electronic',
+    categoryLabel: 'Electronic Synthesis',
+    badge: 'Field Notes',
+    title: 'The Sound Laboratory',
+    headline: 'Listen to an idea become a sound.',
+    subtitle:
+      'A plain-language 6-page field guide to Mutation Synthesis, Direct Digital Synthesis, granular textures, delay architecture, and pitch bend—illustrated with Seth’s own recordings.',
+    heroImage: ART_PROMETHEAN,
+    deliverableSummary: '6-page Sound Laboratory field guide with synthesis explanations and track links',
+    audienceLabel: 'Electronic Listeners & Sound Explorers',
+    highlights: [
+      'Plain-language walkthrough of Mutation Synthesis developed in the 1990s',
+      'How Direct Digital Synthesis and Electronic Percussion Orchestra pieces are built',
+      'Real track timestamps and listening cues across Promethean Conception and Mantis',
+      'Written for both curious non-technical listeners and fellow sound designers',
+    ],
+    storyHeading: 'Inside the synthesis workshop',
+    storyParagraphs: [
+      'Electronic composition does not have to feel opaque. When you hear how two sine waves mutate into an unpredictable rhythmic organism, or how granular delay turns a single strike into a landscape, the whole piece opens up.',
+      'The Sound Laboratory Field Notes translate Seth’s decades of synthesis work—from Mills College onward—into clear, listenable examples.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Mutation',
+        album: 'Mantis',
+        note: 'Built on Mutation Synthesis combining two interacting waveforms.',
+        href: '/albums/mantis?track=mutation',
+      },
+      {
+        title: 'Oakland Gamelan Experiments',
+        album: 'Promethean Conception',
+        note: 'Direct Digital Synthesis meets metallic rhythmic counterpoint.',
+        href: '/albums/promethean-conception?track=oakland-gamelan-experiments',
+      },
+    ],
+    formTitle: 'Get the Sound Lab Field Notes',
+    formSubtitle: 'Tell Seth which synthesis techniques you want to explore.',
+    ctaLabel: 'Get the Sound Lab Field Notes',
+    optInLabel: 'Send me future Sound Laboratory notes and electronic track breakdowns.',
+    extraFields: [
+      {
+        key: 'synthesisInterest',
+        label: 'Synthesis Topic of Interest',
+        type: 'select',
+        required: true,
+        options: [
+          'Mutation Synthesis',
+          'Granular & Direct Digital Synthesis',
+          'Electronic Percussion Orchestra',
+          'All of the above',
+        ],
+      },
+      {
+        key: 'background',
+        label: 'Listener / Creator Background',
+        type: 'select',
+        options: [
+          'Musician / composer',
+          'Sound designer / producer',
+          'Curious electronic listener',
+          'Student / educator',
+        ],
+      },
+      {
+        key: 'question',
+        label: 'Synthesis Question for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Ask about a specific track texture, waveform technique, or studio process…',
+      },
+    ],
+    thankYouHeading: 'Sound Laboratory Field Notes requested.',
+    thankYouBody:
+      'Thank you for exploring the studio side of Seth’s work. Jump into Promethean Conception or Mantis below to hear these techniques in action.',
+  },
+  {
+    slug: 'mantis-listening-companion',
+    path: '/mantis-listening-companion',
+    thankYouPath: '/thank-you/mantis-listening-companion',
+    category: 'electronic',
+    categoryLabel: 'Electronic Synthesis',
+    badge: 'Close Listening Map',
+    title: 'Mantis: A Close Listening Companion',
+    headline: 'Follow the sound closely.',
+    subtitle:
+      'A 6-page listening map for Mantis—guiding you through all 15 experimental works with texture cues, rhythmic shifts, and comfortable-volume listening prompts.',
+    heroImage: ART_MANTIS,
+    deliverableSummary: '6-page Mantis close-listening map with texture and rhythm prompts',
+    audienceLabel: 'Adventurous Electronic Listeners',
+    highlights: [
+      'Track-by-track texture and rhythm guide across all 15 works on Mantis',
+      'Designed for unhurried, attentive headphone or studio-monitor sessions',
+      'Notes on waveform transformation, Mutation Synthesis, and pacing',
+      'Personal dedication and context from Seth Peter Clark',
+    ],
+    storyHeading: 'Music rewarded by unhurried attention',
+    storyParagraphs: [
+      'Mantis is a fifteen-part electronic sound collage where small shifts in timbre, phase, and pulse carry as much weight as a traditional chorus.',
+      'This companion map helps you settle in at a comfortable listening level and notice the subtle details unfolding across each piece.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Mutation',
+        album: 'Mantis',
+        note: 'Opening study in Mutation Synthesis and shifting harmonic motion.',
+        href: '/albums/mantis?track=mutation',
+      },
+      {
+        title: 'Explore all 15 works on Mantis',
+        album: 'Mantis',
+        note: 'Stream the full fifteen-part collection on the Mantis album page.',
+        href: '/albums/mantis',
+      },
+    ],
+    formTitle: 'Get the Mantis Listening Map',
+    formSubtitle: 'Request the 6-page close-listening guide for your next session.',
+    ctaLabel: 'Get the Mantis Listening Map',
+    optInLabel: 'Send me electronic listening notes and new experimental releases.',
+    extraFields: [
+      {
+        key: 'listeningSetup',
+        label: 'Preferred Listening Setup',
+        type: 'select',
+        required: true,
+        options: [
+          'Headphones',
+          'Studio monitors / speakers',
+          'Quiet evening room',
+          'On the go',
+        ],
+      },
+      {
+        key: 'familiarity',
+        label: 'Have You Heard Mantis Yet?',
+        type: 'select',
+        options: [
+          'First time exploring',
+          'Heard a few tracks',
+          'Returning for a full close listen',
+        ],
+      },
+      {
+        key: 'textureNote',
+        label: 'What Textures Interest You Most? (Optional)',
+        type: 'textarea',
+        placeholder: 'Polyrhythms, evolving drones, micro-percussion, or anything else…',
+      },
+    ],
+    thankYouHeading: 'Your Mantis Listening Map request is confirmed.',
+    thankYouBody:
+      'Set a comfortable volume and explore the full fifteen-part Mantis collection below.',
+  },
+  {
+    slug: 'imaginary-forest',
+    path: '/imaginary-forest',
+    thankYouPath: '/thank-you/imaginary-forest',
+    category: 'electronic',
+    categoryLabel: 'Electronic Synthesis',
+    badge: 'Listening Guide',
+    title: 'The Imaginary Forest',
+    headline: 'What rhythm would a walking forest need?',
+    subtitle:
+      'Explore the narrative electronic percussion sequence inside Promethean Conception—where shifting pulse, low resonance, and speculative sound design build a living woodland in motion.',
+    heroImage: ART_PROMETHEAN,
+    deliverableSummary: '4-page Imaginary Forest narrative percussion listening guide',
+    audienceLabel: 'Science-Fiction & Percussion Listeners',
+    highlights: [
+      'Guided sequence through Seth’s forest-inspired electronic percussion works',
+      'How rhythmic weight and timbre convey scale, footsteps, and atmosphere',
+      'Direct links to stream the featured tracks on Promethean Conception',
+      'Companion notes for listeners drawn to cinematic and speculative sound worlds',
+    ],
+    storyHeading: 'Narrative writing with electronic percussion',
+    storyParagraphs: [
+      'Rather than using percussion purely as a metronome, Seth writes for the Electronic Percussion Orchestra like a storyteller—layering heavy cadence, resonant wooden and metallic timbres, and sudden clearings of quiet.',
+      'This 4-page listening guide maps the sequence so you can hear the forest assemble itself from the first pulse to the final echo.',
+    ],
+    featuredTracks: [
+      {
+        title: 'The Approaching Forest of the Dawn',
+        album: 'Promethean Conception',
+        note: 'Slow-building nocturnal-to-daybreak electronic percussion movement.',
+        href: '/albums/promethean-conception?track=the-approaching-forest-of-the-dawn',
+      },
+      {
+        title: 'The Ents Marching Song',
+        album: 'Promethean Conception',
+        note: 'Heavy, stride-driven rhythmic architecture.',
+        href: '/albums/promethean-conception?track=the-ents-marching-song',
+      },
+    ],
+    formTitle: 'Enter the Imaginary Forest',
+    formSubtitle: 'Request the 4-page narrative percussion listening guide.',
+    ctaLabel: 'Enter the Imaginary Forest',
+    optInLabel: 'Keep me posted on narrative electronic works and listening guides.',
+    extraFields: [
+      {
+        key: 'favoriteElement',
+        label: 'Favorite Narrative Sound Element',
+        type: 'select',
+        options: [
+          'Electronic percussion & polyrhythms',
+          'Cinematic / sci-fi atmosphere',
+          'Acoustic-electronic contrast',
+        ],
+      },
+      {
+        key: 'favoriteTrack',
+        label: 'Which Track Are You Most Curious About?',
+        type: 'select',
+        options: [
+          'The Approaching Forest of the Dawn',
+          'The Ents Marching Song',
+          'Both — excited to hear the sequence',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'Note for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Tell Seth what kind of cinematic or rhythmic worlds you enjoy…',
+      },
+    ],
+    thankYouHeading: 'Welcome to the Imaginary Forest.',
+    thankYouBody:
+      'Your guide request is saved. Listen to the featured Promethean Conception tracks below right away.',
+  },
+  {
+    slug: 'oakland-tapes',
+    path: '/oakland-tapes',
+    thankYouPath: '/thank-you/oakland-tapes',
+    category: 'stories',
+    categoryLabel: 'Archive & History',
+    badge: 'Archive Story',
+    title: 'Recovered: The Oakland Tapes',
+    headline: 'A lost recording can find its way home.',
+    subtitle:
+      'Trace the remarkable 1992 Oakland sessions, the 2015 reunion, and the 2024 tape recovery that brought collaborative electronic percussion recordings with Hugo Keith and Grant Miller back into the light.',
+    heroImage: ART_MAMMALS,
+    deliverableSummary: '4-page Oakland Tapes archive story and recovery timeline',
+    audienceLabel: 'Electronic & Archive Listeners',
+    highlights: [
+      'Complete 1992 → 2015 → 2024 recovery timeline',
+      'Collaborator credits celebrating Hugo Keith and Grant Miller',
+      'Direct access to all four current pre-release previews',
+      'Honest archival storytelling with zero invented release promises',
+    ],
+    storyHeading: 'Three decades from Oakland to today',
+    storyParagraphs: [
+      'Some recordings live quietly in boxes for decades before the right moment brings them back to the studio desk. The Oakland Tapes document a fearless chapter of collaborative electronic percussion and multi-timbral experimentation.',
+      'Request the archive story to follow the restoration journey and hear the four previews already available on Electronica For Mammals.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Electronica For Mammals Previews',
+        album: 'Electronica For Mammals',
+        note: 'Stream all four recovered pre-release tracks now.',
+        href: '/albums/electronica-for-mammals',
+      },
+    ],
+    formTitle: 'Follow the Recovered Recordings',
+    formSubtitle: 'Request the 4-page Oakland Tapes archive story.',
+    ctaLabel: 'Follow the Recovered Recordings',
+    optInLabel: 'Send me archive updates as restoration milestones happen.',
+    extraFields: [
+      {
+        key: 'archiveDraw',
+        label: 'What Draws You to the Archive?',
+        type: 'select',
+        options: [
+          '1990s Mills College / Oakland era',
+          'Recovered tape & studio history',
+          'Collaborative electronic percussion',
+          'All of it',
+        ],
+      },
+      {
+        key: 'bayAreaConnection',
+        label: 'Were You Part of the Bay Area / Mills Music Scene?',
+        type: 'select',
+        options: ['Yes', 'No — just love archival recordings'],
+      },
+      {
+        key: 'note',
+        label: 'Archive Note or Memory (Optional)',
+        type: 'textarea',
+        placeholder: 'Share a note or question about the Oakland sessions…',
+      },
+    ],
+    thankYouHeading: 'You’re following the Oakland Tapes archive.',
+    thankYouBody:
+      'Thank you for your interest in the recovered recordings. Hear the four current previews on Electronica For Mammals below.',
+  },
+  {
+    slug: 'electronica-for-mammals-updates',
+    path: '/electronica-for-mammals-updates',
+    thankYouPath: '/thank-you/electronica-for-mammals-updates',
+    category: 'electronic',
+    categoryLabel: 'Release Updates',
+    badge: 'Pre-Release List',
+    title: 'Electronica For Mammals Updates',
+    headline: 'Hear the previews. Follow what comes next.',
+    subtitle:
+      'Electronica For Mammals is currently in pre-release with four collaborative tracks streaming now. Join the dedicated update list to hear first whenever new milestones are ready.',
+    heroImage: ART_MAMMALS,
+    deliverableSummary: 'Dedicated release-milestone updates for Electronica For Mammals',
+    audienceLabel: 'Release Followers',
+    highlights: [
+      'Hear all four current pre-release tracks immediately',
+      'Accurate, transparent pre-release status—no hype or invented dates',
+      'Option to receive Electronica For Mammals milestones only, or full studio letters',
+      'First notice when additional tracks or final album details are announced',
+    ],
+    storyHeading: 'Collaborative electronic percussion in progress',
+    storyParagraphs: [
+      'Recorded with collaborators Hugo Keith and Grant Miller, Electronica For Mammals blends kinetic electronic percussion orchestra textures with expansive multi-timbral soundscapes.',
+      'Sign up below to be notified directly when the next tracks and release milestones are ready.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Listen to the 4 Pre-Release Previews',
+        album: 'Electronica For Mammals',
+        note: 'Stream the currently available tracks on the pre-release page.',
+        href: '/albums/electronica-for-mammals',
+      },
+    ],
+    formTitle: 'Send Me Album Updates',
+    formSubtitle: 'Choose whether you want release-only notices or the monthly letter too.',
+    ctaLabel: 'Send Me Album Updates',
+    optInLabel: 'Also include me in Seth’s monthly studio newsletter.',
+    extraFields: [
+      {
+        key: 'updatePreference',
+        label: 'Update Preference',
+        type: 'select',
+        required: true,
+        options: [
+          'Electronica For Mammals release milestones only',
+          'Release milestones + monthly studio newsletter',
+        ],
+      },
+      {
+        key: 'favoritePreview',
+        label: 'Favorite Preview Track So Far',
+        type: 'select',
+        options: [
+          'Singing To The Whales',
+          'Nighthawks',
+          'Electronic Percussion Orchestra',
+          'Still exploring the previews',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'Message for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Any thoughts on the previews so far…',
+      },
+    ],
+    thankYouHeading: 'You’re on the Electronica For Mammals update list.',
+    thankYouBody:
+      'We’ll reach out as soon as new milestones are ready. In the meantime, stream the four current previews below.',
+  },
+  {
+    slug: 'open-tunings',
+    path: '/open-tunings',
+    thankYouPath: '/thank-you/open-tunings',
+    category: 'acoustic',
+    categoryLabel: 'Acoustic Guitar',
+    badge: 'Tuning Reference',
+    title: 'Open Tunings, Open Possibilities',
+    headline: 'Change the tuning. Hear the possibilities.',
+    subtitle:
+      'A 6-page tuning reference with verified string notes for Open G, Open C, DADGAD, and Standard tuning—paired with listening examples from Seth’s solo guitar catalog.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: '6-page verified string-note reference and listening prompts (not tablature)',
+    audienceLabel: 'Guitar Players & Curious Listeners',
+    highlights: [
+      'Verified string-by-string notes for Open G, Open C, DADGAD, and Standard',
+      'Matching listening examples from All New Good Songs for Guitar',
+      'Simple ear-training and resonance prompts for players of any level',
+      'Clear, approachable reference focused on hearing how each tuning changes the voice of the guitar',
+    ],
+    storyHeading: 'Every alternate tuning is a new instrument',
+    storyParagraphs: [
+      'Re-tuning even two strings transforms what your left hand can reach and how open drones ring against a melody. Across All New Good Songs for Guitar, Seth uses alternate tunings to give each piece its own harmonic gravity.',
+      'This 6-page reference pairs exact string notes with listening prompts so you can hear—and try—the difference right away.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Explore All New Good Songs for Guitar',
+        album: 'All New Good Songs for Guitar',
+        note: 'Hear all 14 solo compositions spanning standard and open tunings.',
+        href: '/albums/all-new-good-songs-for-guitar',
+      },
+    ],
+    formTitle: 'Get the Tuning Listening Guide',
+    formSubtitle: 'Tell Seth your playing level and which tunings you want to explore.',
+    ctaLabel: 'Get the Tuning Listening Guide',
+    optInLabel: 'Send me future guitar craft notes and acoustic listening releases.',
+    extraFields: [
+      {
+        key: 'experienceLevel',
+        label: 'Guitar Experience Level',
+        type: 'select',
+        required: true,
+        options: [
+          'Beginner',
+          'Intermediate',
+          'Advanced / performing player',
+          'Non-player curious about how tunings sound',
+        ],
+      },
+      {
+        key: 'tuningsOfInterest',
+        label: 'Tunings You Want to Explore',
+        type: 'select',
+        options: ['Open G', 'Open C', 'DADGAD', 'All of them'],
+      },
+      {
+        key: 'question',
+        label: 'Guitar Question for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Ask about capos, string gauges, tuning transitions, or a specific song…',
+      },
+    ],
+    thankYouHeading: 'Your Open Tunings guide request is received.',
+    thankYouBody:
+      'Thank you for exploring the craft side of acoustic guitar. Listen to All New Good Songs for Guitar below to hear these tunings in motion.',
+  },
+  {
+    slug: 'listening-room',
+    path: '/listening-room',
+    thankYouPath: '/thank-you/listening-room',
+    category: 'community',
+    categoryLabel: 'Live & Events',
+    badge: 'Interest List',
+    title: 'Living Room Listening Session',
+    headline: 'A small room for a bigger listening experience.',
+    subtitle:
+      'Seth is gauging listener interest for an intimate, hosted 25–35 minute online Living Room Listening Session—featuring live stories, playback, and Q&A. Share your preferred focus and time window.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: 'Interest poll + 2-page listening sheet when the session is scheduled',
+    audienceLabel: 'Fans & Event Listeners',
+    highlights: [
+      'Intimate 25–35 minute hosted listening gathering with Seth Peter Clark',
+      'Your vote helps choose the musical focus (guitar, electronic, or both) and best time window',
+      'Includes a 2-page companion listening sheet and replay option when scheduled',
+      'No obligation—just let Seth know you’d love to be invited',
+    ],
+    storyHeading: 'Listening together instead of scrolling past',
+    storyParagraphs: [
+      'Great instrumental music thrives in a quiet room where people actually have time to hear a piece from first note to final resonance and ask how it was made.',
+      'Tell us what kind of session you would most enjoy and what time works best in your time zone—you will be the first to receive an invitation once a date is set.',
+    ],
+    featuredTracks: [
+      {
+        title: 'All Four Album Collections',
+        album: 'Discography',
+        note: 'Browse the acoustic and electronic catalog before casting your vote.',
+        href: '/albums',
+      },
+    ],
+    formTitle: 'Tell Me You Are Interested',
+    formSubtitle: 'Help shape the format and timing of the Living Room Listening Session.',
+    ctaLabel: 'Tell Me You Are Interested',
+    optInLabel: 'Send me the invitation and replay link once a session date is scheduled.',
+    extraFields: [
+      {
+        key: 'sessionFocus',
+        label: 'Preferred Session Focus',
+        type: 'select',
+        required: true,
+        options: [
+          'Solo fingerstyle guitar + stories',
+          'Electronic synthesis walkthrough + playback',
+          'Mix of both acoustic and electronic',
+        ],
+      },
+      {
+        key: 'bestTimeWindow',
+        label: 'Best Time Window',
+        type: 'select',
+        required: true,
+        options: [
+          'Weekday evening',
+          'Saturday afternoon',
+          'Sunday afternoon',
+          'Replay link preferred',
+        ],
+      },
+      {
+        key: 'timeZone',
+        label: 'Your Time Zone',
+        type: 'text',
+        placeholder: 'e.g. Eastern (ET), Central (CT), Pacific (PT), UTC',
+      },
+      {
+        key: 'songRequest',
+        label: 'Song or Topic You’d Love Included (Optional)',
+        type: 'textarea',
+        placeholder: 'Suggest a track, story, or synthesis question…',
+      },
+    ],
+    thankYouHeading: 'Thanks for raising your hand for the Living Room Session.',
+    thankYouBody:
+      'Your preferences have been noted. We’ll reach out first when a session date and time are confirmed.',
+  },
+  {
+    slug: 'guitar-album-download',
+    path: '/guitar-album-download',
+    thankYouPath: '/thank-you/guitar-album-download',
+    category: 'acoustic',
+    categoryLabel: 'Acoustic Guitar',
+    badge: 'Full Album Offer',
+    title: 'All New Good Songs: Full Album Download',
+    headline: 'Keep the guitar collection close.',
+    subtitle:
+      'All 14 solo compositions from All New Good Songs for Guitar—tagged 320 kbps MP3s, cover artwork, and 4-page liner notes packaged for offline listening.',
+    heroImage: ART_GUITAR,
+    deliverableSummary: '14 tagged 320 kbps MP3s, cover artwork, and 4-page liner notes',
+    audienceLabel: 'Engaged Acoustic Fans',
+    highlights: [
+      'Complete 14-track solo fingerstyle guitar collection for offline listening',
+      'Includes full cover artwork and 4-page companion liner notes',
+      'Accurate recording credits and personal listening license',
+      'Stream every track right now on the album page while requesting download availability',
+    ],
+    storyHeading: 'Music worth owning outside the algorithm',
+    storyParagraphs: [
+      'Streaming is wonderful for discovery, yet there is something irreplaceable about keeping a favorite acoustic record in your own library—ready for long drives, quiet mornings, or evenings offline.',
+      'Submit your format preference below to receive the download link and liner notes details directly from Seth.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Stream All 14 Tracks',
+        album: 'All New Good Songs for Guitar',
+        note: 'Preview every composition with full stories and notes.',
+        href: '/albums/all-new-good-songs-for-guitar',
+      },
+    ],
+    formTitle: 'Get the Guitar Album',
+    formSubtitle: 'Request download access and let Seth know your preferred audio format.',
+    ctaLabel: 'Get the Guitar Album',
+    optInLabel: 'Let me know when future album downloads or physical editions become available.',
+    extraFields: [
+      {
+        key: 'preferredFormat',
+        label: 'Preferred Format',
+        type: 'select',
+        required: true,
+        options: [
+          'High-quality 320 kbps MP3 + liner notes',
+          'Lossless / archival interest',
+          'Streaming + companion booklet',
+        ],
+      },
+      {
+        key: 'favoriteTrack',
+        label: 'Favorite Track from the Album',
+        type: 'select',
+        options: [
+          'Pet Tiger',
+          'Mule',
+          'Song For Jay',
+          'Little Town',
+          'Haven’t picked a favorite yet',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'Note for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Any questions about formats, credits, or listening…',
+      },
+    ],
+    thankYouHeading: 'Your Guitar Album request has been received.',
+    thankYouBody:
+      'Thank you for wanting to keep All New Good Songs for Guitar close. You can stream all 14 compositions anytime below.',
+  },
+  {
+    slug: 'listener-collection',
+    path: '/listener-collection',
+    thankYouPath: '/thank-you/listener-collection',
+    category: 'stories',
+    categoryLabel: 'Curated Collection',
+    badge: 'Listener Collection',
+    title: 'Four Worlds: Listener Collection',
+    headline: 'Four ways into one musical life.',
+    subtitle:
+      'One representative work from each of Seth Peter Clark’s four collections—paired with an 8-page personal listening booklet made to enjoy and share with a fellow curious listener.',
+    heroImage: ART_PROMETHEAN,
+    deliverableSummary: 'Four representative works across the catalog plus an 8-page listening booklet',
+    audienceLabel: 'Mixed-Interest Fans & Gift Sharers',
+    highlights: [
+      'A curated bridge across Promethean Conception, All New Good Songs for Guitar, Mantis, and Electronica For Mammals',
+      'Includes an 8-page personal introduction and listening booklet',
+      'Easy way to introduce a friend to both Seth’s acoustic and electronic worlds',
+      'Designed as a year-end and evergreen catalog companion',
+    ],
+    storyHeading: 'Every album opens a different door',
+    storyParagraphs: [
+      'Taken together, Seth’s four collections map a lifetime of musical curiosity—from intimate acoustic storytelling to Mills College synthesis and collaborative electronic percussion.',
+      'Request the Four Worlds Listener Collection to receive the curated track guide and booklet.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Explore All Four Albums',
+        album: 'Complete Discography',
+        note: 'Compare Promethean Conception, Guitar, Mantis, and Electronica For Mammals.',
+        href: '/albums',
+      },
+    ],
+    formTitle: 'Explore the Listener Collection',
+    formSubtitle: 'Tell Seth which album world drew you in first.',
+    ctaLabel: 'Explore the Listener Collection',
+    optInLabel: 'Send me seasonal collections and studio letters from Seth.',
+    extraFields: [
+      {
+        key: 'firstWorld',
+        label: 'Which World Pulled You In First?',
+        type: 'select',
+        required: true,
+        options: [
+          'Promethean Conception',
+          'All New Good Songs for Guitar',
+          'Mantis',
+          'Electronica For Mammals',
+          'Brand new to Seth’s music',
+        ],
+      },
+      {
+        key: 'shareWith',
+        label: 'Who Might You Share This With?',
+        type: 'select',
+        options: [
+          'A fellow guitar player',
+          'An electronic music fan',
+          'Family or close friend',
+          'Keeping it for my own listening',
+        ],
+      },
+      {
+        key: 'note',
+        label: 'Note for Seth (Optional)',
+        type: 'textarea',
+        placeholder: 'Tell Seth what stood out most across the catalog…',
+      },
+    ],
+    thankYouHeading: 'Your Four Worlds Listener Collection is confirmed.',
+    thankYouBody:
+      'Thank you for exploring the full breadth of Seth’s music. Browse all four collections below anytime.',
+  },
+  {
+    slug: 'press-performance',
+    path: '/press-performance',
+    thankYouPath: '/thank-you/press-performance',
+    category: 'community',
+    categoryLabel: 'Press & Presenters',
+    badge: 'EPK & Booking',
+    title: 'Press + Performance Kit',
+    headline: 'Music for listening rooms and curious audiences.',
+    subtitle:
+      'Everything presenters, journalists, educators, and collaborators need—2-page EPK, 50/150/300-word biographies, approved portraits, technical summaries, and direct inquiry routing.',
+    heroImage: ART_MANTIS,
+    deliverableSummary: '2-page EPK, short/long bios, approved portraits, and technical summary',
+    audienceLabel: 'Presenters, Media & Educators',
+    highlights: [
+      'Ready-to-use 50-word, 150-word, and 300-word artist biographies',
+      'Approved high-resolution portraits and album cover artwork',
+      'Clear descriptions of solo acoustic guitar sets and electronic playback/talk formats',
+      'Direct routing to Seth Peter Clark for press, concerts, workshops, or licensing',
+    ],
+    storyHeading: 'Built for clear, specific professional inquiries',
+    storyParagraphs: [
+      'Whether you are curating an intimate listening-room concert, writing a feature, inviting a guest talk on sound synthesis, or exploring a licensing collaboration, this kit puts verified materials in one place.',
+      'Share your organization and project details below so Seth can respond with the exact assets and information you need.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Read The Complete Journey',
+        album: 'Artist Biography',
+        note: 'Full narrative background from classical guitar to Mills College synthesis.',
+        href: '/about-me/the-complete-journey',
+      },
+      {
+        title: 'Visual Gallery & Portraits',
+        album: 'Gallery',
+        note: 'View 39 original visual works and artist portraits.',
+        href: '/gallery',
+      },
+    ],
+    formTitle: 'Request Performance Information',
+    formSubtitle: 'Tell us about your venue, publication, or project.',
+    ctaLabel: 'Request Performance Information',
+    optInLabel: 'Keep our organization informed about major releases and touring news.',
+    extraFields: [
+      {
+        key: 'organization',
+        label: 'Organization / Venue / Publication',
+        type: 'text',
+        required: true,
+        placeholder: 'e.g. Listening Room Series, Radio Program, University Dept.',
+      },
+      {
+        key: 'inquiryType',
+        label: 'Inquiry Type',
+        type: 'select',
+        required: true,
+        options: [
+          'House concert / listening room',
+          'Press / interview / review',
+          'Educational talk / workshop',
+          'Licensing / sync / collaboration',
+        ],
+      },
+      {
+        key: 'timeframe',
+        label: 'Target Timeframe',
+        type: 'text',
+        placeholder: 'e.g. Spring 2027, Fall 2027, Flexible',
+      },
+      {
+        key: 'eventDetails',
+        label: 'Project or Event Details',
+        type: 'textarea',
+        required: true,
+        placeholder: 'Share location, format, audience size, publication deadline, or licensing details…',
+      },
+    ],
+    thankYouHeading: 'Thank you for your press & performance inquiry.',
+    thankYouBody:
+      'Your details have been logged for Seth Peter Clark. In the meantime, you can explore the biography and gallery links below.',
+  },
+];
+
+export const LANDING_PAGE_BY_SLUG: Record<string, LandingPageConfig> =
+  Object.fromEntries(LANDING_PAGES.map((p) => [p.slug, p]));
+
+export const LANDING_PAGE_BY_PATH: Record<string, LandingPageConfig> =
+  Object.fromEntries(LANDING_PAGES.map((p) => [p.path, p]));
