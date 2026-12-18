@@ -6,6 +6,8 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CookieConsentBar from '@/components/CookieConsent';
+import AccessibilityWidget from '@/components/AccessibilityWidget';
 import AlbumPage from '@/pages/AlbumPage';
 import About from '@/pages/About';
 import CompleteJourney from '@/pages/CompleteJourney';
@@ -17,6 +19,8 @@ import GoRedirect from '@/pages/GoRedirect';
 import Resources from '@/pages/Resources';
 import LandingPage from '@/pages/LandingPage';
 import LandingThankYou from '@/pages/LandingThankYou';
+import PrivacyPolicy from '@/pages/PrivacyPolicy';
+import TermsOfService from '@/pages/TermsOfService';
 import { LANDING_PAGES } from '@/data/landing-pages';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
@@ -36,6 +40,8 @@ const descriptions: Record<string, [string, string]> = {
   '/resources': ['Resources | Seth Peter Clark Music', 'Explore fourteen listening packs, tuning references, synthesis field notes, archive stories, and presenter kits from Seth Peter Clark.'],
   '/contact': ['Contact Us | Seth Peter Clark Music', 'Get in touch with Seth Peter Clark for licensing, collaborations, commissions, press, or listener notes.'],
   '/sitemap': ['Sitemap | Seth Peter Clark Music', 'Browse every page, album collection, biography chapter, and artwork gallery on Seth Peter Clark Music.'],
+  '/privacy-policy': ['Privacy Policy | Seth Peter Clark Music', 'How Seth Peter Clark Music collects, uses, protects, and respects your personal information, including GDPR cookie preferences.'],
+  '/terms-of-service': ['Terms of Service | Seth Peter Clark Music', 'Terms governing your access to sethpeterclarkmusic.com, original recordings, artwork, and listening guides.'],
   '/admin/login': ['Admin Login | Seth Peter Clark Music', 'Private team login for Seth Peter Clark Music marketing resources.'],
   '/admin/resources': ['Admin Portal | Seth Peter Clark Music', 'Private marketing resources and review hub for Seth Peter Clark Music.'],
 };
@@ -105,6 +111,8 @@ function Router() {
             <Route path="/thank-you/:slug" component={LandingThankYou} />
             <Route path="/contact" component={Contact} />
             <Route path="/sitemap" component={Sitemap} />
+            <Route path="/privacy-policy" component={PrivacyPolicy} />
+            <Route path="/terms-of-service" component={TermsOfService} />
             <Route path="/go/:slug" component={GoRedirect} />
             <Route path="/admin">{() => <Redirect to="/admin/resources" />}</Route>
             <Route path="/admin/login" component={AdminLogin} />
@@ -114,6 +122,8 @@ function Router() {
         </RoutedErrorBoundary>
       </main>
       <Footer />
+      <CookieConsentBar />
+      <AccessibilityWidget />
     </div>
   );
 }

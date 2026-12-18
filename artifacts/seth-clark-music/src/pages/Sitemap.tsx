@@ -56,6 +56,18 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
         description:
           'Reach out directly for licensing, collaborations, commissions, press, or listener notes.',
       },
+      {
+        label: 'Privacy Policy',
+        href: '/privacy-policy',
+        description:
+          'Data protection, GDPR cookie choices, and accessibility statement for Seth Peter Clark Music.',
+      },
+      {
+        label: 'Terms of Service',
+        href: '/terms-of-service',
+        description:
+          'Website terms, musical copyright protections, and acceptable use policies.',
+      },
     ],
   },
   {

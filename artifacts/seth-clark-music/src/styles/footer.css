@@ -143,6 +143,32 @@
   font-weight: 600;
 }
 
+.scm-subfooter-legal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: rgba(248, 233, 216, 0.45);
+}
+
+.scm-subfooter-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(248, 233, 216, 0.76);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.scm-subfooter-link:hover,
+.scm-subfooter-link:focus-visible {
+  color: #edbf8b;
+  text-decoration: underline;
+}
+
 @media (max-width: 860px) {
   .scm-footer-grid {
     grid-template-columns: 1fr 1fr;

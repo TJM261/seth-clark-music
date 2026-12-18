@@ -7,6 +7,7 @@ const QUICK_LINKS = [
   { label: 'About Me', href: '/about-me' },
   { label: 'The Complete Journey', href: '/about-me/the-complete-journey' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Contact Us', href: '/contact' },
 ];
 
@@ -76,6 +77,25 @@ export default function Footer() {
           <p className="scm-subfooter-copy">
             &copy; {currentYear} Seth Peter Clark. All rights reserved.
           </p>
+          <div className="scm-subfooter-legal">
+            <Link href="/privacy-policy" className="scm-subfooter-link">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/terms-of-service" className="scm-subfooter-link">
+              Terms of Service
+            </Link>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              className="scm-subfooter-link"
+              onClick={() =>
+                window.dispatchEvent(new Event('scm:open-cookie-settings'))
+              }
+            >
+              Cookie Settings
+            </button>
+          </div>
           <p className="scm-subfooter-credit">
             Website designed by <span>The Myers Agency</span>
           </p>
