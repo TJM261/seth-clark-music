@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/Home';
+import HomeV2 from '@/pages/HomeV2';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieConsentBar from '@/components/CookieConsent';
@@ -29,6 +30,7 @@ const queryClient = new QueryClient();
 
 const descriptions: Record<string, [string, string]> = {
   '/': ['Seth Peter Clark Music', 'Acoustic fingerstyle storytelling meets electronic composition and science-fiction sound worlds.'],
+  '/home-v2': ['Home V2 | Seth Peter Clark Music', 'Acoustic fingerstyle storytelling meets electronic composition and science-fiction sound worlds.'],
   '/about-me': ['About Me | Seth Peter Clark Music', 'Meet Seth Peter Clark and explore the acoustic and electronic paths of his musical life.'],
   '/about-me/the-complete-journey': ['The Complete Journey | Seth Peter Clark Music', 'Follow Seth Peter Clark’s complete musical journey through guitar, electronic composition, and sound design.'],
   '/albums': ['Albums | Seth Peter Clark Music', 'Explore four collections of fingerstyle guitar and experimental electronic music by Seth Peter Clark.'],
@@ -94,6 +96,7 @@ function Router() {
         <RoutedErrorBoundary>
           <Switch>
             <Route path="/" component={Home} />
+            <Route path="/home-v2" component={HomeV2} />
             <Route path="/about-me/the-complete-journey" component={CompleteJourney} />
             <Route path="/about-me" component={About} />
             <Route path="/albums/promethean-conception">{() => <AlbumPage album="promethean" />}</Route>

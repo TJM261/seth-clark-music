@@ -44,6 +44,11 @@ const ALBUM_MEGA_ITEMS: AlbumMegaItem[] = [
 
 const HOME_CHILDREN = [
   {
+    label: 'Home V2',
+    description: 'Cleaned-up editorial homepage in our unified plum-and-gold style.',
+    href: '/home-v2',
+  },
+  {
     label: 'Sitemap',
     description: 'Browse every page, album collection, and visual gallery.',
     href: '/sitemap',
@@ -223,7 +228,11 @@ export default function Header() {
     };
   }, [isOpen]);
 
-  const isHomeActive = location === '/' || location === '/sitemap' || location.startsWith('/admin');
+  const isHomeActive =
+    location === '/' ||
+    location === '/home-v2' ||
+    location === '/sitemap' ||
+    location.startsWith('/admin');
   const isAboutActive = location.startsWith('/about-me');
   const isAlbumsActive = location.startsWith('/albums');
   const isResourcesActive =
