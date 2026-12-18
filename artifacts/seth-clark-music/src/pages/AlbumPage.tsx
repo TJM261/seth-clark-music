@@ -9,14 +9,25 @@ export type AlbumName = 'guitar' | 'promethean' | 'mantis' | 'mammals';
 
 const sources: Record<AlbumName, string> = { guitar, promethean, mantis, mammals };
 
+interface AlbumCtaTile {
+  kicker: string;
+  title: string;
+  body: string;
+  ctaLabel: string;
+  href: string;
+  variant: 'mantis' | 'guitar-primary' | 'guitar-secondary';
+}
+
 interface MosaicConfig {
   coverUrl: string;
   cols: number;
   rows: number;
+  totalTracks: number;
   cardSelector: string;
   thumbSelector: string;
   numberSelector: string;
   gridSelector: string;
+  ctaTiles?: AlbumCtaTile[];
 }
 
 const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
@@ -25,6 +36,7 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
       'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
     cols: 4,
     rows: 6,
+    totalTracks: 23,
     cardSelector: '.pc-card',
     thumbSelector: '.pc-thumb',
     numberSelector: '.pc-number',
@@ -35,29 +47,62 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
       'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg',
     cols: 4,
     rows: 4,
+    totalTracks: 15,
     cardSelector: '.ma-card',
     thumbSelector: '.ma-thumb',
     numberSelector: '.ma-number',
     gridSelector: '.ma-grid',
+    ctaTiles: [
+      {
+        kicker: 'FIND OUT MORE',
+        title: 'Listen to my other albums',
+        body: 'Explore all four acoustic and electronic collections by Seth Peter Clark.',
+        ctaLabel: 'All albums →',
+        href: '/albums',
+        variant: 'mantis',
+      },
+    ],
   },
   guitar: {
     coverUrl:
       'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
     cols: 4,
     rows: 4,
+    totalTracks: 14,
     cardSelector: '.angsf-card',
     thumbSelector: '.angsf-thumb',
     numberSelector: '.angsf-number',
     gridSelector: '.angsf-grid',
+    ctaTiles: [
+      {
+        kicker: 'FINGERSTYLE GUIDE',
+        title: 'Get the Fingerstyle Listening Pack',
+        body: 'Explore tuning notes, behind-the-song stories, and listening guides for Seth’s acoustic works.',
+        ctaLabel: 'Listening pack →',
+        href: '/fingerstyle-listening-pack',
+        variant: 'guitar-secondary',
+      },
+      {
+        kicker: 'FIND OUT MORE',
+        title: 'Listen to my other albums',
+        body: 'Explore all four acoustic and electronic collections by Seth Peter Clark.',
+        ctaLabel: 'All albums →',
+        href: '/albums',
+        variant: 'guitar-primary',
+      },
+    ],
   },
 };
 
 const MOSAIC_STYLE_ID = 'scm-album-mosaic-styles';
 
 function ensureMosaicStyles() {
-  if (document.getElementById(MOSAIC_STYLE_ID)) return;
-  const style = document.createElement('style');
-  style.id = MOSAIC_STYLE_ID;
+  let style = document.getElementById(MOSAIC_STYLE_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = MOSAIC_STYLE_ID;
+    document.head.appendChild(style);
+  }
   style.textContent = `
     .pc-card,
     .ma-card,
@@ -89,8 +134,112 @@ function ensureMosaicStyles() {
       transform: scale(1.06);
       filter: saturate(1.12);
     }
+    .scm-cta-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      text-decoration: none;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      min-height: 220px;
+      box-sizing: border-box;
+    }
+    .scm-cta-tile:hover {
+      transform: translateY(-4px);
+    }
+    .scm-cta-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .scm-cta-kicker::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+    .scm-cta-title {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .scm-cta-body {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+    .scm-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    /* Mantis dark forest + chartreuse CTA */
+    .scm-cta-tile--mantis {
+      background: linear-gradient(155deg, rgba(24, 44, 26, 0.96) 0%, rgba(12, 24, 15, 0.98) 100%);
+      border: 1px solid rgba(169, 212, 93, 0.34);
+      color: #f3f8ec;
+      box-shadow: 0 18px 40px rgba(4, 10, 6, 0.45);
+    }
+    .scm-cta-tile--mantis:hover {
+      border-color: rgba(169, 212, 93, 0.7);
+      box-shadow: 0 24px 48px rgba(4, 10, 6, 0.58);
+    }
+    .scm-cta-tile--mantis .scm-cta-kicker { color: #b7e26e; }
+    .scm-cta-tile--mantis .scm-cta-body { color: rgba(235, 245, 224, 0.78); }
+    .scm-cta-tile--mantis .scm-cta-pill {
+      background: #a9d45d;
+      color: #0e1c11;
+    }
+    /* Guitar warm parchment + espresso CTA */
+    .scm-cta-tile--guitar-primary {
+      background: linear-gradient(155deg, #3e281d 0%, #271811 100%);
+      border: 1px solid rgba(196, 146, 104, 0.42);
+      color: #fcf7f1;
+      box-shadow: 0 16px 34px rgba(52, 33, 22, 0.16);
+    }
+    .scm-cta-tile--guitar-primary:hover {
+      border-color: #d7a977;
+      box-shadow: 0 22px 42px rgba(52, 33, 22, 0.24);
+    }
+    .scm-cta-tile--guitar-primary .scm-cta-kicker { color: #e6be94; }
+    .scm-cta-tile--guitar-primary .scm-cta-body { color: rgba(252, 244, 235, 0.8); }
+    .scm-cta-tile--guitar-primary .scm-cta-pill {
+      background: #e6be94;
+      color: #271811;
+    }
+    .scm-cta-tile--guitar-secondary {
+      background: linear-gradient(155deg, #fbf6f0 0%, #f1e5d8 100%);
+      border: 1px solid rgba(139, 94, 60, 0.32);
+      color: #2f2017;
+      box-shadow: 0 14px 30px rgba(72, 46, 30, 0.1);
+    }
+    .scm-cta-tile--guitar-secondary:hover {
+      border-color: #8b5e3c;
+      box-shadow: 0 20px 38px rgba(72, 46, 30, 0.16);
+    }
+    .scm-cta-tile--guitar-secondary .scm-cta-kicker { color: #8b5e3c; }
+    .scm-cta-tile--guitar-secondary .scm-cta-body { color: #5b4537; }
+    .scm-cta-tile--guitar-secondary .scm-cta-pill {
+      background: #6c4328;
+      color: #fffaf4;
+    }
   `;
-  document.head.appendChild(style);
 }
 
 function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
@@ -132,6 +281,46 @@ function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
     slice.style.backgroundPosition = `${posX.toFixed(4)}% ${posY.toFixed(4)}%`;
     thumb.prepend(slice);
   });
+
+  // Append CTA tiles to fill open bottom-right grid slots when showing the full tracklist
+  if (config.ctaTiles && config.ctaTiles.length > 0) {
+    const gridEl = host.querySelector<HTMLElement>(config.gridSelector);
+    if (gridEl) {
+      const existingCtas = gridEl.querySelectorAll('.scm-cta-tile');
+      const showFullGrid = cards.length === config.totalTracks;
+      if (!showFullGrid && existingCtas.length > 0) {
+        existingCtas.forEach((el) => el.remove());
+      } else if (showFullGrid && existingCtas.length === 0) {
+        for (const tile of config.ctaTiles) {
+          const a = document.createElement('a');
+          a.href = tile.href;
+          a.className = `scm-cta-tile scm-cta-tile--${tile.variant}`;
+
+          const top = document.createElement('div');
+          const kicker = document.createElement('span');
+          kicker.className = 'scm-cta-kicker';
+          kicker.textContent = tile.kicker;
+
+          const h3 = document.createElement('h3');
+          h3.className = 'scm-cta-title';
+          h3.textContent = tile.title;
+
+          const p = document.createElement('p');
+          p.className = 'scm-cta-body';
+          p.textContent = tile.body;
+
+          top.append(kicker, h3, p);
+
+          const pill = document.createElement('span');
+          pill.className = 'scm-cta-pill';
+          pill.textContent = tile.ctaLabel;
+
+          a.append(top, pill);
+          gridEl.appendChild(a);
+        }
+      }
+    }
+  }
 }
 
 function prepareSource(source: string) {
