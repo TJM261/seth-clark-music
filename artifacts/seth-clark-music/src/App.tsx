@@ -13,6 +13,7 @@ import AlbumsOverview from '@/pages/AlbumsOverview';
 import Gallery from '@/pages/Gallery';
 import Contact from '@/pages/Contact';
 import Sitemap from '@/pages/Sitemap';
+import GoRedirect from '@/pages/GoRedirect';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
 
@@ -80,6 +81,7 @@ function Router() {
             <Route path="/gallery" component={Gallery} />
             <Route path="/contact" component={Contact} />
             <Route path="/sitemap" component={Sitemap} />
+            <Route path="/go/:slug" component={GoRedirect} />
             <Route path="/admin">{() => <Redirect to="/admin/resources" />}</Route>
             <Route path="/admin/login" component={AdminLogin} />
             <Route path="/admin/resources" component={AdminResources} />

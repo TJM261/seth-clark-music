@@ -11,6 +11,7 @@ import {
   FileText,
   KeyRound,
   LayoutTemplate,
+  Link2,
   LogOut,
   Mail,
   MessageSquare,
@@ -38,7 +39,32 @@ type CategoryId =
   | 'docs-for-review'
   | 'content-for-review';
 
-type SidebarTabId = CategoryId | 'marketing-plan-2027' | 'landing-pages';
+type SidebarTabId =
+  | CategoryId
+  | 'marketing-plan-2027'
+  | 'landing-pages'
+  | 'short-links';
+
+type ShortLinkCategory = 'social' | 'email' | 'newsletter' | 'general';
+
+interface ShortLinkItem {
+  id: number;
+  slug: string;
+  targetUrl: string;
+  label: string;
+  category: ShortLinkCategory;
+  clicks: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface ShortLinkDraft {
+  id?: number;
+  slug: string;
+  targetUrl: string;
+  label: string;
+  category: ShortLinkCategory;
+}
 
 type SortOrder = 'oldest' | 'newest' | 'updated';
 
@@ -173,9 +199,25 @@ export default function AdminResources() {
   const [activeTab, setActiveTab] = useState<SidebarTabId>('marketing-plan-2027');
 
   const activeCategory: CategoryId =
-    activeTab === 'marketing-plan-2027' || activeTab === 'landing-pages'
+    activeTab === 'marketing-plan-2027' ||
+    activeTab === 'landing-pages' ||
+    activeTab === 'short-links'
       ? 'social-media-posts'
       : activeTab;
+
+  const [shortLinks, setShortLinks] = useState<ShortLinkItem[]>([]);
+  const [shortLinkSearch, setShortLinkSearch] = useState('');
+  const [shortLinkCatFilter, setShortLinkCatFilter] = useState<string>('All');
+  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [slModalOpen, setSlModalOpen] = useState(false);
+  const [slSaving, setSlSaving] = useState(false);
+  const [slError, setSlError] = useState<string | null>(null);
+  const [slDraft, setSlDraft] = useState<ShortLinkDraft>({
+    slug: '',
+    targetUrl: '',
+    label: '',
+    category: 'social',
+  });
 
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [sortOrder, setSortOrder] = useState<SortOrder>('oldest');
@@ -231,17 +273,25 @@ export default function AdminResources() {
       }
       setUser(meData.user);
 
-      const res = await fetch(
-        `${import.meta.env.BASE_URL}api/admin/resources`,
-        { credentials: 'include' },
-      );
-      if (res.status === 401) {
+      const [res, slRes] = await Promise.all([
+        fetch(`${import.meta.env.BASE_URL}api/admin/resources`, {
+          credentials: 'include',
+        }),
+        fetch(`${import.meta.env.BASE_URL}api/admin/short-links`, {
+          credentials: 'include',
+        }),
+      ]);
+      if (res.status === 401 || slRes.status === 401) {
         setLocation('/admin/login');
         return;
       }
       const data = await res.json();
       if (data?.ok && Array.isArray(data.items)) {
         setItems(data.items);
+      }
+      const slData = await slRes.json().catch(() => ({}));
+      if (slData?.ok && Array.isArray(slData.links)) {
+        setShortLinks(slData.links);
       }
     } catch {
       // Keep UI safe on transient error
@@ -309,6 +359,110 @@ export default function AdminResources() {
       return b.id - a.id;
     });
   }, [items, activeCategory, statusFilter, searchQuery, sortOrder]);
+
+  const visibleShortLinks = useMemo(() => {
+    const q = shortLinkSearch.trim().toLowerCase();
+    return shortLinks.filter((l) => {
+      if (shortLinkCatFilter !== 'All' && l.category !== shortLinkCatFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        l.slug.toLowerCase().includes(q) ||
+        l.label.toLowerCase().includes(q) ||
+        l.targetUrl.toLowerCase().includes(q)
+      );
+    });
+  }, [shortLinks, shortLinkSearch, shortLinkCatFilter]);
+
+  function openNewShortLinkModal() {
+    setSlError(null);
+    setSlDraft({ slug: '', targetUrl: '', label: '', category: 'social' });
+    setSlModalOpen(true);
+  }
+
+  function openEditShortLinkModal(link: ShortLinkItem) {
+    setSlError(null);
+    setSlDraft({
+      id: link.id,
+      slug: link.slug,
+      targetUrl: link.targetUrl,
+      label: link.label ?? '',
+      category: link.category ?? 'general',
+    });
+    setSlModalOpen(true);
+  }
+
+  async function handleSaveShortLink(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSlError(null);
+    setSlSaving(true);
+    try {
+      const isEdit = typeof slDraft.id === 'number';
+      const url = isEdit
+        ? `${import.meta.env.BASE_URL}api/admin/short-links/${slDraft.id}`
+        : `${import.meta.env.BASE_URL}api/admin/short-links`;
+      const res = await fetch(url, {
+        method: isEdit ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          slug: slDraft.slug.trim().toLowerCase(),
+          targetUrl: slDraft.targetUrl.trim(),
+          label: slDraft.label.trim(),
+          category: slDraft.category,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setSlError(data.error || 'Unable to save short link.');
+        return;
+      }
+      if (isEdit) {
+        setShortLinks((prev) =>
+          prev.map((l) => (l.id === data.link.id ? data.link : l)),
+        );
+        flashBanner(`Updated /go/${data.link.slug}.`);
+      } else {
+        setShortLinks((prev) => [data.link, ...prev]);
+        flashBanner(`Created /go/${data.link.slug}.`);
+      }
+      setSlModalOpen(false);
+    } catch {
+      setSlError('Network error while saving short link.');
+    } finally {
+      setSlSaving(false);
+    }
+  }
+
+  async function handleDeleteShortLink(link: ShortLinkItem) {
+    if (!window.confirm(`Delete short link "/go/${link.slug}"?`)) return;
+    try {
+      const res = await fetch(
+        `${import.meta.env.BASE_URL}api/admin/short-links/${link.id}`,
+        { method: 'DELETE', credentials: 'include' },
+      );
+      if (res.ok) {
+        setShortLinks((prev) => prev.filter((l) => l.id !== link.id));
+        flashBanner(`Deleted /go/${link.slug}.`);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  async function handleCopyShortUrl(slug: string) {
+    const full = `https://sethpeterclarkmusic.com/go/${slug}`;
+    try {
+      await navigator.clipboard.writeText(full);
+      setCopiedSlug(slug);
+      window.setTimeout(() => {
+        setCopiedSlug((cur) => (cur === slug ? null : cur));
+      }, 2000);
+    } catch {
+      // ignore
+    }
+  }
 
   async function handleSignOut() {
     await fetch(`${import.meta.env.BASE_URL}api/admin/logout`, {
@@ -629,6 +783,28 @@ export default function AdminResources() {
               <button
                 type="button"
                 className={`portal-sidebar-btn ${
+                  activeTab === 'short-links' ? 'active' : ''
+                }`}
+                aria-current={activeTab === 'short-links' ? 'page' : undefined}
+                onClick={() => {
+                  setActiveTab('short-links');
+                  setSearchQuery('');
+                }}
+              >
+                <span className="portal-sidebar-btn-left">
+                  <Link2 size={17} />
+                  <span>Short Links (/go)</span>
+                </span>
+                <span className="portal-sidebar-count">
+                  {shortLinks.length}
+                </span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                className={`portal-sidebar-btn ${
                   activeTab === 'landing-pages' ? 'active' : ''
                 }`}
                 aria-current={
@@ -797,6 +973,167 @@ export default function AdminResources() {
                     ))}
                   </div>
                 </article>
+              </div>
+            </>
+          ) : activeTab === 'short-links' ? (
+            <>
+              <div className="portal-panel-head">
+                <div>
+                  <h2>Short Links (sethpeterclarkmusic.com/go)</h2>
+                  <p>
+                    Self-hosted SEF short links that redirect visitors to full
+                    UTM-tracked listening pages while keeping social posts,
+                    emails, and newsletters clean. Click counts update
+                    automatically.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="portal-btn"
+                  onClick={openNewShortLinkModal}
+                >
+                  <Plus size={16} />
+                  New Short Link
+                </button>
+              </div>
+
+              <div className="portal-toolbar">
+                <div className="portal-toolbar-row">
+                  <label className="portal-search-wrap">
+                    <Search size={16} aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={shortLinkSearch}
+                      onChange={(e) => setShortLinkSearch(e.target.value)}
+                      placeholder="Search by slug, label, or destination URL…"
+                    />
+                  </label>
+                </div>
+
+                <div className="portal-toolbar-bottom">
+                  <div className="portal-status-tabs" role="tablist">
+                    {['All', 'social', 'email', 'newsletter', 'general'].map(
+                      (cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          role="tab"
+                          aria-selected={shortLinkCatFilter === cat}
+                          className={`portal-filter-pill ${
+                            shortLinkCatFilter === cat ? 'active' : ''
+                          }`}
+                          onClick={() => setShortLinkCatFilter(cat)}
+                        >
+                          {cat === 'All'
+                            ? 'All'
+                            : cat.charAt(0).toUpperCase() + cat.slice(1)}
+                        </button>
+                      ),
+                    )}
+                  </div>
+                  <span className="portal-showing-count">
+                    Showing {visibleShortLinks.length} of {shortLinks.length}
+                  </span>
+                </div>
+              </div>
+
+              <div className="portal-cards-list">
+                {visibleShortLinks.length === 0 ? (
+                  <div className="portal-empty">
+                    <h3>No short links match this search</h3>
+                    <p>
+                      Clear your search filter or create a new /go short link.
+                    </p>
+                    <button
+                      type="button"
+                      className="portal-btn"
+                      onClick={openNewShortLinkModal}
+                    >
+                      <Plus size={16} />
+                      New Short Link
+                    </button>
+                  </div>
+                ) : (
+                  visibleShortLinks.map((link) => (
+                    <article key={link.id} className="portal-item-card">
+                      <div className="portal-item-top">
+                        <div className="portal-item-meta">
+                          <span className="portal-status scheduled">
+                            /go/{link.slug}
+                          </span>
+                          <span className="portal-date-chip">
+                            {link.category}
+                          </span>
+                          <span className="portal-author-chip">
+                            {link.clicks}{' '}
+                            {link.clicks === 1 ? 'click' : 'clicks'}
+                          </span>
+                        </div>
+                        <div className="portal-item-actions">
+                          <button
+                            type="button"
+                            className="portal-icon-btn"
+                            onClick={() => void handleCopyShortUrl(link.slug)}
+                          >
+                            {copiedSlug === link.slug ? (
+                              <>
+                                <Check size={15} />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy size={15} />
+                                Copy /go URL
+                              </>
+                            )}
+                          </button>
+                          <a
+                            href={`${import.meta.env.BASE_URL}go/${link.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="portal-icon-btn"
+                            style={{ textDecoration: 'none' }}
+                          >
+                            <ExternalLink size={15} />
+                            Test
+                          </a>
+                          <button
+                            type="button"
+                            className="portal-icon-btn"
+                            onClick={() => openEditShortLinkModal(link)}
+                          >
+                            <Pencil size={15} />
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="portal-icon-btn danger"
+                            onClick={() => void handleDeleteShortLink(link)}
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <h3>
+                        https://sethpeterclarkmusic.com/go/{link.slug}
+                      </h3>
+                      {link.label && (
+                        <div className="portal-item-subtitle">{link.label}</div>
+                      )}
+                      <div
+                        className="portal-muted"
+                        style={{
+                          fontSize: '0.8rem',
+                          wordBreak: 'break-all',
+                          marginTop: 6,
+                        }}
+                      >
+                        Redirects to: {link.targetUrl}
+                      </div>
+                    </article>
+                  ))
+                )}
               </div>
             </>
           ) : activeTab === 'landing-pages' ? (
@@ -1297,6 +1634,121 @@ export default function AdminResources() {
                     : draft.id
                       ? 'Save Changes'
                       : 'Add to Portal'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add / Edit Short Link Modal */}
+      {slModalOpen && (
+        <div
+          className="portal-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={slDraft.id ? 'Edit short link' : 'Create short link'}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSlModalOpen(false);
+          }}
+        >
+          <div className="portal-modal portal-modal--sm">
+            <div className="portal-modal-head">
+              <h2>{slDraft.id ? 'Edit Short Link' : 'New Short Link'}</h2>
+              <button
+                type="button"
+                className="portal-icon-btn"
+                aria-label="Close"
+                onClick={() => setSlModalOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form className="portal-modal-form" onSubmit={handleSaveShortLink}>
+              <label className="portal-field">
+                <span>Short Slug (after /go/) *</span>
+                <input
+                  type="text"
+                  required
+                  value={slDraft.slug}
+                  onChange={(e) =>
+                    setSlDraft((d) => ({ ...d, slug: e.target.value }))
+                  }
+                  placeholder="e.g. pet-tiger"
+                />
+              </label>
+
+              <label className="portal-field">
+                <span>Destination URL (with tracking params) *</span>
+                <input
+                  type="text"
+                  inputMode="url"
+                  required
+                  value={slDraft.targetUrl}
+                  onChange={(e) =>
+                    setSlDraft((d) => ({ ...d, targetUrl: e.target.value }))
+                  }
+                  placeholder="https://sethpeterclarkmusic.com/albums/..."
+                />
+              </label>
+
+              <div className="portal-form-grid">
+                <label className="portal-field">
+                  <span>Label / Description</span>
+                  <input
+                    type="text"
+                    value={slDraft.label}
+                    onChange={(e) =>
+                      setSlDraft((d) => ({ ...d, label: e.target.value }))
+                    }
+                    placeholder="e.g. Pet Tiger · Facebook"
+                  />
+                </label>
+
+                <label className="portal-field">
+                  <span>Category</span>
+                  <select
+                    value={slDraft.category}
+                    onChange={(e) =>
+                      setSlDraft((d) => ({
+                        ...d,
+                        category: e.target.value as ShortLinkCategory,
+                      }))
+                    }
+                  >
+                    <option value="social">Social</option>
+                    <option value="email">Email</option>
+                    <option value="newsletter">Newsletter</option>
+                    <option value="general">General</option>
+                  </select>
+                </label>
+              </div>
+
+              {slError && (
+                <div className="portal-error" role="alert">
+                  {slError}
+                </div>
+              )}
+
+              <div className="portal-modal-actions">
+                <button
+                  type="button"
+                  className="portal-outline-btn portal-outline-btn--light"
+                  onClick={() => setSlModalOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="portal-btn"
+                  disabled={slSaving}
+                >
+                  {slSaving
+                    ? 'Saving…'
+                    : slDraft.id
+                      ? 'Save Short Link'
+                      : 'Create Short Link'}
                 </button>
               </div>
             </form>

@@ -87,6 +87,10 @@ export const MARKETING_GUARDRAILS_2027: MarketingGuardrail2027[] = [
   {
     "title": "Internal LP Naming Convention",
     "detail": "Keep LP01\u2013LP14 and internal campaign IDs strictly internal (code, database, and Admin Portal metadata). Never display them on public pages or inside publishable social or email copy."
+  },
+  {
+    "title": "Self-Hosted /go Short Links",
+    "detail": "All social posts, email blasts, and newsletters use clean sethpeterclarkmusic.com/go/<slug> short URLs managed in the Short Links tab. Each short link logs clicks and redirects to the full UTM-tracked listening page."
   }
 ];
 
