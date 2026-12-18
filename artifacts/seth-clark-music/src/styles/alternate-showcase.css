@@ -17,12 +17,14 @@
 .as-world-acoustic { left: 0; width: 45%; background: #3b263c; }
 .as-world-acoustic video {
   display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 .as-world-electronic {
   right: 0; width: 55%; background: #173c53;
   container-type: size;
 }
-#spc-new-home .as-world-electronic img {
+.as-showcase .as-world-electronic img {
   position: absolute;
   top: 50%; left: 50%;
   /* A square larger than the container diagonal covers every rotation angle. */
@@ -30,6 +32,7 @@
   display: block; object-fit: cover;
   object-position: 53% center; opacity: .83;
   transform: translate(-50%, -50%) rotate(0deg);
+  will-change: transform;
   animation: as-artwork-turn 180s linear infinite;
 }
 @keyframes as-artwork-turn {
@@ -114,6 +117,6 @@
   .as-signal { width: 185%; left: -35%; top: 42%; height: 175px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .as-signal, #spc-new-home .as-world-electronic img { animation: none; }
+  .as-signal, .as-showcase .as-world-electronic img { animation: none; }
   .as-showcase a { transition: none; }
 }

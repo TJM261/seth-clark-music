@@ -6,8 +6,8 @@ export default function AlternateShowcase() {
   return (
     <section id="alternate-showcase" className="as-showcase" aria-labelledby="as-title">
       <div className="as-world as-world-acoustic" aria-hidden="true">
-        <video autoPlay muted loop playsInline preload="metadata" poster={`${mediaBase}sound-bridge-poster.jpg`}>
-          <source src={`${mediaBase}sound-bridge-road-loop.mp4`} type="video/mp4" />
+        <video autoPlay muted loop playsInline preload="auto" poster={`${mediaBase}sound-bridge-poster.jpg`}>
+          <source src={`${mediaBase}sound-bridge-road-loop-smooth.mp4`} type="video/mp4" />
         </video>
       </div>
       <div className="as-colorwash" aria-hidden="true" />
