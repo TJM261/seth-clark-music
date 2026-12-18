@@ -3,7 +3,6 @@ import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wo
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import NotFound from '@/pages/not-found';
-import Home from '@/pages/Home';
 import HomeV2 from '@/pages/HomeV2';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -95,8 +94,8 @@ function Router() {
       <main className="flex-1">
         <RoutedErrorBoundary>
           <Switch>
-            <Route path="/" component={Home} />
-            <Route path="/home-v2" component={HomeV2} />
+            <Route path="/" component={HomeV2} />
+            <Route path="/home-v2">{() => <Redirect to="/" />}</Route>
             <Route path="/about-me/the-complete-journey" component={CompleteJourney} />
             <Route path="/about-me" component={About} />
             <Route path="/albums/promethean-conception">{() => <AlbumPage album="promethean" />}</Route>
