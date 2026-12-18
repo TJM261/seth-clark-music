@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect } from 'react';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import NotFound from '@/pages/not-found';
@@ -12,6 +12,8 @@ import CompleteJourney from '@/pages/CompleteJourney';
 import AlbumsOverview from '@/pages/AlbumsOverview';
 import Gallery from '@/pages/Gallery';
 import Contact from '@/pages/Contact';
+import AdminLogin from '@/pages/AdminLogin';
+import AdminResources from '@/pages/AdminResources';
 
 const queryClient = new QueryClient();
 
@@ -26,6 +28,8 @@ const descriptions: Record<string, [string, string]> = {
   '/albums/electronica-for-mammals': ['Electronica For Mammals | Seth Peter Clark Music', 'Hear the pre-release tracks and story of Electronica For Mammals.'],
   '/gallery': ['Gallery | Seth Peter Clark Music', 'Explore 39 original visual works, portraits, and speculative landscapes from Seth Peter Clark.'],
   '/contact': ['Contact Us | Seth Peter Clark Music', 'Get in touch with Seth Peter Clark for licensing, collaborations, commissions, press, or listener notes.'],
+  '/admin/login': ['Admin Login | Seth Peter Clark Music', 'Private team login for Seth Peter Clark Music marketing resources.'],
+  '/admin/resources': ['Admin Portal | Seth Peter Clark Music', 'Private marketing resources and review hub for Seth Peter Clark Music.'],
 };
 
 function RouteMetadata() {
@@ -36,6 +40,20 @@ function RouteMetadata() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+
+    const isAdmin = location.startsWith('/admin');
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (isAdmin) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.name = 'robots';
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = 'noindex, nofollow';
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [location]);
   return null;
@@ -59,6 +77,9 @@ function Router() {
             <Route path="/albums" component={AlbumsOverview} />
             <Route path="/gallery" component={Gallery} />
             <Route path="/contact" component={Contact} />
+            <Route path="/admin">{() => <Redirect to="/admin/resources" />}</Route>
+            <Route path="/admin/login" component={AdminLogin} />
+            <Route path="/admin/resources" component={AdminResources} />
             <Route component={NotFound} />
           </Switch>
         </RoutedErrorBoundary>
