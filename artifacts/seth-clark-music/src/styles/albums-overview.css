@@ -59,7 +59,7 @@
   position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;
   gap:clamp(42px,6vw,92px);align-items:center;padding:88px 0
 }
-.ao-hero-copy{padding-top:100px}
+.ao-hero-copy{padding-top:28px}
 .ao-hero-copy h1{
   font-size:clamp(3.7rem,8vw,8.2rem);line-height:.85;
   margin:18px 0 24px;max-width:920px
@@ -198,7 +198,7 @@
 @media(max-width:620px){
   .ao-shell{width:min(100% - 24px,1240px)}
   .ao-hero-grid{padding:64px 0 76px}
-  .ao-hero-copy{padding-top:100px}
+  .ao-hero-copy{padding-top:28px}
   .ao-hero-copy h1{font-size:clamp(3.2rem,17vw,5.4rem)}
   .ao-hero-stack{min-height:350px}
   .ao-hero-badge{width:104px;left:31%;font-size:.62rem}

@@ -55,7 +55,7 @@
   position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;
   gap:clamp(42px,6vw,92px);align-items:center;padding:88px 0
 }
-.sa-hero-copy{padding-top:100px}
+.sa-hero-copy{padding-top:28px}
 .sa-hero-copy h1{
   margin:18px 0 24px;font-size:clamp(3.6rem,8.2vw,8.3rem);
   line-height:.85;max-width:900px
@@ -218,7 +218,7 @@
   .sa-influence-grid{grid-template-columns:1fr}
 }
 @media(max-width:620px){
-  .sa-hero-copy{padding-top:100px}
+  .sa-hero-copy{padding-top:28px}
   .sa-shell{width:min(100% - 24px,1240px)}
   .sa-hero-grid{padding:64px 0 76px}
   .sa-hero-copy h1{font-size:clamp(3.2rem,17vw,5.4rem)}

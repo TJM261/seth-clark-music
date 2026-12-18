@@ -17,6 +17,7 @@ export default function Footer() {
           <a href="/about-me" className="hover:text-[#50d1d1] transition-colors">About</a>
           <a href="/albums" className="hover:text-[#50d1d1] transition-colors">Albums</a>
           <a href="https://sethpeterclarkmusic.com/gallery" className="hover:text-[#50d1d1] transition-colors">Gallery</a>
+          <a href="/contact" className="hover:text-[#50d1d1] transition-colors">Contact Us</a>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-center md:text-left text-gray-500 text-xs">

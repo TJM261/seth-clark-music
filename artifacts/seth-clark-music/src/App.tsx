@@ -10,6 +10,7 @@ import AlbumPage from '@/pages/AlbumPage';
 import About from '@/pages/About';
 import CompleteJourney from '@/pages/CompleteJourney';
 import AlbumsOverview from '@/pages/AlbumsOverview';
+import Contact from '@/pages/Contact';
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ const descriptions: Record<string, [string, string]> = {
   '/albums/all-new-good-songs-for-guitar': ['All New Good Songs for Guitar | Seth Peter Clark Music', 'Explore the music and stories behind All New Good Songs for Guitar.'],
   '/albums/mantis': ['Mantis | Seth Peter Clark Music', 'Explore the experimental music and track stories of Mantis.'],
   '/albums/electronica-for-mammals': ['Electronica For Mammals | Seth Peter Clark Music', 'Hear the pre-release tracks and story of Electronica For Mammals.'],
+  '/contact': ['Contact Us | Seth Peter Clark Music', 'Get in touch with Seth Peter Clark for licensing, collaborations, commissions, press, or listener notes.'],
 };
 
 function RouteMetadata() {
@@ -53,6 +55,7 @@ function Router() {
             <Route path="/albums/mantis">{() => <AlbumPage album="mantis" />}</Route>
             <Route path="/albums/electronica-for-mammals">{() => <AlbumPage album="mammals" />}</Route>
             <Route path="/albums" component={AlbumsOverview} />
+            <Route path="/contact" component={Contact} />
             <Route component={NotFound} />
           </Switch>
         </RoutedErrorBoundary>
