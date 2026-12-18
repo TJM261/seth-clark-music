@@ -97,7 +97,15 @@ export default function Footer() {
             </button>
           </div>
           <p className="scm-subfooter-credit">
-            Website designed by <span>The Myers Agency</span>
+            Website designed by{' '}
+            <a
+              href="https://investedtechnology.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="scm-subfooter-credit-link"
+            >
+              Invested Technology
+            </a>
           </p>
         </div>
       </div>

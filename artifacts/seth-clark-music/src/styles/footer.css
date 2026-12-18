@@ -138,9 +138,18 @@
   color: rgba(248, 233, 216, 0.66);
 }
 
-.scm-subfooter-credit span {
+.scm-subfooter-credit span,
+.scm-subfooter-credit-link {
   color: #edbf8b;
   font-weight: 600;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.scm-subfooter-credit-link:hover,
+.scm-subfooter-credit-link:focus-visible {
+  color: #f8e9d8;
+  text-decoration: underline;
 }
 
 .scm-subfooter-legal {
