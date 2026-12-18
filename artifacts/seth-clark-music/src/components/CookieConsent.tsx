@@ -140,24 +140,20 @@ export default function CookieConsentBar() {
 
   return (
     <div
-      className="scm-cookie-bar"
+      className={`scm-cookie-bar${showCustomize ? ' is-expanded' : ''}`}
       role="region"
       aria-label="Cookie Consent Preferences"
     >
       <div className="scm-cookie-inner">
         <div className="scm-cookie-copy">
           <div className="scm-cookie-title">
-            <Cookie size={17} aria-hidden="true" />
-            <strong>Your Privacy &amp; Cookie Choices (GDPR)</strong>
+            <Cookie size={16} aria-hidden="true" />
+            <span>
+              We use cookies for core functionality &amp; optional preferences.{' '}
+              <Link href="/privacy-policy">Privacy</Link> ·{' '}
+              <Link href="/terms-of-service">Terms</Link>
+            </span>
           </div>
-          <p>
-            Seth Peter Clark Music uses strictly necessary cookies for core site
-            functionality and form security, plus optional cookies for
-            accessibility preferences and aggregate listening analytics. Choose
-            your preference below or review our{' '}
-            <Link href="/privacy-policy">Privacy Policy</Link> and{' '}
-            <Link href="/terms-of-service">Terms of Service</Link>.
-          </p>
         </div>
 
         {showCustomize && (
@@ -211,14 +207,14 @@ export default function CookieConsentBar() {
                 className="scm-cookie-primary"
                 onClick={saveCustom}
               >
-                Save My Preferences
+                Save Preferences
               </button>
               <button
                 type="button"
                 className="scm-cookie-ghost"
                 onClick={() => setShowCustomize(false)}
               >
-                <X size={15} /> Back
+                <X size={14} /> Back
               </button>
             </>
           ) : (
@@ -228,14 +224,14 @@ export default function CookieConsentBar() {
                 className="scm-cookie-primary"
                 onClick={() => saveChoice('all', true, true)}
               >
-                Accept All Cookies
+                Accept All
               </button>
               <button
                 type="button"
                 className="scm-cookie-outline"
                 onClick={() => saveChoice('limited', true, false)}
               >
-                Accept Limited Cookies
+                Limited
               </button>
               <button
                 type="button"
@@ -249,7 +245,7 @@ export default function CookieConsentBar() {
                 className="scm-cookie-ghost"
                 onClick={() => setShowCustomize(true)}
               >
-                <SlidersHorizontal size={14} /> Customize
+                <SlidersHorizontal size={13} /> Customize
               </button>
             </>
           )}
