@@ -11,6 +11,20 @@
   transform: none;
 }
 
+/* Calm, distraction-free plum backdrop for the V1 Featured Albums sequence on Home V2 */
+.hv2-page .faf {
+  background:
+    radial-gradient(ellipse at 85% 8%, rgba(237, 191, 139, 0.08), transparent 46%),
+    linear-gradient(180deg, #1b0b21 0%, #14081a 100%);
+  border-top: 1px solid rgba(215, 169, 119, 0.35);
+  border-bottom: 1px solid rgba(215, 169, 119, 0.35);
+}
+
+.hv2-page .faf::before,
+.hv2-page .faf::after {
+  display: none;
+}
+
 .hv2-shell {
   width: min(1240px, calc(100% - 40px));
   margin: 0 auto;

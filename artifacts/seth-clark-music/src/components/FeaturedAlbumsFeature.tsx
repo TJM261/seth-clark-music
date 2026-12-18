@@ -73,7 +73,7 @@ export default function FeaturedAlbumsFeature() {
               <span className="faf-record-marker" aria-hidden="true">{album.number}</span>
               <div className="faf-record-panel">
                 <figure className="faf-art">
-                  <img src={album.image} alt={album.imageAlt} loading="lazy" />
+                  <img src={album.image} alt={album.imageAlt} />
                   <figcaption>Collection {album.number} / 04</figcaption>
                 </figure>
                 <div className="faf-record-copy">

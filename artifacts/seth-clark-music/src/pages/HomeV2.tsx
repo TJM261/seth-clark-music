@@ -3,51 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import AlternateShowcase from '@/components/AlternateShowcase';
 import SignalBand from '@/components/SignalBand';
 import AboutSethFeature from '@/components/AboutSethFeature';
+import FeaturedAlbumsFeature from '@/components/FeaturedAlbumsFeature';
 import '../styles/resources.css';
 import '../styles/home-v2.css';
-
-const FEATURED_ALBUMS = [
-  {
-    title: 'Promethean Conception',
-    tag: '23 electronic works',
-    description:
-      'A symphonically structured collision of solo keyboard, Electronic Percussion Orchestra, and free experimentation through Direct Digital Synthesis.',
-    image:
-      'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
-    href: '/albums/promethean-conception',
-    action: 'Enter the sound world',
-  },
-  {
-    title: 'All New Good Songs for Guitar',
-    tag: '14 solo compositions',
-    description:
-      'An intimate fingerstyle collection mapping the emotional frequencies of family, friendship, animals, departure, memory, and return.',
-    image:
-      'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
-    href: '/albums/all-new-good-songs-for-guitar',
-    action: 'Open the songbook',
-  },
-  {
-    title: 'Mantis',
-    tag: '15 experimental works',
-    description:
-      'A fifteen-part sound collage designed for close listening and trance-like focus, built around Mutation Synthesis, transformed waveforms, complex harmonic spectra, and a deeply personal dedication to Patty Liu.',
-    image:
-      'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg',
-    href: '/albums/mantis',
-    action: 'Enter the altered state',
-  },
-  {
-    title: 'Electronica For Mammals',
-    tag: 'Coming soon · 4 tracks available',
-    description:
-      'A collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller featuring electronic percussion orchestra and multi-timbral synthesized soundscapes.',
-    image:
-      'https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg',
-    href: '/albums/electronica-for-mammals',
-    action: 'Hear the pre-release',
-  },
-];
 
 const LISTENING_PATHS = [
   {
@@ -110,54 +68,11 @@ const GALLERY_PREVIEW = [
 export default function HomeV2() {
   return (
     <div className="hv2-page">
-      {/* V1 SHOWCASE + SIGNAL BAND + ABOUT SETH */}
+      {/* V1 SHOWCASE + SIGNAL BAND + ABOUT SETH + FEATURED ALBUMS */}
       <AlternateShowcase />
       <SignalBand />
       <AboutSethFeature />
-
-      {/* FEATURED ALBUMS */}
-      <section
-        className="hv2-section hv2-section--white"
-        aria-labelledby="hv2-albums-title"
-      >
-        <div className="hv2-shell">
-          <div className="hv2-section-head">
-            <div>
-              <span className="hv2-section-kicker">Featured Albums</span>
-              <h2 id="hv2-albums-title">
-                Four collections. Many sides of the same imagination.
-              </h2>
-            </div>
-            <p>
-              Each album page includes the complete story behind the collection,
-              interactive track cards, official YouTube videos, technical notes,
-              and credits.
-            </p>
-          </div>
-
-          <div className="hv2-album-grid">
-            {FEATURED_ALBUMS.map((album) => (
-              <article key={album.href} className="hv2-album-card">
-                <Link href={album.href} className="hv2-album-art">
-                  <img
-                    src={album.image}
-                    alt={`${album.title} album artwork`}
-                  />
-                </Link>
-                <div className="hv2-album-body">
-                  <span className="hv2-album-tag">{album.tag}</span>
-                  <h3>{album.title}</h3>
-                  <p>{album.description}</p>
-                  <Link href={album.href} className="hv2-text-link">
-                    <span>{album.action}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedAlbumsFeature />
 
       {/* CHOOSE A PATH */}
       <section
