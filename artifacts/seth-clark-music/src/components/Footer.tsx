@@ -1,27 +1,85 @@
+import { Link } from 'wouter';
+import { ArrowUpRight } from 'lucide-react';
+import '../styles/footer.css';
+
+const QUICK_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'About Me', href: '/about-me' },
+  { label: 'The Complete Journey', href: '/about-me/the-complete-journey' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Contact Us', href: '/contact' },
+];
+
+const ALBUM_LINKS = [
+  { label: 'All Albums', href: '/albums' },
+  { label: 'Promethean Conception', href: '/albums/promethean-conception' },
+  { label: 'All New Good Songs for Guitar', href: '/albums/all-new-good-songs-for-guitar' },
+  { label: 'Mantis', href: '/albums/mantis' },
+  { label: 'Electronica For Mammals', href: '/albums/electronica-for-mammals' },
+];
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
   return (
-    <footer className="bg-[#17131c] text-white py-12 border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-        <div className="flex flex-col items-center md:items-start gap-2">
-          <span className="font-display font-bold text-xl tracking-tight text-[#c5ee58]">
-            Seth Peter Clark Music
-          </span>
-          <p className="text-gray-400 text-sm">
-            Music built between the familiar and the impossible.
-          </p>
-        </div>
-        
-        <div className="text-gray-400 text-sm flex gap-6">
-          <a href="/about-me" className="hover:text-[#50d1d1] transition-colors">About</a>
-          <a href="/albums" className="hover:text-[#50d1d1] transition-colors">Albums</a>
-          <a href="https://sethpeterclarkmusic.com/gallery" className="hover:text-[#50d1d1] transition-colors">Gallery</a>
-          <a href="/contact" className="hover:text-[#50d1d1] transition-colors">Contact Us</a>
+    <footer className="scm-footer">
+      <div className="scm-footer-main">
+        <div className="scm-footer-shell scm-footer-grid">
+          <div className="scm-footer-brand">
+            <Link href="/" className="scm-footer-logo-link" aria-label="Seth Peter Clark Music Home">
+              <img
+                src="https://sethpeterclarkmusic.com/images/logo/seth-peter-clark-music-logo-1a.png"
+                alt="Seth Peter Clark Music"
+                className="scm-footer-logo"
+              />
+            </Link>
+            <h2 className="scm-footer-name">Seth Peter Clark</h2>
+            <p className="scm-footer-tagline">
+              Music built between the familiar and the impossible.
+            </p>
+            <Link href="/contact" className="scm-footer-cta">
+              <span>Start a conversation</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="scm-footer-col">
+            <span className="scm-footer-heading">Quick Links</span>
+            <ul className="scm-footer-list">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="scm-footer-link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="scm-footer-col">
+            <span className="scm-footer-heading">Discography</span>
+            <ul className="scm-footer-list">
+              {ALBUM_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="scm-footer-link">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 text-center md:text-left text-gray-500 text-xs">
-        &copy; {currentYear} Seth Peter Clark. All rights reserved.
+
+      <div className="scm-subfooter">
+        <div className="scm-footer-shell scm-subfooter-inner">
+          <p className="scm-subfooter-copy">
+            &copy; {currentYear} Seth Peter Clark. All rights reserved.
+          </p>
+          <p className="scm-subfooter-credit">
+            Website designed by <span>The Myers Agency</span>
+          </p>
+        </div>
       </div>
     </footer>
   );

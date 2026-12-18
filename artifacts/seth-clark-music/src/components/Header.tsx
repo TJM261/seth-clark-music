@@ -272,12 +272,13 @@ export default function Header() {
             </div>
 
             <div className="scm-nav-item">
-              <a
-                href="https://sethpeterclarkmusic.com/gallery"
+              <Link
+                href="/gallery"
                 className="scm-nav-link"
+                aria-current={location === '/gallery' ? 'page' : undefined}
               >
                 Gallery
-              </a>
+              </Link>
             </div>
 
             <div className="scm-nav-item">
@@ -381,9 +382,9 @@ export default function Header() {
           </div>
 
           <div className="scm-mobile-item">
-            <a href="https://sethpeterclarkmusic.com/gallery" className="scm-mobile-link">
+            <Link href="/gallery" className="scm-mobile-link" aria-current={location === '/gallery' ? 'page' : undefined}>
               Gallery
-            </a>
+            </Link>
           </div>
 
           <div className="scm-mobile-item">

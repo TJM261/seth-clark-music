@@ -179,15 +179,15 @@ export default function Home() {
           </div>
 
           <div className="snh-gallery-grid">
-            <a className="snh-gallery-item snh-g1 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg" alt="A Brief History of Science Fiction artwork" /></a>
-            <a className="snh-gallery-item snh-g2 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/diaspora.jpeg" alt="Diaspora artwork" /></a>
-            <a className="snh-gallery-item snh-g3 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/ank.jpeg" alt="Ank artwork" /></a>
-            <a className="snh-gallery-item snh-g4 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/fear.jpeg" alt="Fear artwork" /></a>
-            <a className="snh-gallery-item snh-g5 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" /></a>
-            <a className="snh-gallery-item snh-g6 snh-reveal" href="https://sethpeterclarkmusic.com/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/1968.jpeg" alt="1968 artwork" /></a>
+            <a className="snh-gallery-item snh-g1 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg" alt="A Brief History of Science Fiction artwork" /></a>
+            <a className="snh-gallery-item snh-g2 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/diaspora.jpeg" alt="Diaspora artwork" /></a>
+            <a className="snh-gallery-item snh-g3 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/ank.jpeg" alt="Ank artwork" /></a>
+            <a className="snh-gallery-item snh-g4 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/fear.jpeg" alt="Fear artwork" /></a>
+            <a className="snh-gallery-item snh-g5 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" /></a>
+            <a className="snh-gallery-item snh-g6 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/1968.jpeg" alt="1968 artwork" /></a>
           </div>
           <div className="snh-gallery-action snh-reveal">
-            <a className="snh-btn snh-btn-outline" href="https://sethpeterclarkmusic.com/gallery">Explore the full gallery →</a>
+            <a className="snh-btn snh-btn-outline" href="/gallery">Explore the full gallery →</a>
           </div>
         </div>
       </section>
@@ -199,7 +199,7 @@ export default function Home() {
             <p>Follow any path—or move freely among them. Three complete albums and one evolving pre-release are here to be explored.</p>
             <div className="snh-actions">
               <a className="snh-btn snh-btn-dark" href="/albums">Browse all albums →</a>
-              <a className="snh-btn snh-btn-outline" href="https://sethpeterclarkmusic.com/gallery">View the gallery</a>
+              <a className="snh-btn snh-btn-outline" href="/gallery">View the gallery</a>
             </div>
           </div>
         </div>

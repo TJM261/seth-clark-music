@@ -37,7 +37,7 @@ export default function About() {
             <p>My musical life has always moved along two distinct yet deeply entangled routes: the intimate storytelling of acoustic fingerstyle guitar and the experimental frontier of electronic sound, synthesis, and imagined worlds. Those paths now unfold across four albums, each exploring a different scale, method, collaboration, and state of attention.</p>
             <div className="sa-actions">
               <Link href="/albums" className="sa-btn sa-btn-cyan">Explore the music →</Link>
-              <a className="sa-btn sa-btn-outline" href="https://sethpeterclarkmusic.com/gallery">View the visual work</a>
+              <a className="sa-btn sa-btn-outline" href="/gallery">View the visual work</a>
             </div>
           </div>
 
@@ -243,7 +243,7 @@ Seeking to push further, I studied for two years at the Mills College Center For
             <p>Explore the four album worlds, including the evolving Electronica For Mammals pre-release, along with their stories, videos, technical notes, and visual work.</p>
             <div className="sa-actions">
               <Link className="sa-btn sa-btn-dark" href="/albums">Browse the albums →</Link>
-              <a className="sa-btn sa-btn-outline" href="https://sethpeterclarkmusic.com/gallery">Visit the gallery</a>
+              <a className="sa-btn sa-btn-outline" href="/gallery">Visit the gallery</a>
             </div>
           </div>
         </div>

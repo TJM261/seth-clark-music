@@ -239,7 +239,7 @@ export default function AlbumsOverview() {
             <p>Move freely among the albums, their stories, and their visual worlds. Three are complete collections; Electronica For Mammals invites you into the process before the full release arrives.</p>
             <div className="ao-actions">
               <Link className="ao-btn ao-btn-dark" href="/about-me/the-complete-journey">Read the complete journey →</Link>
-              <a className="ao-btn ao-btn-outline" href="https://sethpeterclarkmusic.com/gallery">Explore the gallery</a>
+              <a className="ao-btn ao-btn-outline" href="/gallery">Explore the gallery</a>
             </div>
           </div>
         </div>
