@@ -1,2 +1,3 @@
 - [Homepage showcase scale](homepage-showcase-scale.md) — On this music site, “showcase” means a full-bleed, hero-scale masthead, distinct from a body row.
 - [Homepage visual direction](homepage-visual-direction.md) — New sections should share the hero’s crisp finish without copying its design.
+- [Internal LP naming conventions](internal-naming-conventions.md) — Keep LP-01/LP-XX codes strictly internal (code, DB, portal metadata); never put them on public pages or in publishable social/email copy.
