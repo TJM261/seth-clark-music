@@ -134,7 +134,7 @@ export default function Contact() {
               <Mail className="w-5 h-5 text-[#edbf8b] shrink-0" aria-hidden="true" />
               <div>
                 <span className="ct-hero-card-label">Direct Inbox</span>
-                <p className="ct-hero-card-value">Delivered directly via Google Workspace</p>
+                <p className="ct-hero-card-value">Messages go straight to Seth Peter Clark</p>
               </div>
             </div>
             <div className="ct-hero-card-divider" aria-hidden="true" />

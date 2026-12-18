@@ -41,7 +41,7 @@ router.post("/contact", async (req, res): Promise<void> => {
     );
     res.status(503).json({
       error:
-        "Email delivery is not configured yet. Add SMTP_USER and SMTP_PASS (your Google Workspace email and App Password) in Replit Secrets.",
+        "The contact form is temporarily unavailable while email delivery is being set up. Please try again soon.",
     });
     return;
   }
@@ -108,7 +108,7 @@ router.post("/contact", async (req, res): Promise<void> => {
     req.log.error({ err }, "Failed to send contact email via Google Workspace SMTP");
     res.status(500).json({
       error:
-        "We could not deliver your message right now. Please verify the Google Workspace SMTP credentials or try again shortly.",
+        "We could not deliver your message right now. Please try again shortly.",
     });
   }
 });
