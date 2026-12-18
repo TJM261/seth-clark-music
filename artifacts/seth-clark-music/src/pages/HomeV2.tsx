@@ -1,10 +1,10 @@
 import { Link } from 'wouter';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import AlternateShowcase from '@/components/AlternateShowcase';
+import SignalBand from '@/components/SignalBand';
+import AboutSethFeature from '@/components/AboutSethFeature';
 import '../styles/resources.css';
 import '../styles/home-v2.css';
-
-const PORTRAIT_URL =
-  'https://sethpeterclarkmusic.com/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg';
 
 const FEATURED_ALBUMS = [
   {
@@ -107,116 +107,13 @@ const GALLERY_PREVIEW = [
   },
 ];
 
-const DISCIPLINES = [
-  'Fingerstyle guitar',
-  'Solo keyboard',
-  'Sound synthesis',
-  'Percussion orchestra',
-  'Experimental music',
-];
-
 export default function HomeV2() {
-  const mediaBase = `${import.meta.env.BASE_URL}media/`;
-
   return (
     <div className="hv2-page">
-      {/* HERO */}
-      <section className="hv2-hero" aria-labelledby="hv2-hero-title">
-        <div className="hv2-shell hv2-hero-grid">
-          <div>
-            <span className="hv2-kicker">
-              <Sparkles size={13} aria-hidden="true" />
-              Welcome. I’m Seth Peter Clark.
-            </span>
-            <h1 id="hv2-hero-title">
-              Two paths.
-              <em>One musical life.</em>
-            </h1>
-            <p className="hv2-hero-lead">
-              Acoustic fingerstyle storytelling meets electronic composition,
-              percussion orchestras, Mutation Synthesis, direct digital
-              synthesis, and science-fiction sound worlds.
-            </p>
-            <div className="hv2-actions">
-              <Link href="/albums" className="res-btn">
-                Explore the albums
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link href="/about-me" className="res-btn res-btn--ghost">
-                Read my story
-              </Link>
-              <Link href="/start-here" className="res-btn res-btn--ghost">
-                Start Here Guide
-              </Link>
-            </div>
-          </div>
-
-          <figure className="hv2-hero-visual">
-            <img
-              src={`${mediaBase}event-horizon.jpeg`}
-              alt="Event Horizon artwork by Seth Peter Clark"
-              fetchPriority="high"
-            />
-            <figcaption className="hv2-hero-caption">
-              <span>Wood &amp; Steel · Wave &amp; Wire</span>
-              <span>4 Collections</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* ABOUT SETH & THE WORK */}
-      <section className="hv2-section" aria-labelledby="hv2-about-title">
-        <div className="hv2-shell hv2-about-grid">
-          <figure className="hv2-portrait-card">
-            <img
-              src={PORTRAIT_URL}
-              alt="Portrait of Seth Peter Clark"
-              loading="lazy"
-            />
-            <figcaption>
-              <span>Composer · Guitarist · Sound Explorer</span>
-            </figcaption>
-          </figure>
-
-          <div className="hv2-about-copy">
-            <span className="hv2-section-kicker">About Seth &amp; The Work</span>
-            <h2 id="hv2-about-title">
-              A life in two frequencies—music built between the familiar and the
-              impossible.
-            </h2>
-            <p className="hv2-about-lead">
-              It began with classical guitar lessons and a Beatles obsession at
-              twelve, in upstate New York. It didn’t stay in one place.
-            </p>
-            <p>
-              Jazz ensemble, marching percussion, and concert band widened the
-              map. My musical life has always followed two distinct but deeply
-              entangled paths: one rooted in the intimate architecture of solo
-              fingerstyle guitar—melody, harmony, rhythm, and counterpoint
-              carried by a single pair of hands.
-            </p>
-            <p>
-              The other moves outward into electronic systems, synthetic
-              timbres, detuned percussion, algorithmic structures, and imagined
-              worlds. Together, these practices form one evolving body of work.
-            </p>
-
-            <div className="hv2-pills" aria-label="Musical disciplines">
-              {DISCIPLINES.map((item) => (
-                <span key={item} className="hv2-pill">
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            <Link href="/about-me" className="res-btn res-btn--dark">
-              Read Seth’s full journey
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* V1 SHOWCASE + SIGNAL BAND + ABOUT SETH */}
+      <AlternateShowcase />
+      <SignalBand />
+      <AboutSethFeature />
 
       {/* FEATURED ALBUMS */}
       <section
@@ -245,7 +142,6 @@ export default function HomeV2() {
                   <img
                     src={album.image}
                     alt={`${album.title} album artwork`}
-                    loading="lazy"
                   />
                 </Link>
                 <div className="hv2-album-body">
