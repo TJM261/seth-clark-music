@@ -132,15 +132,15 @@ const STATUSES: ResourceStatus[] = [
 function statusClass(status: string): string {
   switch (status) {
     case 'Approved':
-      return 'ad-status approved';
+      return 'portal-status approved';
     case 'Scheduled':
-      return 'ad-status scheduled';
+      return 'portal-status scheduled';
     case 'Needs Revision':
-      return 'ad-status revision';
+      return 'portal-status revision';
     case 'Ready for Review':
-      return 'ad-status review';
+      return 'portal-status review';
     default:
-      return 'ad-status draft';
+      return 'portal-status draft';
   }
 }
 
@@ -507,9 +507,9 @@ export default function AdminResources() {
   if (loading || !user) {
     return (
       <div id="scm-admin-root">
-        <section className="ad-loading-section">
-          <div className="ad-loading-card">
-            <span className="ad-kicker ad-kicker--dark">Private Portal</span>
+        <section className="portal-loading-section">
+          <div className="portal-loading-card">
+            <span className="portal-kicker portal-kicker--dark">Private Portal</span>
             <h1>Verifying session…</h1>
             <p>Loading your Seth Peter Clark Music marketing workspace.</p>
           </div>
@@ -520,20 +520,20 @@ export default function AdminResources() {
 
   return (
     <div id="scm-admin-root">
-      <div className="ad-topbar">
-        <div className="ad-topbar-inner">
+      <div className="portal-topbar">
+        <div className="portal-topbar-inner">
           <div>
-            <span className="ad-kicker">Private Marketing Portal</span>
+            <span className="portal-kicker">Private Marketing Portal</span>
             <h1>Seth Peter Clark · Resources &amp; Review Hub</h1>
           </div>
-          <div className="ad-topbar-actions">
-            <div className="ad-user-pill">
+          <div className="portal-topbar-actions">
+            <div className="portal-user-pill">
               <strong>{user.name}</strong>
               <span>{user.email}</span>
             </div>
             <button
               type="button"
-              className="ad-btn ad-btn--gold"
+              className="portal-btn portal-btn--gold"
               onClick={() => openNewModal()}
             >
               <Plus size={17} />
@@ -541,7 +541,7 @@ export default function AdminResources() {
             </button>
             <button
               type="button"
-              className="ad-outline-btn"
+              className="portal-outline-btn"
               onClick={() => {
                 setPwError(null);
                 setPwOpen(true);
@@ -552,7 +552,7 @@ export default function AdminResources() {
             </button>
             <button
               type="button"
-              className="ad-outline-btn"
+              className="portal-outline-btn"
               onClick={handleSignOut}
             >
               <LogOut size={16} />
@@ -563,23 +563,23 @@ export default function AdminResources() {
       </div>
 
       {feedbackBanner && (
-        <div className="ad-toast" role="status">
+        <div className="portal-toast" role="status">
           <CheckCircle2 size={17} />
           <span>{feedbackBanner}</span>
         </div>
       )}
 
-      <div className="ad-workspace">
+      <div className="portal-workspace">
         <aside
-          className="ad-sidebar"
+          className="portal-sidebar"
           aria-label="Marketing resource categories"
         >
-          <div className="ad-sidebar-heading">Marketing Library</div>
-          <ul className="ad-sidebar-list">
+          <div className="portal-sidebar-heading">Marketing Library</div>
+          <ul className="portal-sidebar-list">
             <li>
               <button
                 type="button"
-                className={`ad-sidebar-btn ${
+                className={`portal-sidebar-btn ${
                   activeTab === 'marketing-plan-2027' ? 'active' : ''
                 }`}
                 aria-current={
@@ -590,11 +590,11 @@ export default function AdminResources() {
                   setSearchQuery('');
                 }}
               >
-                <span className="ad-sidebar-btn-left">
+                <span className="portal-sidebar-btn-left">
                   <Calendar size={17} />
                   <span>2027 Marketing Plan</span>
                 </span>
-                <span className="ad-sidebar-count">12 mo</span>
+                <span className="portal-sidebar-count">12 mo</span>
               </button>
             </li>
 
@@ -605,7 +605,7 @@ export default function AdminResources() {
                 <li key={cat.id}>
                   <button
                     type="button"
-                    className={`ad-sidebar-btn ${isActive ? 'active' : ''}`}
+                    className={`portal-sidebar-btn ${isActive ? 'active' : ''}`}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => {
                       setActiveTab(cat.id);
@@ -613,11 +613,11 @@ export default function AdminResources() {
                       setSearchQuery('');
                     }}
                   >
-                    <span className="ad-sidebar-btn-left">
+                    <span className="portal-sidebar-btn-left">
                       <Icon size={17} />
                       <span>{cat.label}</span>
                     </span>
-                    <span className="ad-sidebar-count">
+                    <span className="portal-sidebar-count">
                       {countsByCategory[cat.id]}
                     </span>
                   </button>
@@ -625,10 +625,10 @@ export default function AdminResources() {
               );
             })}
 
-            <li className="ad-sidebar-divider">
+            <li className="portal-sidebar-divider">
               <button
                 type="button"
-                className={`ad-sidebar-btn ${
+                className={`portal-sidebar-btn ${
                   activeTab === 'landing-pages' ? 'active' : ''
                 }`}
                 aria-current={
@@ -639,18 +639,18 @@ export default function AdminResources() {
                   setSearchQuery('');
                 }}
               >
-                <span className="ad-sidebar-btn-left">
+                <span className="portal-sidebar-btn-left">
                   <LayoutTemplate size={17} />
                   <span>Landing pages</span>
                 </span>
-                <span className="ad-sidebar-count">
+                <span className="portal-sidebar-count">
                   {PROPOSED_LANDING_PAGES_2027.length}
                 </span>
               </button>
             </li>
           </ul>
 
-          <div className="ad-sidebar-note">
+          <div className="portal-sidebar-note">
             <strong>Private &amp; Unlisted</strong>
             <p>
               Everything posted here stays behind login for Seth &amp; Jared —
@@ -659,10 +659,10 @@ export default function AdminResources() {
           </div>
         </aside>
 
-        <div className="ad-panel">
+        <div className="portal-panel">
           {activeTab === 'marketing-plan-2027' ? (
             <>
-              <div className="ad-panel-head">
+              <div className="portal-panel-head">
                 <div>
                   <h2>2027 Seth Peter Clark Marketing Plan Overview</h2>
                   <p>
@@ -677,28 +677,28 @@ export default function AdminResources() {
                   href={MARKETING_PLAN_2027_SHEET_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ad-btn"
+                  className="portal-btn"
                 >
                   Open Master 2027 Sheet
                   <ExternalLink size={15} />
                 </a>
               </div>
 
-              <div className="ad-cards-list" style={{ marginTop: 20 }}>
+              <div className="portal-cards-list" style={{ marginTop: 20 }}>
                 {/* Guardrails */}
-                <article className="ad-item-card">
-                  <div className="ad-item-top">
-                    <div className="ad-item-meta">
-                      <span className="ad-status approved">Operating Rules</span>
-                      <span className="ad-date-chip">
+                <article className="portal-item-card">
+                  <div className="portal-item-top">
+                    <div className="portal-item-meta">
+                      <span className="portal-status approved">Operating Rules</span>
+                      <span className="portal-date-chip">
                         104 Social · 12 Newsletters · 92 Short Emails · 7 Welcome
                       </span>
                     </div>
                   </div>
                   <h3>Core 2027 Guardrails, Channel Rhythm &amp; Naming Rules</h3>
-                  <div className="ad-plan-placeholder-grid">
+                  <div className="portal-plan-placeholder-grid">
                     {MARKETING_GUARDRAILS_2027.map((g) => (
-                      <div key={g.title} className="ad-plan-card">
+                      <div key={g.title} className="portal-plan-card">
                         <strong>{g.title}</strong>
                         <p>{g.detail}</p>
                       </div>
@@ -707,32 +707,32 @@ export default function AdminResources() {
                 </article>
 
                 {/* 12-Month Roadmap */}
-                <article className="ad-item-card">
-                  <div className="ad-item-top">
-                    <div className="ad-item-meta">
-                      <span className="ad-status scheduled">
+                <article className="portal-item-card">
+                  <div className="portal-item-top">
+                    <div className="portal-item-meta">
+                      <span className="portal-status scheduled">
                         12-Month Calendar
                       </span>
-                      <span className="ad-date-chip">
+                      <span className="portal-date-chip">
                         Jan–Dec 2027 · Oldest to Newest
                       </span>
                     </div>
                   </div>
                   <h3>Monthly Campaign Roadmap</h3>
-                  <div className="ad-roadmap-list">
+                  <div className="portal-roadmap-list">
                     {MARKETING_MONTHS_2027.map((m) => (
-                      <div key={m.month} className="ad-roadmap-row">
-                        <div className="ad-roadmap-head">
+                      <div key={m.month} className="portal-roadmap-row">
+                        <div className="portal-roadmap-head">
                           <strong>
                             {m.month} — {m.campaign}
                           </strong>
-                          <span className="ad-date-chip">
+                          <span className="portal-date-chip">
                             Lead: {m.leadWork} · {m.socialThemes} social ·{' '}
                             {m.emailSlots} emails
                           </span>
                         </div>
-                        <p className="ad-roadmap-obj">{m.objective}</p>
-                        <div className="ad-roadmap-meta">
+                        <p className="portal-roadmap-obj">{m.objective}</p>
+                        <div className="portal-roadmap-meta">
                           <span>Newsletter: {m.newsletterDate}</span>
                           {m.calendarHooks && (
                             <span>Hooks: {m.calendarHooks}</span>
@@ -747,27 +747,27 @@ export default function AdminResources() {
                 </article>
 
                 {/* 2027 Events */}
-                <article className="ad-item-card">
-                  <div className="ad-item-top">
-                    <div className="ad-item-meta">
-                      <span className="ad-status review">
+                <article className="portal-item-card">
+                  <div className="portal-item-top">
+                    <div className="portal-item-meta">
+                      <span className="portal-status review">
                         Calendar Hooks &amp; Events
                       </span>
-                      <span className="ad-date-chip">
+                      <span className="portal-date-chip">
                         {MARKETING_EVENTS_2027.length} tracked dates
                       </span>
                     </div>
                   </div>
                   <h3>2027 Key Dates, Anniversaries &amp; Regional Listings</h3>
-                  <div className="ad-roadmap-list">
+                  <div className="portal-roadmap-list">
                     {MARKETING_EVENTS_2027.map((ev, idx) => (
                       <div
                         key={`${ev.startDate}-${ev.name}-${idx}`}
-                        className="ad-roadmap-row"
+                        className="portal-roadmap-row"
                       >
-                        <div className="ad-roadmap-head">
+                        <div className="portal-roadmap-head">
                           <strong>{ev.name}</strong>
-                          <span className="ad-date-chip">
+                          <span className="portal-date-chip">
                             {ev.startDate}
                             {ev.endDate && ev.endDate !== ev.startDate
                               ? ` → ${ev.endDate}`
@@ -775,8 +775,8 @@ export default function AdminResources() {
                             · {ev.type}
                           </span>
                         </div>
-                        <p className="ad-roadmap-obj">{ev.angle}</p>
-                        <div className="ad-roadmap-meta">
+                        <p className="portal-roadmap-obj">{ev.angle}</p>
+                        <div className="portal-roadmap-meta">
                           <span>Scope: {ev.location}</span>
                           <span>Audience: {ev.audience}</span>
                           {ev.calendarUse && (
@@ -787,7 +787,7 @@ export default function AdminResources() {
                               href={ev.sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="ad-inline-link"
+                              className="portal-inline-link"
                             >
                               Source ↗
                             </a>
@@ -801,7 +801,7 @@ export default function AdminResources() {
             </>
           ) : activeTab === 'landing-pages' ? (
             <>
-              <div className="ad-panel-head">
+              <div className="portal-panel-head">
                 <div>
                   <h2>Proposed 2027 Landing Pages &amp; Offers</h2>
                   <p>
@@ -815,35 +815,35 @@ export default function AdminResources() {
                   href={MARKETING_PLAN_2027_SHEET_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ad-btn"
+                  className="portal-btn"
                 >
                   Open Master Sheet
                   <ExternalLink size={15} />
                 </a>
               </div>
 
-              <div className="ad-cards-list" style={{ marginTop: 20 }}>
+              <div className="portal-cards-list" style={{ marginTop: 20 }}>
                 {PROPOSED_LANDING_PAGES_2027.map((lp) => (
-                  <article key={lp.id} className="ad-item-card">
-                    <div className="ad-item-top">
-                      <div className="ad-item-meta">
-                        <span className="ad-status draft">
+                  <article key={lp.id} className="portal-item-card">
+                    <div className="portal-item-top">
+                      <div className="portal-item-meta">
+                        <span className="portal-status draft">
                           Internal Code: {lp.id}
                         </span>
-                        <span className="ad-status review">
+                        <span className="portal-status review">
                           {lp.availability}
                         </span>
-                        <span className="ad-date-chip">
+                        <span className="portal-date-chip">
                           Windows: {lp.campaignWindows}
                         </span>
                       </div>
                     </div>
                     <h3>{lp.title}</h3>
-                    <div className="ad-item-subtitle">
+                    <div className="portal-item-subtitle">
                       Audience: {lp.audience} · Proposed Headline: “
                       {lp.headline}”
                     </div>
-                    <div className="ad-item-body">
+                    <div className="portal-item-body">
                       {`Deliverable: ${lp.deliverable}\nPurpose: ${lp.purpose}\nPage Content: ${lp.pageContent}\nCTA Button: ${lp.cta}\nProposed URL: ${lp.proposedUrl}\nProposed Thank-You: ${lp.thankYouUrl}`}
                     </div>
                   </article>
@@ -852,14 +852,14 @@ export default function AdminResources() {
             </>
           ) : (
             <>
-              <div className="ad-panel-head">
+              <div className="portal-panel-head">
                 <div>
                   <h2>{activeCategoryMeta.label}</h2>
                   <p>{activeCategoryMeta.description}</p>
                 </div>
                 <button
                   type="button"
-                  className="ad-btn"
+                  className="portal-btn"
                   onClick={() => openNewModal(activeCategory)}
                 >
                   <Plus size={16} />
@@ -867,9 +867,9 @@ export default function AdminResources() {
                 </button>
               </div>
 
-              <div className="ad-toolbar">
-                <div className="ad-toolbar-row">
-                  <label className="ad-search-wrap">
+              <div className="portal-toolbar">
+                <div className="portal-toolbar-row">
+                  <label className="portal-search-wrap">
                     <Search size={16} aria-hidden="true" />
                     <input
                       type="search"
@@ -879,7 +879,7 @@ export default function AdminResources() {
                     />
                   </label>
 
-                  <label className="ad-sort-wrap">
+                  <label className="portal-sort-wrap">
                     <ArrowUpDown size={15} aria-hidden="true" />
                     <select
                       aria-label="Sort items"
@@ -895,15 +895,15 @@ export default function AdminResources() {
                   </label>
                 </div>
 
-                <div className="ad-toolbar-bottom">
-                  <div className="ad-status-tabs" role="tablist">
+                <div className="portal-toolbar-bottom">
+                  <div className="portal-status-tabs" role="tablist">
                     {['All', ...STATUSES].map((st) => (
                       <button
                         key={st}
                         type="button"
                         role="tab"
                         aria-selected={statusFilter === st}
-                        className={`ad-filter-pill ${
+                        className={`portal-filter-pill ${
                           statusFilter === st ? 'active' : ''
                         }`}
                         onClick={() => setStatusFilter(st)}
@@ -912,16 +912,16 @@ export default function AdminResources() {
                       </button>
                     ))}
                   </div>
-                  <span className="ad-showing-count">
+                  <span className="portal-showing-count">
                     Showing {visibleItems.length} of{' '}
                     {countsByCategory[activeCategory]}
                   </span>
                 </div>
               </div>
 
-              <div className="ad-cards-list">
+              <div className="portal-cards-list">
                 {visibleItems.length === 0 ? (
-                  <div className="ad-empty">
+                  <div className="portal-empty">
                     <h3>No items match this view</h3>
                     <p>
                       Try clearing your search or status filter, or create a new
@@ -929,7 +929,7 @@ export default function AdminResources() {
                     </p>
                     <button
                       type="button"
-                      className="ad-btn"
+                      className="portal-btn"
                       onClick={() => openNewModal(activeCategory)}
                     >
                       <Plus size={16} />
@@ -938,27 +938,27 @@ export default function AdminResources() {
                   </div>
                 ) : (
                   visibleItems.map((item) => (
-                    <article key={item.id} className="ad-item-card">
-                      <div className="ad-item-top">
-                        <div className="ad-item-meta">
+                    <article key={item.id} className="portal-item-card">
+                      <div className="portal-item-top">
+                        <div className="portal-item-meta">
                           <span className={statusClass(item.status)}>
                             {item.status}
                           </span>
                           {item.scheduledDate && (
-                            <span className="ad-date-chip">
+                            <span className="portal-date-chip">
                               <Calendar size={14} />
                               Target: {item.scheduledDate}
                             </span>
                           )}
-                          <span className="ad-author-chip">
+                          <span className="portal-author-chip">
                             Posted by {item.authorName}
                           </span>
                         </div>
 
-                        <div className="ad-item-actions">
+                        <div className="portal-item-actions">
                           <button
                             type="button"
-                            className="ad-icon-btn"
+                            className="portal-icon-btn"
                             title="Copy text"
                             onClick={() => void handleCopyText(item)}
                           >
@@ -976,7 +976,7 @@ export default function AdminResources() {
                           </button>
                           <button
                             type="button"
-                            className="ad-icon-btn"
+                            className="portal-icon-btn"
                             title="Edit item"
                             onClick={() => openEditModal(item)}
                           >
@@ -985,7 +985,7 @@ export default function AdminResources() {
                           </button>
                           <button
                             type="button"
-                            className="ad-icon-btn danger"
+                            className="portal-icon-btn danger"
                             title="Delete item"
                             disabled={busyId === item.id}
                             onClick={() => void handleDelete(item)}
@@ -997,20 +997,20 @@ export default function AdminResources() {
 
                       <h3>{item.title}</h3>
                       {item.subtitle && (
-                        <div className="ad-item-subtitle">{item.subtitle}</div>
+                        <div className="portal-item-subtitle">{item.subtitle}</div>
                       )}
 
                       {item.body && (
-                        <div className="ad-item-body">{item.body}</div>
+                        <div className="portal-item-body">{item.body}</div>
                       )}
 
                       {item.linkUrl && (
-                        <div className="ad-item-link-row">
+                        <div className="portal-item-link-row">
                           <a
                             href={item.linkUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="ad-resource-link"
+                            className="portal-resource-link"
                           >
                             <ExternalLink size={15} />
                             {item.linkLabel || item.linkUrl}
@@ -1018,24 +1018,24 @@ export default function AdminResources() {
                         </div>
                       )}
 
-                      <div className="ad-review-bar">
-                        <div className="ad-review-notes">
+                      <div className="portal-review-bar">
+                        <div className="portal-review-notes">
                           <MessageSquare size={15} />
                           <div>
                             <strong>Review Notes:</strong>{' '}
                             {item.reviewNotes ? (
                               <span>{item.reviewNotes}</span>
                             ) : (
-                              <span className="ad-muted">No notes yet.</span>
+                              <span className="portal-muted">No notes yet.</span>
                             )}
                           </div>
                         </div>
 
-                        <div className="ad-quick-review">
+                        <div className="portal-quick-review">
                           {item.status !== 'Approved' && (
                             <button
                               type="button"
-                              className="ad-quick-btn approve"
+                              className="portal-quick-btn approve"
                               disabled={busyId === item.id}
                               onClick={() =>
                                 void handleQuickUpdate(
@@ -1052,7 +1052,7 @@ export default function AdminResources() {
                           {item.status !== 'Needs Revision' && (
                             <button
                               type="button"
-                              className="ad-quick-btn"
+                              className="portal-quick-btn"
                               disabled={busyId === item.id}
                               onClick={() =>
                                 void handleQuickUpdate(
@@ -1067,7 +1067,7 @@ export default function AdminResources() {
                           )}
                           <button
                             type="button"
-                            className="ad-quick-btn"
+                            className="portal-quick-btn"
                             onClick={() => {
                               setNoteEditId(
                                 noteEditId === item.id ? null : item.id,
@@ -1083,7 +1083,7 @@ export default function AdminResources() {
                       </div>
 
                       {noteEditId === item.id && (
-                        <div className="ad-note-editor">
+                        <div className="portal-note-editor">
                           <textarea
                             rows={2}
                             value={noteDraft}
@@ -1092,7 +1092,7 @@ export default function AdminResources() {
                           />
                           <button
                             type="button"
-                            className="ad-btn"
+                            className="portal-btn"
                             disabled={busyId === item.id}
                             onClick={() =>
                               void handleQuickUpdate(
@@ -1118,7 +1118,7 @@ export default function AdminResources() {
       {/* Add / Edit Item Modal */}
       {editorOpen && (
         <div
-          className="ad-modal-backdrop"
+          className="portal-modal-backdrop"
           role="dialog"
           aria-modal="true"
           aria-label={draft.id ? 'Edit portal item' : 'Add portal item'}
@@ -1126,12 +1126,12 @@ export default function AdminResources() {
             if (e.target === e.currentTarget) setEditorOpen(false);
           }}
         >
-          <div className="ad-modal">
-            <div className="ad-modal-head">
+          <div className="portal-modal">
+            <div className="portal-modal-head">
               <h2>{draft.id ? 'Edit Portal Item' : 'Add New Portal Item'}</h2>
               <button
                 type="button"
-                className="ad-icon-btn"
+                className="portal-icon-btn"
                 aria-label="Close"
                 onClick={() => setEditorOpen(false)}
               >
@@ -1139,9 +1139,9 @@ export default function AdminResources() {
               </button>
             </div>
 
-            <form className="ad-modal-form" onSubmit={handleSaveDraft}>
-              <div className="ad-form-grid">
-                <label className="ad-field">
+            <form className="portal-modal-form" onSubmit={handleSaveDraft}>
+              <div className="portal-form-grid">
+                <label className="portal-field">
                   <span>Section / Category *</span>
                   <select
                     value={draft.category}
@@ -1160,7 +1160,7 @@ export default function AdminResources() {
                   </select>
                 </label>
 
-                <label className="ad-field">
+                <label className="portal-field">
                   <span>Status</span>
                   <select
                     value={draft.status}
@@ -1180,7 +1180,7 @@ export default function AdminResources() {
                 </label>
               </div>
 
-              <label className="ad-field">
+              <label className="portal-field">
                 <span>Title *</span>
                 <input
                   type="text"
@@ -1193,8 +1193,8 @@ export default function AdminResources() {
                 />
               </label>
 
-              <div className="ad-form-grid">
-                <label className="ad-field">
+              <div className="portal-form-grid">
+                <label className="portal-field">
                   <span>Subtitle / Platform / Subject</span>
                   <input
                     type="text"
@@ -1209,7 +1209,7 @@ export default function AdminResources() {
                   />
                 </label>
 
-                <label className="ad-field">
+                <label className="portal-field">
                   <span>Target / Scheduled Date</span>
                   <input
                     type="text"
@@ -1222,7 +1222,7 @@ export default function AdminResources() {
                 </label>
               </div>
 
-              <label className="ad-field">
+              <label className="portal-field">
                 <span>Post Copy / Notes / Body</span>
                 <textarea
                   rows={8}
@@ -1234,8 +1234,8 @@ export default function AdminResources() {
                 />
               </label>
 
-              <div className="ad-form-grid">
-                <label className="ad-field">
+              <div className="portal-form-grid">
+                <label className="portal-field">
                   <span>External Link URL (optional)</span>
                   <input
                     type="text"
@@ -1248,7 +1248,7 @@ export default function AdminResources() {
                   />
                 </label>
 
-                <label className="ad-field">
+                <label className="portal-field">
                   <span>Link Button Label (optional)</span>
                   <input
                     type="text"
@@ -1261,7 +1261,7 @@ export default function AdminResources() {
                 </label>
               </div>
 
-              <label className="ad-field">
+              <label className="portal-field">
                 <span>Review Notes (optional)</span>
                 <textarea
                   rows={2}
@@ -1274,22 +1274,22 @@ export default function AdminResources() {
               </label>
 
               {editorError && (
-                <div className="ad-error" role="alert">
+                <div className="portal-error" role="alert">
                   {editorError}
                 </div>
               )}
 
-              <div className="ad-modal-actions">
+              <div className="portal-modal-actions">
                 <button
                   type="button"
-                  className="ad-outline-btn ad-outline-btn--light"
+                  className="portal-outline-btn portal-outline-btn--light"
                   onClick={() => setEditorOpen(false)}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="ad-btn"
+                  className="portal-btn"
                   disabled={editorSaving}
                 >
                   {editorSaving
@@ -1307,7 +1307,7 @@ export default function AdminResources() {
       {/* Change Password Modal */}
       {pwOpen && (
         <div
-          className="ad-modal-backdrop"
+          className="portal-modal-backdrop"
           role="dialog"
           aria-modal="true"
           aria-label="Change password"
@@ -1315,12 +1315,12 @@ export default function AdminResources() {
             if (e.target === e.currentTarget) setPwOpen(false);
           }}
         >
-          <div className="ad-modal ad-modal--sm">
-            <div className="ad-modal-head">
+          <div className="portal-modal portal-modal--sm">
+            <div className="portal-modal-head">
               <h2>Change Password</h2>
               <button
                 type="button"
-                className="ad-icon-btn"
+                className="portal-icon-btn"
                 aria-label="Close"
                 onClick={() => setPwOpen(false)}
               >
@@ -1328,8 +1328,8 @@ export default function AdminResources() {
               </button>
             </div>
 
-            <form className="ad-modal-form" onSubmit={handleChangePassword}>
-              <label className="ad-field">
+            <form className="portal-modal-form" onSubmit={handleChangePassword}>
+              <label className="portal-field">
                 <span>Current Password</span>
                 <input
                   type="password"
@@ -1340,7 +1340,7 @@ export default function AdminResources() {
                 />
               </label>
 
-              <label className="ad-field">
+              <label className="portal-field">
                 <span>New Password (8+ characters)</span>
                 <input
                   type="password"
@@ -1352,7 +1352,7 @@ export default function AdminResources() {
                 />
               </label>
 
-              <label className="ad-field">
+              <label className="portal-field">
                 <span>Confirm New Password</span>
                 <input
                   type="password"
@@ -1365,20 +1365,20 @@ export default function AdminResources() {
               </label>
 
               {pwError && (
-                <div className="ad-error" role="alert">
+                <div className="portal-error" role="alert">
                   {pwError}
                 </div>
               )}
 
-              <div className="ad-modal-actions">
+              <div className="portal-modal-actions">
                 <button
                   type="button"
-                  className="ad-outline-btn ad-outline-btn--light"
+                  className="portal-outline-btn portal-outline-btn--light"
                   onClick={() => setPwOpen(false)}
                 >
                   Cancel
                 </button>
-                <button type="submit" className="ad-btn" disabled={pwSaving}>
+                <button type="submit" className="portal-btn" disabled={pwSaving}>
                   {pwSaving ? 'Updating…' : 'Update Password'}
                 </button>
               </div>

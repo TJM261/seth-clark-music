@@ -60,10 +60,10 @@ export default function AdminLogin() {
 
   return (
     <div id="scm-admin-root">
-      <section className="ad-login-section">
-        <div className="ad-login-shell">
-          <div className="ad-login-intro">
-            <span className="ad-kicker">Private Team Portal</span>
+      <section className="portal-login-section">
+        <div className="portal-login-shell">
+          <div className="portal-login-intro">
+            <span className="portal-kicker">Private Team Portal</span>
             <h1>
               Seth Peter Clark <em>Admin Login</em>
             </h1>
@@ -72,7 +72,7 @@ export default function AdminLogin() {
               media posts, email blasts, newsletters, and internal documents for
               review.
             </p>
-            <div className="ad-login-notice">
+            <div className="portal-login-notice">
               <ShieldCheck size={18} />
               <span>
                 Restricted internal area. Content inside this portal is private
@@ -81,9 +81,9 @@ export default function AdminLogin() {
             </div>
           </div>
 
-          <form className="ad-login-card" onSubmit={handleSubmit}>
-            <div className="ad-login-card-head">
-              <span className="ad-lock-badge">
+          <form className="portal-login-card" onSubmit={handleSubmit}>
+            <div className="portal-login-card-head">
+              <span className="portal-lock-badge">
                 <Lock size={18} />
               </span>
               <div>
@@ -93,10 +93,10 @@ export default function AdminLogin() {
             </div>
 
             {checkingSession ? (
-              <p className="ad-muted">Checking active session…</p>
+              <p className="portal-muted">Checking active session…</p>
             ) : (
               <>
-                <label className="ad-field">
+                <label className="portal-field">
                   <span>Email Address</span>
                   <input
                     type="email"
@@ -108,9 +108,9 @@ export default function AdminLogin() {
                   />
                 </label>
 
-                <label className="ad-field">
+                <label className="portal-field">
                   <span>Password</span>
-                  <div className="ad-password-wrap">
+                  <div className="portal-password-wrap">
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
@@ -121,7 +121,7 @@ export default function AdminLogin() {
                     />
                     <button
                       type="button"
-                      className="ad-password-toggle"
+                      className="portal-password-toggle"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       onClick={() => setShowPassword((v) => !v)}
                     >
@@ -131,14 +131,14 @@ export default function AdminLogin() {
                 </label>
 
                 {error && (
-                  <div className="ad-error" role="alert">
+                  <div className="portal-error" role="alert">
                     {error}
                   </div>
                 )}
 
                 <button
                   type="submit"
-                  className="ad-btn ad-btn--full"
+                  className="portal-btn portal-btn--full"
                   disabled={submitting}
                 >
                   {submitting ? 'Signing In…' : 'Sign In to Admin Portal'}
