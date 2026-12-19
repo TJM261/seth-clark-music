@@ -107,7 +107,7 @@
       rgba(18, 8, 23, 0.3) 74%,
       rgba(12, 7, 16, 0.64) 100%
     ),
-    url('https://sethpeterclarkmusic.com/images/bagallery/original/dance.jpeg')
+    url('/images/bagallery/original/dance.jpeg')
       center 42% / cover no-repeat;
 }
 .sa-hero:after {

@@ -20,7 +20,7 @@
   z-index: -1;
   pointer-events: none;
   inset: -4%;
-  background: url('https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg') center / cover no-repeat;
+  background: url('/images/bagallery/original/event-horizon.jpeg') center / cover no-repeat;
 }
 .faf::before {
   opacity: .17;

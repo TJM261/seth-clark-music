@@ -33,7 +33,7 @@ interface MosaicConfig {
 const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
   promethean: {
     coverUrl:
-      'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
+      '/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
     cols: 4,
     rows: 6,
     totalTracks: 23,
@@ -44,7 +44,7 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
   },
   mantis: {
     coverUrl:
-      'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg',
+      '/images/seth-clark-music-album-cover-mantis.jpg',
     cols: 4,
     rows: 4,
     totalTracks: 15,
@@ -65,7 +65,7 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
   },
   guitar: {
     coverUrl:
-      'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
+      '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
     cols: 4,
     rows: 4,
     totalTracks: 14,
@@ -329,7 +329,6 @@ function prepareSource(source: string) {
 
   const html = source
     .replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, '')
-    .replace(/(["'(])\/images\//g, '$1https://sethpeterclarkmusic.com/images/')
     .replace(/href="https:\/\/sethclarkmusic\.com\/albums\/electronica-for-mammals"/g, 'href="/albums/electronica-for-mammals"');
 
   // Each supplied album script is scoped to its own root. Move its Escape

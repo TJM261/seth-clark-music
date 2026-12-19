@@ -47,13 +47,13 @@ export interface LandingPageConfig {
 }
 
 const ART_PROMETHEAN =
-  'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg';
+  '/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg';
 const ART_GUITAR =
-  'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg';
+  '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg';
 const ART_MANTIS =
-  'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg';
+  '/images/seth-clark-music-album-cover-mantis.jpg';
 const ART_MAMMALS =
-  'https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg';
+  '/images/bagallery/original/nirvana-2012.jpeg';
 
 export const LANDING_PAGES: LandingPageConfig[] = [
   {

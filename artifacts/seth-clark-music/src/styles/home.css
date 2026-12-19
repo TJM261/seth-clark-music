@@ -47,7 +47,7 @@
   min-height:min(850px,92vh);position:relative;display:grid;align-items:center;color:#fff;
   background:
     linear-gradient(105deg,rgba(16,8,20,.96) 0%,rgba(41,14,48,.84) 43%,rgba(18,8,23,.28) 73%,rgba(12,7,16,.65) 100%),
-    url('https://sethpeterclarkmusic.com/images/bagallery/original/before-the-storm.jpeg') center 43%/cover no-repeat;
+    url('/images/bagallery/original/before-the-storm.jpeg') center 43%/cover no-repeat;
 }
 .snh-hero:after{
   content:'';position:absolute;left:40%;right:-8%;bottom:-80px;height:220px;
@@ -188,7 +188,7 @@
 .snh-albums{position:relative;background:#15151d;color:#fff}
 .snh-albums:before{
   content:'';position:absolute;inset:0;opacity:.08;
-  background:url('https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg') center/cover no-repeat
+  background:url('/images/bagallery/original/event-horizon.jpeg') center/cover no-repeat
 }
 .snh-section-head{position:relative;display:flex;align-items:end;justify-content:space-between;gap:40px}
 .snh-section-head h2{font-size:clamp(2.9rem,6vw,6.2rem);line-height:.92;margin:13px 0 0}

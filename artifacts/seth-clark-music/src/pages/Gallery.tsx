@@ -17,7 +17,7 @@ interface ArtworkItem {
   description: string;
 }
 
-const IMAGE_BASE = 'https://sethpeterclarkmusic.com/images/bagallery/original/';
+const IMAGE_BASE = '/images/bagallery/original/';
 
 const ARTWORKS: ArtworkItem[] = [
   {

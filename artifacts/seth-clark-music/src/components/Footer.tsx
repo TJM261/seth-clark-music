@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="scm-footer-brand">
             <Link href="/" className="scm-footer-logo-link" aria-label="Seth Peter Clark Music Home">
               <img
-                src="https://sethpeterclarkmusic.com/images/logo/seth-peter-clark-music-logo-1a.png"
+                src="/images/logo/seth-peter-clark-music-logo-1a.png"
                 alt="Seth Peter Clark Music"
                 className="scm-footer-logo"
               />

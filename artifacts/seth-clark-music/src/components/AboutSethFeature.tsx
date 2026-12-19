@@ -1,6 +1,6 @@
 import '../styles/about-seth-feature.css';
 
-const portrait = 'https://sethpeterclarkmusic.com/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg';
+const portrait = '/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg';
 
 export default function AboutSethFeature() {
   return (

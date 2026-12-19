@@ -40,27 +40,27 @@ const LISTENING_PATHS = [
 
 const GALLERY_PREVIEW = [
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg',
+    src: '/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg',
     alt: 'A Brief History of Science Fiction artwork',
   },
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/diaspora.jpeg',
+    src: '/images/bagallery/original/diaspora.jpeg',
     alt: 'Diaspora artwork',
   },
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/ank.jpeg',
+    src: '/images/bagallery/original/ank.jpeg',
     alt: 'Ank artwork',
   },
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/fear.jpeg',
+    src: '/images/bagallery/original/fear.jpeg',
     alt: 'Fear artwork',
   },
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/i-will-bring-you-light.jpeg',
+    src: '/images/bagallery/original/i-will-bring-you-light.jpeg',
     alt: 'I Will Bring You Light artwork',
   },
   {
-    src: 'https://sethpeterclarkmusic.com/images/bagallery/original/1968.jpeg',
+    src: '/images/bagallery/original/1968.jpeg',
     alt: '1968 artwork',
   },
 ];

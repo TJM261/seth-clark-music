@@ -17,28 +17,28 @@ const ALBUM_MEGA_ITEMS: AlbumMegaItem[] = [
     tag: '23 electronic works',
     description: 'Solo keyboard, Electronic Percussion Orchestra, and free experimentation through Direct Digital Synthesis.',
     href: '/albums/promethean-conception',
-    thumbnail: 'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
+    thumbnail: '/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
   },
   {
     title: 'All New Good Songs for Guitar',
     tag: '14 solo compositions',
     description: 'Intimate fingerstyle guitar pieces mapping family, friendship, animals, memory, and return.',
     href: '/albums/all-new-good-songs-for-guitar',
-    thumbnail: 'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
+    thumbnail: '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
   },
   {
     title: 'Mantis',
     tag: '15 experimental works',
     description: 'A fifteen-part sound collage built around Mutation Synthesis, transformed waveforms, and trance-like focus.',
     href: '/albums/mantis',
-    thumbnail: 'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg',
+    thumbnail: '/images/seth-clark-music-album-cover-mantis.jpg',
   },
   {
     title: 'Electronica For Mammals',
     tag: 'Pre-release · 4 tracks',
     description: 'Collaborative electronic percussion orchestra and multi-timbral soundscapes with Hugo Keith and Grant Miller.',
     href: '/albums/electronica-for-mammals',
-    thumbnail: 'https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg',
+    thumbnail: '/images/bagallery/original/nirvana-2012.jpeg',
   },
 ];
 
@@ -290,12 +290,12 @@ export default function Header() {
           <Link href="/" className="scm-logo-link" aria-label="Seth Peter Clark Music Home">
             <img
               className="scm-logo-desktop"
-              src="https://sethpeterclarkmusic.com/images/logo/seth-peter-clark-music-logo-1a.png"
+              src="/images/logo/seth-peter-clark-music-logo-1a.png"
               alt="Seth Peter Clark Music"
             />
             <img
               className="scm-logo-mobile"
-              src="https://sethpeterclarkmusic.com/images/logo/seth-peter-clark-music-logo-1a-mobile-square.png"
+              src="/images/logo/seth-peter-clark-music-logo-1a-mobile-square.png"
               alt="Seth Peter Clark Music"
             />
           </Link>

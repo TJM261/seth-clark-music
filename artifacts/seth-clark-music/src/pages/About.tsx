@@ -21,7 +21,7 @@ export default function About() {
 
           <div className="sa-portrait-wrap">
             <div className="sa-portrait-frame">
-              <img className="sa-portrait" src="https://sethpeterclarkmusic.com/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg" alt="Seth Peter Clark" />
+              <img className="sa-portrait" src="/images/2026/06/17/seth-peter-clark-music-website-about-page-seth-clark-headshot.jpg" alt="Seth Peter Clark" />
             </div>
             <div className="sa-portrait-note">Composer · guitarist · electronic musician · teacher · lifelong explorer of sound</div>
           </div>
@@ -183,7 +183,7 @@ export default function About() {
       <section className="sa-section sa-quote">
         <div className="sa-shell sa-quote-grid">
           <div className="sa-quote-image">
-            <img src="https://sethpeterclarkmusic.com/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" />
+            <img src="/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" />
           </div>
           <div>
             <blockquote>“Whether through the intricate wood and steel of an acoustic guitar or the limitless possibilities of digital synthesis, I continue to run, stroll, skip, and explore.”</blockquote>

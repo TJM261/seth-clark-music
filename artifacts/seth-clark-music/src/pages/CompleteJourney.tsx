@@ -691,7 +691,7 @@ export default function CompleteJourney() {
             <article className="cj-album-card">
               <div className="cj-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
+                  src="/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
                   alt="Promethean Conception album artwork"
                 />
               </div>
@@ -712,7 +712,7 @@ export default function CompleteJourney() {
             <article className="cj-album-card">
               <div className="cj-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
+                  src="/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
                   alt="All New Good Songs for Guitar album artwork"
                 />
               </div>
@@ -732,7 +732,7 @@ export default function CompleteJourney() {
             <article className="cj-album-card">
               <div className="cj-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg"
+                  src="/images/seth-clark-music-album-cover-mantis.jpg"
                   alt="Mantis album artwork"
                 />
               </div>
@@ -752,7 +752,7 @@ export default function CompleteJourney() {
             <article className="cj-album-card">
               <div className="cj-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg"
+                  src="/images/bagallery/original/nirvana-2012.jpeg"
                   alt="Electronica For Mammals pre-release artwork"
                 />
               </div>

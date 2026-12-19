@@ -36,7 +36,7 @@ export default function AlbumsOverview() {
               <Link href="/albums/promethean-conception" className="ao-hero-tile">
                 <div className="ao-hero-tile-img">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
+                    src="/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
                     alt="Promethean Conception album cover"
                   />
                 </div>
@@ -49,7 +49,7 @@ export default function AlbumsOverview() {
               <Link href="/albums/all-new-good-songs-for-guitar" className="ao-hero-tile">
                 <div className="ao-hero-tile-img">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
+                    src="/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
                     alt="All New Good Songs for Guitar album cover"
                   />
                 </div>
@@ -62,7 +62,7 @@ export default function AlbumsOverview() {
               <Link href="/albums/mantis" className="ao-hero-tile">
                 <div className="ao-hero-tile-img">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg"
+                    src="/images/seth-clark-music-album-cover-mantis.jpg"
                     alt="Mantis album cover"
                   />
                 </div>
@@ -75,7 +75,7 @@ export default function AlbumsOverview() {
               <Link href="/albums/electronica-for-mammals" className="ao-hero-tile">
                 <div className="ao-hero-tile-img">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg"
+                    src="/images/bagallery/original/nirvana-2012.jpeg"
                     alt="Electronica For Mammals pre-release artwork"
                   />
                 </div>
@@ -147,7 +147,7 @@ export default function AlbumsOverview() {
             <article className="ao-album">
               <div className="ao-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
+                  src="/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg"
                   alt="Promethean Conception album artwork"
                 />
               </div>
@@ -179,7 +179,7 @@ export default function AlbumsOverview() {
             <article className="ao-album">
               <div className="ao-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
+                  src="/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg"
                   alt="All New Good Songs for Guitar album artwork"
                 />
               </div>
@@ -210,7 +210,7 @@ export default function AlbumsOverview() {
             <article className="ao-album">
               <div className="ao-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg"
+                  src="/images/seth-clark-music-album-cover-mantis.jpg"
                   alt="Mantis album artwork"
                 />
               </div>
@@ -242,7 +242,7 @@ export default function AlbumsOverview() {
             <article className="ao-album">
               <div className="ao-album-media">
                 <img
-                  src="https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg"
+                  src="/images/bagallery/original/nirvana-2012.jpeg"
                   alt="Electronica For Mammals pre-release artwork"
                 />
               </div>

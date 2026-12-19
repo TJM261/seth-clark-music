@@ -76,7 +76,7 @@ export default function Home() {
 
           <div className="snh-album-grid">
             <article className="snh-album snh-album-electronic snh-reveal">
-              <img src="https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg" alt="Promethean Conception album artwork" />
+              <img src="/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg" alt="Promethean Conception album artwork" />
               <div className="snh-album-content">
                 <span className="snh-album-tag">23 electronic works</span>
                 <h3 className="snh-display">Promethean Conception</h3>
@@ -86,7 +86,7 @@ export default function Home() {
             </article>
 
             <article className="snh-album snh-album-guitar snh-reveal">
-              <img src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg" alt="All New Good Songs for Guitar album artwork" />
+              <img src="/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg" alt="All New Good Songs for Guitar album artwork" />
               <div className="snh-album-content">
                 <span className="snh-album-tag">14 solo compositions</span>
                 <h3 className="snh-serif">All New Good Songs for Guitar</h3>
@@ -96,7 +96,7 @@ export default function Home() {
             </article>
 
             <article className="snh-album snh-album-mantis snh-reveal">
-              <img src="https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg" alt="Mantis album artwork" />
+              <img src="/images/seth-clark-music-album-cover-mantis.jpg" alt="Mantis album artwork" />
               <div className="snh-album-content">
                 <span className="snh-album-tag">15 experimental works</span>
                 <h3 className="snh-display">Mantis</h3>
@@ -106,7 +106,7 @@ export default function Home() {
             </article>
 
             <article className="snh-album snh-album-mammals snh-reveal">
-              <img src="https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg" alt="Electronica For Mammals pre-release placeholder artwork" />
+              <img src="/images/bagallery/original/nirvana-2012.jpeg" alt="Electronica For Mammals pre-release placeholder artwork" />
               <div className="snh-album-content">
                 <span className="snh-album-tag">Coming soon · 4 tracks available</span>
                 <h3 className="snh-display">Electronica For Mammals</h3>
@@ -179,12 +179,12 @@ export default function Home() {
           </div>
 
           <div className="snh-gallery-grid">
-            <a className="snh-gallery-item snh-g1 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg" alt="A Brief History of Science Fiction artwork" /></a>
-            <a className="snh-gallery-item snh-g2 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/diaspora.jpeg" alt="Diaspora artwork" /></a>
-            <a className="snh-gallery-item snh-g3 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/ank.jpeg" alt="Ank artwork" /></a>
-            <a className="snh-gallery-item snh-g4 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/fear.jpeg" alt="Fear artwork" /></a>
-            <a className="snh-gallery-item snh-g5 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" /></a>
-            <a className="snh-gallery-item snh-g6 snh-reveal" href="/gallery"><img src="https://sethpeterclarkmusic.com/images/bagallery/original/1968.jpeg" alt="1968 artwork" /></a>
+            <a className="snh-gallery-item snh-g1 snh-reveal" href="/gallery"><img src="/images/bagallery/original/a-brief-history-of-science-fiction-part-1.jpeg" alt="A Brief History of Science Fiction artwork" /></a>
+            <a className="snh-gallery-item snh-g2 snh-reveal" href="/gallery"><img src="/images/bagallery/original/diaspora.jpeg" alt="Diaspora artwork" /></a>
+            <a className="snh-gallery-item snh-g3 snh-reveal" href="/gallery"><img src="/images/bagallery/original/ank.jpeg" alt="Ank artwork" /></a>
+            <a className="snh-gallery-item snh-g4 snh-reveal" href="/gallery"><img src="/images/bagallery/original/fear.jpeg" alt="Fear artwork" /></a>
+            <a className="snh-gallery-item snh-g5 snh-reveal" href="/gallery"><img src="/images/bagallery/original/i-will-bring-you-light.jpeg" alt="I Will Bring You Light artwork" /></a>
+            <a className="snh-gallery-item snh-g6 snh-reveal" href="/gallery"><img src="/images/bagallery/original/1968.jpeg" alt="1968 artwork" /></a>
           </div>
           <div className="snh-gallery-action snh-reveal">
             <a className="snh-btn snh-btn-outline" href="/gallery">Explore the full gallery →</a>
