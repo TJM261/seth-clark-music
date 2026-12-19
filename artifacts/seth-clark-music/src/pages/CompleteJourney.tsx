@@ -2,6 +2,8 @@ import { Link } from 'wouter';
 import '../styles/complete-journey.css';
 
 export default function CompleteJourney() {
+  const base = import.meta.env.BASE_URL;
+
   return (
     <div id="spc-complete-journey">
       {/* REDESIGNED SHOWCASE HERO */}
@@ -39,7 +41,7 @@ export default function CompleteJourney() {
               <figure className="cj-stage-card">
                 <div className="cj-stage-img-wrap">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/bagallery/original/before-the-storm.jpeg"
+                    src={`${base}images/journey/before-the-storm.jpeg`}
                     alt="Before the Storm artwork"
                   />
                 </div>
@@ -53,7 +55,7 @@ export default function CompleteJourney() {
               <figure className="cj-stage-card">
                 <div className="cj-stage-img-wrap">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/bagallery/original/casteneda-s-bridge.jpeg"
+                    src={`${base}images/journey/casteneda-s-bridge.jpeg`}
                     alt="Casteneda's Bridge artwork"
                   />
                 </div>
@@ -67,7 +69,7 @@ export default function CompleteJourney() {
               <figure className="cj-stage-card">
                 <div className="cj-stage-img-wrap">
                   <img
-                    src="https://sethpeterclarkmusic.com/images/bagallery/original/event-horizon.jpeg"
+                    src={`${base}images/journey/event-horizon.jpeg`}
                     alt="Event Horizon artwork"
                   />
                 </div>
@@ -447,7 +449,7 @@ export default function CompleteJourney() {
         <div className="cj-shell cj-break-grid">
           <div className="cj-break-image">
             <img
-              src="https://sethpeterclarkmusic.com/images/bagallery/original/casteneda-s-bridge.jpeg"
+              src={`${base}images/journey/casteneda-s-bridge.jpeg`}
               alt="Casteneda's Bridge artwork by Seth Peter Clark"
             />
           </div>
