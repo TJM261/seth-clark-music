@@ -1,5 +1,6 @@
 .scm-footer {
   position: relative;
+  z-index: 1;
   color: #f8e9d8;
   font-family: 'DM Sans', system-ui, sans-serif;
   border-top: 1.5px solid #d7a977;

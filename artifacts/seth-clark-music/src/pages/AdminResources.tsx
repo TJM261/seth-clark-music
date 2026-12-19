@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import {
   ArrowUpDown,
   Calendar,
+  CalendarDays,
   Check,
   CheckCircle2,
   Copy,
@@ -31,6 +32,9 @@ import {
   PROPOSED_LANDING_PAGES_2027,
 } from '../data/marketing-plan-2027';
 import { LANDING_PAGE_BY_PATH } from '../data/landing-pages';
+import MarketingCalendar2027, {
+  type CalendarResourceItem,
+} from '../components/MarketingCalendar2027';
 import '../styles/admin.css';
 
 type CategoryId =
@@ -42,6 +46,7 @@ type CategoryId =
 
 type SidebarTabId =
   | CategoryId
+  | 'marketing-calendar-2027'
   | 'marketing-plan-2027'
   | 'landing-pages'
   | 'short-links';
@@ -198,13 +203,41 @@ export default function AdminResources() {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<AdminResource[]>([]);
   const [activeTab, setActiveTab] = useState<SidebarTabId>('marketing-plan-2027');
+  const [highlightedResourceId, setHighlightedResourceId] = useState<number | null>(null);
 
   const activeCategory: CategoryId =
+    activeTab === 'marketing-calendar-2027' ||
     activeTab === 'marketing-plan-2027' ||
     activeTab === 'landing-pages' ||
     activeTab === 'short-links'
       ? 'social-media-posts'
       : activeTab;
+
+  const datedCalendarCount = useMemo(() => {
+    const resourceDates = items.filter((it) =>
+      /\b2027-\d{2}-\d{2}\b/.test(it.scheduledDate || '')
+    ).length;
+    const eventDates = MARKETING_EVENTS_2027.filter((ev) =>
+      /\b2027-\d{2}-\d{2}\b/.test(ev.startDate || '')
+    ).length;
+    return resourceDates + eventDates;
+  }, [items]);
+
+  const handleJumpToResource = useCallback((resource: CalendarResourceItem) => {
+    setActiveTab(resource.category);
+    setStatusFilter('All');
+    setSearchQuery('');
+    setHighlightedResourceId(resource.id);
+    window.setTimeout(() => {
+      const el = document.getElementById(`portal-item-${resource.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 80);
+    window.setTimeout(() => {
+      setHighlightedResourceId((curr) => (curr === resource.id ? null : curr));
+    }, 3600);
+  }, []);
 
   const [shortLinks, setShortLinks] = useState<ShortLinkItem[]>([]);
   const [shortLinkSearch, setShortLinkSearch] = useState('');
@@ -735,6 +768,30 @@ export default function AdminResources() {
               <button
                 type="button"
                 className={`portal-sidebar-btn ${
+                  activeTab === 'marketing-calendar-2027' ? 'active' : ''
+                }`}
+                aria-current={
+                  activeTab === 'marketing-calendar-2027' ? 'page' : undefined
+                }
+                onClick={() => {
+                  setActiveTab('marketing-calendar-2027');
+                  setSearchQuery('');
+                }}
+              >
+                <span className="portal-sidebar-btn-left">
+                  <CalendarDays size={17} />
+                  <span>Marketing Calendar</span>
+                </span>
+                <span className="portal-sidebar-count">
+                  {datedCalendarCount}
+                </span>
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                className={`portal-sidebar-btn ${
                   activeTab === 'marketing-plan-2027' ? 'active' : ''
                 }`}
                 aria-current={
@@ -837,7 +894,13 @@ export default function AdminResources() {
         </aside>
 
         <div className="portal-panel">
-          {activeTab === 'marketing-plan-2027' ? (
+          {activeTab === 'marketing-calendar-2027' ? (
+            <MarketingCalendar2027
+              resources={items}
+              onOpenResource={handleJumpToResource}
+              onOpenMarketingPlan={() => setActiveTab('marketing-plan-2027')}
+            />
+          ) : activeTab === 'marketing-plan-2027' ? (
             <>
               <div className="portal-panel-head">
                 <div>
@@ -850,15 +913,25 @@ export default function AdminResources() {
                     loaded in the sidebar tabs for review and approval.
                   </p>
                 </div>
-                <a
-                  href={MARKETING_PLAN_2027_SHEET_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portal-btn"
-                >
-                  Open Master 2027 Sheet
-                  <ExternalLink size={15} />
-                </a>
+                <div className="portal-panel-head-actions">
+                  <button
+                    type="button"
+                    className="portal-btn portal-btn--accent"
+                    onClick={() => setActiveTab('marketing-calendar-2027')}
+                  >
+                    <CalendarDays size={16} />
+                    View 2027 Calendar
+                  </button>
+                  <a
+                    href={MARKETING_PLAN_2027_SHEET_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portal-btn"
+                  >
+                    Open Master 2027 Sheet
+                    <ExternalLink size={15} />
+                  </a>
+                </div>
               </div>
 
               <div className="portal-cards-list" style={{ marginTop: 20 }}>
@@ -1458,7 +1531,13 @@ export default function AdminResources() {
                   </div>
                 ) : (
                   visibleItems.map((item) => (
-                    <article key={item.id} className="portal-item-card">
+                    <article
+                      key={item.id}
+                      id={`portal-item-${item.id}`}
+                      className={`portal-item-card ${
+                        highlightedResourceId === item.id ? 'is-highlighted' : ''
+                      }`}
+                    >
                       <div className="portal-item-top">
                         <div className="portal-item-meta">
                           <span className={statusClass(item.status)}>

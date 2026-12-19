@@ -397,5 +397,11 @@ export default function AlbumPage({ album }: { album: AlbumName }) {
     };
   }, [album, page, setLocation]);
 
-  return <div ref={container} dangerouslySetInnerHTML={{ __html: page.html }} />;
+  return (
+    <div
+      ref={container}
+      style={{ position: 'relative', zIndex: 5 }}
+      dangerouslySetInnerHTML={{ __html: page.html }}
+    />
+  );
 }
