@@ -34,9 +34,8 @@ export default function Footer() {
                 className="scm-footer-logo"
               />
             </Link>
-            <h2 className="scm-footer-name">Seth Peter Clark</h2>
             <p className="scm-footer-tagline">
-              Music built between the familiar and the impossible.
+              Music built between the familiar and the impossible. From intimate solo fingerstyle guitar in alternate tunings to electronic percussion orchestras, Direct Digital Synthesis, and Mutation Synthesis, every collection explores a distinct world of sound and story. Listen across four albums, original visual art, and studio field notes from a lifelong creative journey.
             </p>
             <Link href="/contact" className="scm-footer-cta">
               <span>Start a conversation</span>
