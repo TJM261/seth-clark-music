@@ -26,7 +26,6 @@ export default function AboutSethFeature() {
           <figure className="asf-portrait snh-reveal">
             <div className="asf-image-wrap">
               <img src={portrait} alt="Portrait of Seth Peter Clark" loading="lazy" />
-              <span className="asf-image-index" aria-hidden="true">SPC / PORTRAIT 01</span>
             </div>
             <figcaption>
               <span>COMPOSER <b>/</b> GUITARIST <b>/</b> EXPLORER OF SOUND</span>
