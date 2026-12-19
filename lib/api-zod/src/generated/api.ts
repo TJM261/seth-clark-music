@@ -36,7 +36,7 @@ export const sendContactMessageBodyMessageMax = 5000;
 
 export const SendContactMessageBody = zod.object({
   "name": zod.string().min(1).max(sendContactMessageBodyNameMax),
-  "email": zod.string().email().max(sendContactMessageBodyEmailMax),
+  "email": zod.email().max(sendContactMessageBodyEmailMax),
   "topic": zod.string().min(1).max(sendContactMessageBodyTopicMax),
   "subject": zod.string().min(1).max(sendContactMessageBodySubjectMax),
   "message": zod.string().min(sendContactMessageBodyMessageMin).max(sendContactMessageBodyMessageMax)
