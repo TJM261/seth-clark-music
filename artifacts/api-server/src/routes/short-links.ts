@@ -2,7 +2,7 @@ import { Router, type IRouter } from "express";
 import { asc, eq, sql } from "drizzle-orm";
 import { z } from "zod/v4";
 import { db, shortLinksTable } from "@workspace/db";
-import { requireAdminAuth } from "../lib/admin-auth";
+import { ensureAdminPortalSeeded, requireAdminAuth } from "../lib/admin-auth";
 
 const router: IRouter = Router();
 
@@ -57,6 +57,7 @@ router.get("/go/:slug", async (req, res) => {
   }
 
   try {
+    await ensureAdminPortalSeeded();
     const [link] = await db
       .update(shortLinksTable)
       .set({ clicks: sql`${shortLinksTable.clicks} + 1` })
@@ -83,6 +84,7 @@ router.get("/go/:slug", async (req, res) => {
 // Admin CRUD: GET /api/admin/short-links
 router.get("/admin/short-links", requireAdminAuth, async (_req, res) => {
   try {
+    await ensureAdminPortalSeeded();
     const links = await db
       .select()
       .from(shortLinksTable)

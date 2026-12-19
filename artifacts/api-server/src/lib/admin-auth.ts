@@ -1,7 +1,13 @@
 import crypto from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import { eq } from "drizzle-orm";
-import { db, adminUsersTable } from "@workspace/db";
+import {
+  db,
+  adminUsersTable,
+  adminResourcesTable,
+  shortLinksTable,
+} from "@workspace/db";
+import seedData from "./admin-seed-data.json";
 
 export const ADMIN_SESSION_COOKIE = "scm_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
@@ -173,6 +179,37 @@ export async function ensureAdminPortalSeeded(): Promise<void> {
             role: account.role,
             passwordHash: hashPassword(account.initialPassword),
           });
+        }
+      }
+
+      // Seed shared 2027 marketing resources once if table is empty (e.g., fresh production DB)
+      const existingResources = await db
+        .select({ id: adminResourcesTable.id })
+        .from(adminResourcesTable)
+        .limit(1);
+
+      if (existingResources.length === 0 && seedData.resources.length > 0) {
+        const chunkSize = 50;
+        for (let i = 0; i < seedData.resources.length; i += chunkSize) {
+          await db
+            .insert(adminResourcesTable)
+            .values(seedData.resources.slice(i, i + chunkSize));
+        }
+      }
+
+      // Seed shared /go short links once if table is empty
+      const existingLinks = await db
+        .select({ id: shortLinksTable.id })
+        .from(shortLinksTable)
+        .limit(1);
+
+      if (existingLinks.length === 0 && seedData.shortLinks.length > 0) {
+        const chunkSize = 100;
+        for (let i = 0; i < seedData.shortLinks.length; i += chunkSize) {
+          await db
+            .insert(shortLinksTable)
+            .values(seedData.shortLinks.slice(i, i + chunkSize))
+            .onConflictDoNothing({ target: shortLinksTable.slug });
         }
       }
     })().catch((err) => {
