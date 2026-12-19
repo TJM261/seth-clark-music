@@ -332,13 +332,17 @@
 .ao-album-media {
   position: relative;
   overflow: hidden;
-  min-height: 320px;
+  aspect-ratio: 4 / 3;
+  min-height: 340px;
   background: #100614;
 }
 .ao-album-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.55s ease;
 }
 .ao-album:hover .ao-album-media img {
