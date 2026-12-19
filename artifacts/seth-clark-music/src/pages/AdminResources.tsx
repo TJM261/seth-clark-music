@@ -30,6 +30,7 @@ import {
   MARKETING_PLAN_2027_SHEET_URL,
   PROPOSED_LANDING_PAGES_2027,
 } from '../data/marketing-plan-2027';
+import { LANDING_PAGE_BY_PATH } from '../data/landing-pages';
 import '../styles/admin.css';
 
 type CategoryId =
@@ -1140,51 +1141,233 @@ export default function AdminResources() {
             <>
               <div className="portal-panel-head">
                 <div>
-                  <h2>Proposed 2027 Landing Pages &amp; Offers</h2>
+                  <h2>Live Landing Pages, Thank-You Pages &amp; Offers</h2>
                   <p>
-                    Internal reference inventory for the 14 proposed listener
-                    landing pages. Keep LP01–LP14 codes strictly internal —
-                    never display them on public pages or in publishable social
-                    or email copy.
+                    All 14 listener landing pages and thank-you pages are live on
+                    the website. Click any button below to open the landing page,
+                    preview its thank-you page directly without submitting the
+                    form, or jump straight to its featured listening tracks. Keep
+                    LP01–LP14 codes strictly internal.
                   </p>
                 </div>
-                <a
-                  href={MARKETING_PLAN_2027_SHEET_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="portal-btn"
-                >
-                  Open Master Sheet
-                  <ExternalLink size={15} />
-                </a>
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <a
+                    href={`${import.meta.env.BASE_URL}resources`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portal-btn portal-btn--gold"
+                  >
+                    Open Public /resources Hub
+                    <ExternalLink size={15} />
+                  </a>
+                  <a
+                    href={MARKETING_PLAN_2027_SHEET_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="portal-btn"
+                  >
+                    Open Master Sheet
+                    <ExternalLink size={15} />
+                  </a>
+                </div>
               </div>
 
               <div className="portal-cards-list" style={{ marginTop: 20 }}>
-                {PROPOSED_LANDING_PAGES_2027.map((lp) => (
-                  <article key={lp.id} className="portal-item-card">
-                    <div className="portal-item-top">
-                      <div className="portal-item-meta">
-                        <span className="portal-status draft">
-                          Internal Code: {lp.id}
-                        </span>
-                        <span className="portal-status review">
-                          {lp.availability}
-                        </span>
-                        <span className="portal-date-chip">
-                          Windows: {lp.campaignWindows}
-                        </span>
+                {PROPOSED_LANDING_PAGES_2027.map((lp) => {
+                  const localPath = lp.proposedUrl.replace(
+                    /^https?:\/\/[^/]+/,
+                    '',
+                  );
+                  const localThankYouPath = lp.thankYouUrl.replace(
+                    /^https?:\/\/[^/]+/,
+                    '',
+                  );
+                  const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+                  const liveHref = `${basePrefix}${localPath}`;
+                  const thankYouHref = `${basePrefix}${localThankYouPath}`;
+                  const liveConfig = LANDING_PAGE_BY_PATH[localPath];
+
+                  return (
+                    <article key={lp.id} className="portal-item-card">
+                      <div className="portal-item-top">
+                        <div className="portal-item-meta">
+                          <span className="portal-status draft">
+                            Internal Code: {lp.id}
+                          </span>
+                          <span className="portal-status approved">
+                            {lp.availability}
+                          </span>
+                          <span className="portal-date-chip">
+                            Windows: {lp.campaignWindows}
+                          </span>
+                        </div>
+                        <div className="portal-item-actions">
+                          <a
+                            href={liveHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="portal-icon-btn"
+                            style={{
+                              textDecoration: 'none',
+                              background: '#2b102f',
+                              color: '#ffffff',
+                              borderColor: '#2b102f',
+                            }}
+                          >
+                            <ExternalLink size={14} />
+                            Open Landing Page
+                          </a>
+                          <a
+                            href={thankYouHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="portal-icon-btn"
+                            style={{ textDecoration: 'none' }}
+                          >
+                            <CheckCircle2 size={14} />
+                            Preview Thank-You
+                          </a>
+                          <button
+                            type="button"
+                            className="portal-icon-btn"
+                            onClick={() => {
+                              void navigator.clipboard
+                                ?.writeText(lp.proposedUrl)
+                                .then(() =>
+                                  flashBanner(`Copied ${lp.proposedUrl}`),
+                                );
+                            }}
+                          >
+                            <Copy size={14} />
+                            Copy URL
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                    <h3>{lp.title}</h3>
-                    <div className="portal-item-subtitle">
-                      Audience: {lp.audience} · Proposed Headline: “
-                      {lp.headline}”
-                    </div>
-                    <div className="portal-item-body">
-                      {`Deliverable: ${lp.deliverable}\nPurpose: ${lp.purpose}\nPage Content: ${lp.pageContent}\nCTA Button: ${lp.cta}\nProposed URL: ${lp.proposedUrl}\nProposed Thank-You: ${lp.thankYouUrl}`}
-                    </div>
-                  </article>
-                ))}
+
+                      <h3>
+                        <a
+                          href={liveHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            color: 'inherit',
+                            textDecoration: 'none',
+                          }}
+                        >
+                          {lp.title}
+                        </a>
+                      </h3>
+                      <div className="portal-item-subtitle">
+                        Audience: {lp.audience} · Headline: “{lp.headline}” ·
+                        CTA: “{lp.cta}”
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'grid',
+                          gap: 10,
+                          marginTop: 12,
+                          padding: '12px 14px',
+                          background: '#faf6f1',
+                          border: '1px solid #eadfce',
+                          borderRadius: 10,
+                          fontSize: '0.88rem',
+                        }}
+                      >
+                        <div>
+                          <strong style={{ color: '#2b102f' }}>
+                            Deliverable:{' '}
+                          </strong>
+                          <span>{lp.deliverable}</span>{' '}
+                          <span
+                            className="portal-status draft"
+                            style={{
+                              marginLeft: 6,
+                              fontSize: '0.72rem',
+                              verticalAlign: 'middle',
+                            }}
+                          >
+                            Download file not uploaded yet
+                          </span>
+                        </div>
+                        <div>
+                          <strong style={{ color: '#2b102f' }}>Purpose: </strong>
+                          <span>{lp.purpose}</span>
+                        </div>
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: 14,
+                            fontSize: '0.82rem',
+                          }}
+                        >
+                          <span>
+                            <strong>Landing URL: </strong>
+                            <a
+                              href={liveHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="portal-inline-link"
+                            >
+                              {localPath} ↗
+                            </a>
+                          </span>
+                          <span>
+                            <strong>Thank-You URL: </strong>
+                            <a
+                              href={thankYouHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="portal-inline-link"
+                            >
+                              {localThankYouPath} ↗
+                            </a>
+                          </span>
+                        </div>
+
+                        {liveConfig && liveConfig.featuredTracks.length > 0 && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              alignItems: 'center',
+                              gap: 8,
+                              paddingTop: 6,
+                              borderTop: '1px solid #eadfce',
+                            }}
+                          >
+                            <strong
+                              style={{
+                                fontSize: '0.8rem',
+                                color: '#2b102f',
+                              }}
+                            >
+                              Featured Listening Links:
+                            </strong>
+                            {liveConfig.featuredTracks.map((tr) => (
+                              <a
+                                key={tr.href}
+                                href={`${basePrefix}${tr.href}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="portal-icon-btn"
+                                style={{
+                                  textDecoration: 'none',
+                                  padding: '4px 10px',
+                                  fontSize: '0.78rem',
+                                }}
+                              >
+                                <ExternalLink size={12} />
+                                {tr.title}
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </>
           ) : (

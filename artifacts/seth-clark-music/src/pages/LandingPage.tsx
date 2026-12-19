@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import {
   ArrowLeft,
@@ -52,6 +52,7 @@ function LandingPageView({
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const formLoadedAtRef = useRef<number>(Date.now());
 
   function setField(key: string, value: string) {
     setFieldValues((prev) => ({ ...prev, [key]: value }));
@@ -89,6 +90,7 @@ function LandingPageView({
           referrer:
             typeof document !== 'undefined' ? document.referrer || '' : '',
           companyFax,
+          formLoadedAt: formLoadedAtRef.current,
         }),
       });
       const data = await res.json().catch(() => ({}));

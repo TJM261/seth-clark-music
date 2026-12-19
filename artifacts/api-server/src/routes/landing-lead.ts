@@ -2,6 +2,13 @@ import { Router, type IRouter } from "express";
 import nodemailer from "nodemailer";
 import { z } from "zod/v4";
 import { db, landingLeadsTable } from "@workspace/db";
+import {
+  checkFormRateLimit,
+  isHoneypotTriggered,
+  isSubmittedTooFast,
+  verifyCaptchaIfConfigured,
+} from "../lib/form-protection";
+import { buildBrandedFormEmail } from "../lib/email-templates";
 
 const router: IRouter = Router();
 
@@ -20,7 +27,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP01",
     slug: "start-here",
     pageTitle: "Start Here: Guitar + Electronic",
-    subjectPrefix: "[Seth Peter Clark Music · Start Here Listening Path] New Listener Request",
+    subjectPrefix: "[Seth Peter Clark Music · Start Here: Guitar + Electronic] New Listener Request",
     deliverable: "Two contrasting listening paths plus a 2-page listening card",
     thankYouPath: "/thank-you/start-here",
     requiredExtraFields: [{ key: "listeningPath", label: "Preferred Listening Path" }],
@@ -29,7 +36,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP02",
     slug: "fingerstyle-listening-pack",
     pageTitle: "The Fingerstyle Listening Pack",
-    subjectPrefix: "[Seth Peter Clark Music · Fingerstyle Listening Pack] Pack Request",
+    subjectPrefix: "[Seth Peter Clark Music · The Fingerstyle Listening Pack] Pack Request",
     deliverable: "Mule, Song For Jay, and Little Town companion listening pack",
     thankYouPath: "/thank-you/fingerstyle-listening-pack",
     requiredExtraFields: [{ key: "guitarBackground", label: "Do You Play Guitar?" }],
@@ -38,7 +45,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP03",
     slug: "pet-tiger-story",
     pageTitle: "The Riddle of the Pet Tiger",
-    subjectPrefix: "[Seth Peter Clark Music · Pet Tiger Story] Story & Audio Request",
+    subjectPrefix: "[Seth Peter Clark Music · The Riddle of the Pet Tiger] Story & Audio Request",
     deliverable: "4-page illustrated Pet Tiger story card and performance listening notes",
     thankYouPath: "/thank-you/pet-tiger-story",
     requiredExtraFields: [],
@@ -47,7 +54,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP04",
     slug: "oneonta-in-a-song",
     pageTitle: "Oneonta in a Song",
-    subjectPrefix: "[Seth Peter Clark Music · Oneonta Postcard] Local Listener Request",
+    subjectPrefix: "[Seth Peter Clark Music · Oneonta in a Song] Local Listener Request",
     deliverable: "Little Town hometown listening postcard and place essay",
     thankYouPath: "/thank-you/oneonta-in-a-song",
     requiredExtraFields: [{ key: "region", label: "City or Region" }],
@@ -56,7 +63,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP05",
     slug: "sound-laboratory",
     pageTitle: "The Sound Laboratory",
-    subjectPrefix: "[Seth Peter Clark Music · Sound Laboratory] Synthesis Field Notes Request",
+    subjectPrefix: "[Seth Peter Clark Music · The Sound Laboratory] Synthesis Field Notes Request",
     deliverable: "6-page field guide to Mutation, granular synthesis, delay, and pitch bend",
     thankYouPath: "/thank-you/sound-laboratory",
     requiredExtraFields: [{ key: "synthesisInterest", label: "Synthesis Topic of Interest" }],
@@ -65,7 +72,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP06",
     slug: "mantis-listening-companion",
     pageTitle: "Mantis: A Close Listening Companion",
-    subjectPrefix: "[Seth Peter Clark Music · Mantis Companion] Listening Map Request",
+    subjectPrefix: "[Seth Peter Clark Music · Mantis: A Close Listening Companion] Listening Map Request",
     deliverable: "6-page Mantis close-listening map with texture and rhythm prompts",
     thankYouPath: "/thank-you/mantis-listening-companion",
     requiredExtraFields: [{ key: "listeningSetup", label: "Preferred Listening Setup" }],
@@ -74,7 +81,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP07",
     slug: "imaginary-forest",
     pageTitle: "The Imaginary Forest",
-    subjectPrefix: "[Seth Peter Clark Music · Imaginary Forest] Listening Guide Request",
+    subjectPrefix: "[Seth Peter Clark Music · The Imaginary Forest] Listening Guide Request",
     deliverable: "4-page narrative percussion listening guide",
     thankYouPath: "/thank-you/imaginary-forest",
     requiredExtraFields: [],
@@ -83,7 +90,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP08",
     slug: "oakland-tapes",
     pageTitle: "Recovered: The Oakland Tapes",
-    subjectPrefix: "[Seth Peter Clark Music · Oakland Tapes Archive] Archive Story Request",
+    subjectPrefix: "[Seth Peter Clark Music · Recovered: The Oakland Tapes] Archive Story Request",
     deliverable: "4-page Oakland Tapes archive story and recovery timeline",
     thankYouPath: "/thank-you/oakland-tapes",
     requiredExtraFields: [],
@@ -92,7 +99,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP09",
     slug: "electronica-for-mammals-updates",
     pageTitle: "Electronica For Mammals Updates",
-    subjectPrefix: "[Seth Peter Clark Music · Electronica For Mammals] Release Updates Signup",
+    subjectPrefix: "[Seth Peter Clark Music · Electronica For Mammals Updates] Release Updates Signup",
     deliverable: "Pre-release milestones and studio updates for Electronica For Mammals",
     thankYouPath: "/thank-you/electronica-for-mammals-updates",
     requiredExtraFields: [{ key: "updatePreference", label: "Update Preference" }],
@@ -101,7 +108,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP10",
     slug: "open-tunings",
     pageTitle: "Open Tunings, Open Possibilities",
-    subjectPrefix: "[Seth Peter Clark Music · Open Tunings Guide] Tuning Reference Request",
+    subjectPrefix: "[Seth Peter Clark Music · Open Tunings, Open Possibilities] Tuning Reference Request",
     deliverable: "6-page verified string-note reference for Open G, Open C, DADGAD, and Standard",
     thankYouPath: "/thank-you/open-tunings",
     requiredExtraFields: [{ key: "experienceLevel", label: "Guitar Experience Level" }],
@@ -110,7 +117,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP11",
     slug: "listening-room",
     pageTitle: "Living Room Listening Session",
-    subjectPrefix: "[Seth Peter Clark Music · Living Room Session] Session Interest",
+    subjectPrefix: "[Seth Peter Clark Music · Living Room Listening Session] Session Interest",
     deliverable: "Hosted 25–35 minute Living Room Listening Session interest list",
     thankYouPath: "/thank-you/listening-room",
     requiredExtraFields: [
@@ -122,7 +129,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP12",
     slug: "guitar-album-download",
     pageTitle: "All New Good Songs: Full Album Download",
-    subjectPrefix: "[Seth Peter Clark Music · Full Guitar Album] Album Download Inquiry",
+    subjectPrefix: "[Seth Peter Clark Music · All New Good Songs: Full Album Download] Album Inquiry",
     deliverable: "All New Good Songs for Guitar 14-track collection + liner notes info",
     thankYouPath: "/thank-you/guitar-album-download",
     requiredExtraFields: [{ key: "preferredFormat", label: "Preferred Format" }],
@@ -131,7 +138,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP13",
     slug: "listener-collection",
     pageTitle: "Four Worlds: Listener Collection",
-    subjectPrefix: "[Seth Peter Clark Music · Four Worlds Collection] Collection Request",
+    subjectPrefix: "[Seth Peter Clark Music · Four Worlds: Listener Collection] Collection Request",
     deliverable: "Four Worlds listener collection and 8-page listening booklet",
     thankYouPath: "/thank-you/listener-collection",
     requiredExtraFields: [{ key: "firstWorld", label: "Which World Pulled You In First?" }],
@@ -140,7 +147,7 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
     pageId: "LP14",
     slug: "press-performance",
     pageTitle: "Press + Performance Kit",
-    subjectPrefix: "[Seth Peter Clark Music · Press & Performance] Presenter / Media Inquiry",
+    subjectPrefix: "[Seth Peter Clark Music · Press + Performance Kit] Presenter / Media Inquiry",
     deliverable: "2-page EPK, short/long bios, approved portraits, and technical summary",
     thankYouPath: "/thank-you/press-performance",
     requiredExtraFields: [
@@ -163,24 +170,9 @@ const landingLeadSchema = z.object({
   utmCampaign: z.string().trim().max(120).optional().default(""),
   referrer: z.string().trim().max(500).optional().default(""),
   companyFax: z.string().optional().default(""),
+  formLoadedAt: z.number().optional(),
+  captchaToken: z.string().optional(),
 });
-
-function esc(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function tableRow(label: string, value: string): string {
-  return `
-    <tr>
-      <td style="padding:10px 14px;border-bottom:1px solid #eadfce;font-weight:700;color:#2b102f;width:220px;vertical-align:top;background:#faf6f1;">${esc(label)}</td>
-      <td style="padding:10px 14px;border-bottom:1px solid #eadfce;color:#1b1521;vertical-align:top;white-space:pre-wrap;">${esc(value)}</td>
-    </tr>`;
-}
 
 router.post("/landing-lead", async (req, res): Promise<void> => {
   const parsed = landingLeadSchema.safeParse(req.body);
@@ -199,9 +191,36 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
     return;
   }
 
-  // Silent honeypot
-  if (data.companyFax && data.companyFax.trim().length > 0) {
+  // 1. Silent honeypot
+  if (isHoneypotTriggered(data.companyFax)) {
     res.json({ ok: true, thankYouPath: meta.thankYouPath });
+    return;
+  }
+
+  // 2. Minimum fill-time bot trap
+  if (isSubmittedTooFast(data.formLoadedAt)) {
+    res.status(400).json({
+      ok: false,
+      error: "Please take a moment to review your entries before submitting.",
+    });
+    return;
+  }
+
+  // 3. Per-IP sliding-window rate limit
+  const rate = checkFormRateLimit(req);
+  if (!rate.allowed) {
+    res.status(429).json({
+      ok: false,
+      error:
+        "Too many submissions from your connection. Please wait a few minutes and try again.",
+    });
+    return;
+  }
+
+  // 4. Optional Turnstile / reCAPTCHA verification
+  const captcha = await verifyCaptchaIfConfigured(data.captchaToken, req);
+  if (!captcha.ok) {
+    res.status(400).json({ ok: false, error: captcha.error });
     return;
   }
 
@@ -218,7 +237,7 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
 
   const subject = `${meta.subjectPrefix} — ${data.firstName}`;
   const optInLabel = data.marketingOptIn ? "Yes (opted in for listener updates)" : "No";
-  const submittedAt = new Date().toISOString();
+  const submittedAtIso = new Date().toISOString();
   const fullLandingUrl = `https://sethpeterclarkmusic.com/${meta.slug}`;
 
   // Persist every submission durably in PostgreSQL
@@ -246,7 +265,7 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
     req.log.error({ err, slug: meta.slug }, "Failed to persist landing page lead");
   }
 
-  // Send formatted email if Google Workspace SMTP credentials are configured
+  // Send branded email if SMTP credentials are configured
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
   const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
@@ -270,53 +289,25 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
       .filter(Boolean)
       .join(", ");
 
-    const textLines = [
-      `New Seth Peter Clark Music Resource Submission`,
-      `==============================================`,
-      `Subject: ${subject}`,
-      `Resource Page: ${meta.pageTitle}`,
-      `Page URL: ${fullLandingUrl}`,
-      `Requested Resource: ${meta.deliverable}`,
-      `Submitted At (UTC): ${submittedAt}`,
-      utmSummary ? `UTM Parameters: ${utmSummary}` : null,
-      data.referrer ? `Referrer: ${data.referrer}` : null,
-      ``,
-      `SUBMISSION DETAILS`,
-      `Name: ${data.firstName}`,
-      `Email: ${data.email}`,
-      ...extraEntries.map((e) => `${e.label}: ${e.value}`),
-      `Listener Updates Opt-In: ${optInLabel}`,
-    ].filter((line): line is string => line !== null);
-
-    const html = `
-      <div style="font-family:'DM Sans',Arial,sans-serif;background:#faf6f1;padding:28px 16px;color:#1b1521;">
-        <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #d7a977;border-radius:14px;overflow:hidden;">
-          <div style="background:#2b102f;color:#f8e9d8;padding:22px 26px;border-bottom:3px solid #d7a977;">
-            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#edbf8b;font-weight:700;">
-              Seth Peter Clark Music · Resource Submission
-            </div>
-            <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;color:#ffffff;">
-              ${esc(meta.pageTitle)}
-            </h1>
-          </div>
-          <div style="padding:22px 26px;">
-            <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px;">
-              ${tableRow("Resource Page", meta.pageTitle)}
-              ${tableRow("Page URL", fullLandingUrl)}
-              ${tableRow("Deliverable", meta.deliverable)}
-              ${utmSummary ? tableRow("UTM Tracking", utmSummary) : ""}
-              ${data.referrer ? tableRow("Referrer", data.referrer) : ""}
-              ${tableRow("Submitted At (UTC)", submittedAt)}
-            </table>
-            <table style="width:100%;border-collapse:collapse;font-size:14px;">
-              ${tableRow("Name", data.firstName)}
-              ${tableRow("Email Address", data.email)}
-              ${extraEntries.map((e) => tableRow(e.label, e.value)).join("")}
-              ${tableRow("Listener Updates Opt-In", optInLabel)}
-            </table>
-          </div>
-        </div>
-      </div>`;
+    const { html, text } = buildBrandedFormEmail({
+      categoryLabel: "Resource Page Submission",
+      pageTitle: meta.pageTitle,
+      pageUrl: fullLandingUrl,
+      heading: meta.pageTitle,
+      senderName: data.firstName,
+      senderEmail: data.email,
+      fieldRows: [
+        ...extraEntries,
+        { label: "Listener Updates Opt-In", value: optInLabel },
+      ],
+      metaRows: [
+        { label: "Resource Page", value: meta.pageTitle, href: fullLandingUrl },
+        { label: "Requested Deliverable", value: meta.deliverable },
+        ...(utmSummary ? [{ label: "UTM Tracking", value: utmSummary }] : []),
+        ...(data.referrer ? [{ label: "Referrer", value: data.referrer }] : []),
+      ],
+      submittedAtIso,
+    });
 
     try {
       const transporter = nodemailer.createTransport({
@@ -330,7 +321,7 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
         to: toEmail,
         replyTo: `"${data.firstName.replaceAll('"', "")}" <${data.email}>`,
         subject,
-        text: textLines.join("\n"),
+        text,
         html,
       });
       emailSent = true;

@@ -1,7 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link } from 'wouter';
 import { Mail, Send, CheckCircle2, AlertCircle, Music, Film, Mic2, MessageSquare, ArrowUpRight, Clock } from 'lucide-react';
-import { useSendContactMessage } from '@workspace/api-client-react';
 import '../styles/contact.css';
 
 const TOPICS = [
@@ -49,14 +48,17 @@ export default function Contact() {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [sentConfirmation, setSentConfirmation] = useState<string | null>(null);
+  const formLoadedAtRef = useRef<number>(Date.now());
 
-  const sendMutation = useSendContactMessage();
-
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setValidationError(null);
+    setServerError(null);
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -80,36 +82,46 @@ export default function Contact() {
       return;
     }
 
-    sendMutation.mutate(
-      {
-        data: {
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
           topic,
           subject: trimmedSubject,
           message: trimmedMessage,
-        },
-      },
-      {
-        onSuccess: (res) => {
-          setSentConfirmation(res.message);
-          setName('');
-          setEmail('');
-          setSubject('');
-          setMessage('');
-        },
-      },
-    );
+          websiteUrl,
+          formLoadedAt: formLoadedAtRef.current,
+          referrer: typeof document !== 'undefined' ? document.referrer || '' : '',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setServerError(
+          data.error || 'Unable to send your message right now. Please try again.',
+        );
+        return;
+      }
+      setSentConfirmation(
+        data.message || 'Your message has been sent. Seth will get back to you soon.',
+      );
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+      setWebsiteUrl('');
+      formLoadedAtRef.current = Date.now();
+    } catch {
+      setServerError('Network error while sending your message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  function getServerErrorMessage(): string | null {
-    if (!sendMutation.error) return null;
-    const maybeData = (sendMutation.error as { data?: { error?: string } })?.data;
-    if (maybeData?.error) return maybeData.error;
-    return sendMutation.error.message || 'Unable to send your message right now. Please try again.';
-  }
-
-  const errorBanner = validationError ?? getServerErrorMessage();
+  const errorBanner = validationError ?? serverError;
 
   return (
     <div id="spc-contact-page">
@@ -170,7 +182,8 @@ export default function Contact() {
                   className="ct-btn-secondary"
                   onClick={() => {
                     setSentConfirmation(null);
-                    sendMutation.reset();
+                    setServerError(null);
+                    formLoadedAtRef.current = Date.now();
                   }}
                 >
                   Send another message
@@ -178,6 +191,27 @@ export default function Contact() {
               </div>
             ) : (
               <form className="ct-form" onSubmit={handleSubmit} noValidate>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    left: '-9999px',
+                    width: '1px',
+                    height: '1px',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <label htmlFor="ct-website-url">Website</label>
+                  <input
+                    id="ct-website-url"
+                    name="websiteUrl"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                  />
+                </div>
                 <fieldset className="ct-fieldset">
                   <legend className="ct-label">What are you writing about?</legend>
                   <div className="ct-topic-grid" role="group" aria-label="Inquiry topic">
@@ -270,11 +304,11 @@ export default function Contact() {
                   <button
                     type="submit"
                     className="ct-btn-submit"
-                    disabled={sendMutation.isPending}
+                    disabled={submitting}
                     data-testid="button-contact-submit"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>{sendMutation.isPending ? 'Sending message...' : 'Send message'}</span>
+                    <span>{submitting ? 'Sending message...' : 'Send message'}</span>
                   </button>
                   <span className="ct-privacy-note">Your email is used only to reply to your inquiry.</span>
                 </div>
