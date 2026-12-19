@@ -24,62 +24,66 @@ import TermsOfService from '@/pages/TermsOfService';
 import { LANDING_PAGES } from '@/data/landing-pages';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
+import {
+  getSeoForRoute,
+  INDEX_ROBOTS,
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL,
+  SITE_URL,
+} from '@/lib/seo-data';
 
 const queryClient = new QueryClient();
 
-const descriptions: Record<string, [string, string]> = {
-  '/': ['Seth Peter Clark Music', 'Acoustic fingerstyle storytelling meets electronic composition and science-fiction sound worlds.'],
-  '/home-v2': ['Home V2 | Seth Peter Clark Music', 'Acoustic fingerstyle storytelling meets electronic composition and science-fiction sound worlds.'],
-  '/about-me': ['About Me | Seth Peter Clark Music', 'Meet Seth Peter Clark and explore the acoustic and electronic paths of his musical life.'],
-  '/about-me/the-complete-journey': ['The Complete Journey | Seth Peter Clark Music', 'Follow Seth Peter Clark’s complete musical journey through guitar, electronic composition, and sound design.'],
-  '/albums': ['Albums | Seth Peter Clark Music', 'Explore four collections of fingerstyle guitar and experimental electronic music by Seth Peter Clark.'],
-  '/albums/promethean-conception': ['Promethean Conception | Seth Peter Clark Music', 'Explore the music and track stories of Promethean Conception.'],
-  '/albums/all-new-good-songs-for-guitar': ['All New Good Songs for Guitar | Seth Peter Clark Music', 'Explore the music and stories behind All New Good Songs for Guitar.'],
-  '/albums/mantis': ['Mantis | Seth Peter Clark Music', 'Explore the experimental music and track stories of Mantis.'],
-  '/albums/electronica-for-mammals': ['Electronica For Mammals | Seth Peter Clark Music', 'Hear the pre-release tracks and story of Electronica For Mammals.'],
-  '/gallery': ['Gallery | Seth Peter Clark Music', 'Explore 39 original visual works, portraits, and speculative landscapes from Seth Peter Clark.'],
-  '/resources': ['Resources | Seth Peter Clark Music', 'Explore fourteen listening packs, tuning references, synthesis field notes, archive stories, and presenter kits from Seth Peter Clark.'],
-  '/contact': ['Contact Us | Seth Peter Clark Music', 'Get in touch with Seth Peter Clark for licensing, collaborations, commissions, press, or listener notes.'],
-  '/sitemap': ['Sitemap | Seth Peter Clark Music', 'Browse every page, album collection, biography chapter, and artwork gallery on Seth Peter Clark Music.'],
-  '/privacy-policy': ['Privacy Policy | Seth Peter Clark Music', 'How Seth Peter Clark Music collects, uses, protects, and respects your personal information, including GDPR cookie preferences.'],
-  '/terms-of-service': ['Terms of Service | Seth Peter Clark Music', 'Terms governing your access to sethpeterclarkmusic.com, original recordings, artwork, and listening guides.'],
-  '/admin/login': ['Admin Login | Seth Peter Clark Music', 'Private team login for Seth Peter Clark Music marketing resources.'],
-  '/admin/resources': ['Admin Portal | Seth Peter Clark Music', 'Private marketing resources and review hub for Seth Peter Clark Music.'],
-};
+function setMeta(selector: string, attrName: 'name' | 'property', key: string, value: string) {
+  let el = document.querySelector(selector) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+}
 
-const landingDescriptions: Record<string, [string, string]> = Object.fromEntries(
-  LANDING_PAGES.flatMap((lp) => [
-    [lp.path, [`${lp.title} | Seth Peter Clark Music`, lp.subtitle]],
-    [lp.thankYouPath, [`Thank You · ${lp.title} | Seth Peter Clark Music`, lp.thankYouBody]],
-  ]),
-);
+function setCanonical(url: string) {
+  let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.appendChild(link);
+  }
+  link.href = url;
+}
 
 function RouteMetadata() {
   const [location] = useLocation();
   useEffect(() => {
-    const [title, description] =
-      descriptions[location] ??
-      landingDescriptions[location] ?? [
-        'Page not found | Seth Peter Clark Music',
-        'Explore Seth Peter Clark’s music and story.',
-      ];
-    document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    const seo = getSeoForRoute(location) ?? {
+      title: 'Page Not Found | Seth Peter Clark Music',
+      description: 'The requested page could not be found on Seth Peter Clark Music.',
+      canonicalPath: location,
+      robots: 'noindex, nofollow',
+      h1: 'Page Not Found',
+    };
+    const canonicalUrl = `${SITE_URL}${seo.canonicalPath}`;
+    const ogImage = seo.ogImage ?? OG_IMAGE_URL;
+    const ogImageAlt = seo.ogImageAlt ?? OG_IMAGE_ALT;
 
-    const isAdmin = location.startsWith('/admin');
-    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
-    if (isAdmin) {
-      if (!robotsMeta) {
-        robotsMeta = document.createElement('meta');
-        robotsMeta.name = 'robots';
-        document.head.appendChild(robotsMeta);
-      }
-      robotsMeta.content = 'noindex, nofollow';
-    } else if (robotsMeta) {
-      robotsMeta.remove();
-    }
+    document.title = seo.title;
+    setMeta('meta[name="description"]', 'name', 'description', seo.description);
+    setMeta('meta[name="robots"]', 'name', 'robots', seo.robots ?? INDEX_ROBOTS);
+    setCanonical(canonicalUrl);
+
+    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType ?? 'website');
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', ogImageAlt);
+
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+    setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', ogImageAlt);
 
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [location]);
@@ -95,7 +99,21 @@ function Router() {
         <RoutedErrorBoundary>
           <Switch>
             <Route path="/" component={HomeV2} />
+            {/* Legacy & alias URL redirects */}
+            <Route path="/home">{() => <Redirect to="/" />}</Route>
             <Route path="/home-v2">{() => <Redirect to="/" />}</Route>
+            <Route path="/about">{() => <Redirect to="/about-me" />}</Route>
+            <Route path="/about-seth">{() => <Redirect to="/about-me" />}</Route>
+            <Route path="/the-complete-journey">{() => <Redirect to="/about-me/the-complete-journey" />}</Route>
+            <Route path="/contact-us">{() => <Redirect to="/contact" />}</Route>
+            <Route path="/music">{() => <Redirect to="/albums" />}</Route>
+            <Route path="/discography">{() => <Redirect to="/albums" />}</Route>
+            <Route path="/promethean-conception">{() => <Redirect to="/albums/promethean-conception" />}</Route>
+            <Route path="/all-new-good-songs-for-guitar">{() => <Redirect to="/albums/all-new-good-songs-for-guitar" />}</Route>
+            <Route path="/mantis">{() => <Redirect to="/albums/mantis" />}</Route>
+            <Route path="/electronica-for-mammals">{() => <Redirect to="/albums/electronica-for-mammals" />}</Route>
+
+            {/* Primary routes */}
             <Route path="/about-me/the-complete-journey" component={CompleteJourney} />
             <Route path="/about-me" component={About} />
             <Route path="/albums/promethean-conception">{() => <AlbumPage album="promethean" />}</Route>
@@ -135,10 +153,11 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
-function App() {
+function App({ ssrPath }: { ssrPath?: string }) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return (
     <QueryClientProvider client={queryClient}>
-      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <WouterRouter base={base} ssrPath={ssrPath}>
         <Router />
       </WouterRouter>
     </QueryClientProvider>

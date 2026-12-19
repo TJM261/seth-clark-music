@@ -1,9 +1,10 @@
-import path from 'path';
+import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
+import { injectRouteSeoIntoHtml } from './src/lib/seo-data';
 
 const rawPort = process.env.PORT;
 
@@ -27,12 +28,23 @@ if (!basePath) {
   );
 }
 
+function sethClarkStaticSeoPlugin(): Plugin {
+  return {
+    name: 'seth-clark-static-seo',
+    transformIndexHtml(html, ctx) {
+      const reqUrl = ctx.originalUrl || ctx.path || '/';
+      return injectRouteSeoIntoHtml(html, reqUrl);
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    sethClarkStaticSeoPlugin(),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [

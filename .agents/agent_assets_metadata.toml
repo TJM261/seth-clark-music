@@ -14,3 +14,17 @@ mtime_ms = 1790479398925
 storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:46b9bcf9-2b40-44f3-9268-ad003187aea8/c52188e4-42ce-44cb-9df6-cfebdf3b8825/c6717984-956a-4f5c-89ab-90579a4026a3"
 storage_version_token = "1790479514526329"
 content_type = "video/mp4"
+
+[[outputs]]
+id = "f8HB6oG96f2SqbkyHjLtI"
+uri = "file://artifacts/seth-clark-music/public/images/og-seth-peter-clark.png"
+type = "image"
+title = "Centralized Social Share (OG) Image — Seth Peter Clark Music"
+description = "1200×630 Open Graph and Twitter Card share image used across all pages on sethpeterclarkmusic.com."
+logical_id = "a4b904ee-5faa-48e4-a804-5acb541a45ec"
+content_hash = "sha256:2e95d8febfcf5360386e3178c91b1f9f5673910d3f1119d1e6d594d739bfdcea"
+size = 457753
+mtime_ms = 1797665605007
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:46b9bcf9-2b40-44f3-9268-ad003187aea8/a4b904ee-5faa-48e4-a804-5acb541a45ec/51796ef1-e3c8-4f02-a467-8cb3080b3148"
+storage_version_token = "1797665855914993"
+content_type = "image/png"

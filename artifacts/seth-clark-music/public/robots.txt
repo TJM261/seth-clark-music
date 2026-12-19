@@ -1,2 +1,44 @@
+# Seth Peter Clark Music — Search Engine & AI Search Crawler Policy
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /go/
+Disallow: /thank-you/
+
+Sitemap: https://sethpeterclarkmusic.com/sitemap.xml
