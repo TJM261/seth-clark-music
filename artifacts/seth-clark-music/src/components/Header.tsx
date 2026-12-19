@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X, ChevronDown, Mail, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ChevronDown, Music, ArrowUpRight } from 'lucide-react';
 import '../styles/header.css';
 
 interface AlbumMegaItem {
@@ -122,7 +122,7 @@ const RESOURCE_PATHS = [
 const SOCIAL_LINKS = [
   {
     label: 'YouTube',
-    href: 'https://www.youtube.com',
+    href: 'https://www.youtube.com/@SethPeterClark',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
         <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
@@ -131,7 +131,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com',
+    href: 'https://www.instagram.com/sethpeterclark/',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
         <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
@@ -142,7 +142,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Spotify',
-    href: 'https://open.spotify.com',
+    href: 'https://open.spotify.com/artist/02Vaa5PcuaHfHi3BaMv7k3',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
         <path d="M12 1.5A10.5 10.5 0 1 0 22.5 12 10.51 10.51 0 0 0 12 1.5Zm4.82 15.14a.79.79 0 0 1-1.08.26c-2.97-1.81-6.7-2.22-11.1-1.22a.79.79 0 0 1-.35-1.54c4.81-1.1 8.94-.63 12.27 1.41a.79.79 0 0 1 .26 1.09Zm1.54-2.86a.98.98 0 0 1-1.35.33c-3.4-2.09-8.58-2.7-12.6-1.48a.98.98 0 1 1-.57-1.88c4.59-1.39 10.3-.72 14.19 1.68a.98.98 0 0 1 .33 1.35Zm.13-2.98c-4.07-2.42-10.79-2.64-14.68-1.46a1.18 1.18 0 0 1-.69-2.26c4.46-1.35 11.88-1.09 16.57 1.7a1.18 1.18 0 0 1-1.2 2.02Z" />
@@ -151,10 +151,19 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Bandcamp',
-    href: 'https://bandcamp.com',
+    href: 'https://sethpeterclark.bandcamp.com/',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
         <path d="M1 18.5 7.7 5.5H23l-6.7 13H1Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61574299842272',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+        <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.3-.04-1.31-.12-2.49-.12-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z" />
       </svg>
     ),
   },
@@ -263,13 +272,13 @@ export default function Header() {
             <span className="scm-topbar-divider" aria-hidden="true" />
 
             <Link
-              href="/contact"
+              href="/albums"
               className="scm-topbar-contact"
-              aria-current={isContactActive ? 'page' : undefined}
-              data-testid="link-topbar-contact"
+              aria-current={isAlbumsActive ? 'page' : undefined}
+              data-testid="link-topbar-listen"
             >
-              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Contact Me</span>
+              <Music className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Listen Here</span>
             </Link>
           </div>
         </div>
