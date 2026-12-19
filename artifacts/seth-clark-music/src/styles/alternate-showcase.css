@@ -37,13 +37,9 @@
     linear-gradient(0deg, rgba(9,17,25,.86) 0%, transparent 29%, transparent 72%, rgba(15,14,23,.36) 100%);
 }
 .as-signal {
-  position: absolute; z-index: -1; width: 100%; height: clamp(180px, 28vw, 340px);
-  top: 46%; left: 0; opacity: .8; pointer-events: none;
-  animation: as-breathe 8s ease-in-out infinite alternate;
-}
-@keyframes as-breathe {
-  from { opacity: .48; transform: translateY(8px); }
-  to { opacity: .84; transform: translateY(-8px); }
+  position: absolute; z-index: -1; width: 100%; height: clamp(200px, 28vw, 320px);
+  top: 44%; left: 0; opacity: .92; pointer-events: none;
+  display: block;
 }
 .as-content {
   position: relative; z-index: 1; display: flex; flex-direction: column;
