@@ -58,6 +58,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Explore Seth Peter Clark’s music—from intimate solo fingerstyle guitar to expansive electronica, percussion orchestras, Mutation Synthesis, and science-fiction sound worlds.',
     canonicalPath: '/',
     ogType: 'website',
+    ogImage: `${SITE_URL}/images/og/og-image-home.png`,
+    ogImageAlt: 'Seth Peter Clark Music logo beside a collage of album artwork.',
     h1: 'Two paths. One musical life.',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -83,6 +85,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Meet Seth Peter Clark and discover the acoustic fingerstyle guitar roots, SUNY Albany and Mills College electronic studies, and creative ideas behind his four albums.',
     canonicalPath: '/about-me',
     ogType: 'profile',
+    ogImage: `${SITE_URL}/images/og/og-image-about.png`,
+    ogImageAlt: 'Portrait of Seth Peter Clark with his official music logo and a studio background.',
     h1: 'My journey. Two paths.',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -112,6 +116,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Follow Seth Peter Clark’s complete musical journey from classical guitar lessons in upstate New York to SUNY Albany, Mills College, and experimental sound synthesis.',
     canonicalPath: '/about-me/the-complete-journey',
     ogType: 'article',
+    ogImage: `${SITE_URL}/images/og/og-image-twopaths.png`,
+    ogImageAlt: 'Seth Peter Clark’s portrait with guitar strings, sheet music, and imagery representing his musical journey.',
     h1: 'The Complete Journey',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -148,6 +154,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Explore four collections by Seth Peter Clark: Promethean Conception, All New Good Songs for Guitar, Mantis, and Electronica For Mammals—with track stories and videos.',
     canonicalPath: '/albums',
     ogType: 'website',
+    ogImage: `${SITE_URL}/images/og/og-image-albums.png`,
+    ogImageAlt: 'Seth Peter Clark Music logo beside four panels representing his album collections.',
     h1: 'Albums & Collections',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -178,6 +186,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Discover Promethean Conception—23 electronic works by Seth Peter Clark combining solo keyboard, Electronic Percussion Orchestra, and Direct Digital Synthesis.',
     canonicalPath: '/albums/promethean-conception',
     ogType: 'music.album',
+    ogImage: `${SITE_URL}/images/og/og-image-promethian.png`,
+    ogImageAlt: 'Promethean Conception title and official music logo beside a surreal blue and rose landscape with monoliths.',
     h1: 'Promethean Conception',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -210,6 +220,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Explore All New Good Songs for Guitar—14 solo steel-string fingerstyle guitar compositions by Seth Peter Clark inspired by family, friendship, animals, and memory.',
     canonicalPath: '/albums/all-new-good-songs-for-guitar',
     ogType: 'music.album',
+    ogImage: `${SITE_URL}/images/og/og-image-gosongsforguitar.png`,
+    ogImageAlt: 'All New Good Songs for Guitar title and official music logo beside a warmly lit acoustic guitar.',
     h1: 'All New Good Songs for Guitar',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -242,6 +254,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Enter Mantis—Seth Peter Clark’s 15-part experimental electronic sound collage built around Mutation Synthesis, transformed waveforms, and trance-like focus.',
     canonicalPath: '/albums/mantis',
     ogType: 'music.album',
+    ogImage: `${SITE_URL}/images/og/og-image-mantis.png`,
+    ogImageAlt: 'Mantis title and official music logo beside the album’s textured green, blue, and orange animal-face artwork.',
     h1: 'Mantis',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -274,6 +288,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Hear four pre-release tracks from Electronica For Mammals—a collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller with electronic percussion orchestra.',
     canonicalPath: '/albums/electronica-for-mammals',
     ogType: 'music.album',
+    ogImage: `${SITE_URL}/images/og/og-image-electronica-for-mammals.png`,
+    ogImageAlt: 'Electronica for Mammals title and official music logo beside colorful abstract electronic artwork.',
     h1: 'Electronica For Mammals',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -310,6 +326,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Browse 39 original visual works, portraits, speculative landscapes, and digital experiments by Seth Peter Clark that accompany and extend his music.',
     canonicalPath: '/gallery',
     ogType: 'website',
+    ogImage: `${SITE_URL}/images/og/og-image-gallery.png`,
+    ogImageAlt: 'Seth Peter Clark Visual Worlds Gallery — original visual works and artwork accompanying his music.',
     h1: 'Visual Worlds Gallery',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -344,6 +362,8 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       'Get in touch with Seth Peter Clark for sync licensing, collaborations, commissions, press inquiries, concert bookings, or listener notes.',
     canonicalPath: '/contact',
     ogType: 'website',
+    ogImage: `${SITE_URL}/images/og/og-image-contact-page.png`,
+    ogImageAlt: 'Seth Peter Clark Music logo with an envelope, speech bubble, and studio microphone.',
     h1: 'Contact Seth Peter Clark',
     jsonLd: {
       '@context': 'https://schema.org',
