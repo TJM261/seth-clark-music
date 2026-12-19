@@ -147,13 +147,16 @@ export default function CookieConsentBar() {
       <div className="scm-cookie-inner">
         <div className="scm-cookie-copy">
           <div className="scm-cookie-title">
-            <Cookie size={16} aria-hidden="true" />
-            <span>
-              We use cookies for core functionality &amp; optional preferences.{' '}
-              <Link href="/privacy-policy">Privacy</Link> ·{' '}
-              <Link href="/terms-of-service">Terms</Link>
-            </span>
+            <Cookie size={18} aria-hidden="true" />
+            <strong>Your Privacy &amp; Cookie Choices (GDPR)</strong>
           </div>
+          <p className="scm-cookie-desc">
+            Seth Peter Clark Music uses strictly necessary security checks for
+            forms, and optional cookies for accessibility preferences and site
+            analytics. Choose your preference below or review our{' '}
+            <Link href="/privacy-policy">Privacy Policy</Link> and{' '}
+            <Link href="/terms-of-service">Terms of Service</Link>.
+          </p>
         </div>
 
         {showCustomize && (
@@ -224,14 +227,14 @@ export default function CookieConsentBar() {
                 className="scm-cookie-primary"
                 onClick={() => saveChoice('all', true, true)}
               >
-                Accept All
+                Accept All Cookies
               </button>
               <button
                 type="button"
                 className="scm-cookie-outline"
                 onClick={() => saveChoice('limited', true, false)}
               >
-                Limited
+                Accept Limited Cookies
               </button>
               <button
                 type="button"
@@ -245,7 +248,7 @@ export default function CookieConsentBar() {
                 className="scm-cookie-ghost"
                 onClick={() => setShowCustomize(true)}
               >
-                <SlidersHorizontal size={13} /> Customize
+                <SlidersHorizontal size={14} /> Customize
               </button>
             </>
           )}
