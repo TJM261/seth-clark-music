@@ -125,7 +125,7 @@ export default function ShowcaseStrings() {
       }
 
       const splitX = width * 0.45;
-      const step = Math.max(4, Math.round(width / 220));
+      const step = Math.max(2, Math.round(width / 460));
 
       for (let idx = 0; idx < strings.length; idx++) {
         const s = strings[idx];
@@ -133,37 +133,39 @@ export default function ShowcaseStrings() {
         if (!reducedMotion) {
           s.phase += dt * s.freq;
           // Gentle exponential decay with a soft ambient floor so lines always feel alive
-          s.amplitude = Math.max(0.14, s.amplitude * Math.exp(-s.damping * dt));
+          s.amplitude = Math.max(0.16, s.amplitude * Math.exp(-s.damping * dt));
         }
 
         const baseY = height * s.baseRatio;
         const maxGuitarDeflect = Math.min(20, height * 0.085) * s.amplitude;
-        const maxWaveDeflect = Math.min(34, height * 0.15) * (0.35 + 0.65 * s.amplitude);
+        const maxWaveDeflect = Math.min(46, height * 0.2) * (0.45 + 0.55 * s.amplitude);
 
         // Soft outer glow pass when plucked
         if (s.amplitude > 0.25) {
           ctx.beginPath();
           for (let x = 0; x <= width; x += step) {
-            const y = computeY(x, width, splitX, baseY, s, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
+            const y = computeY(x, width, splitX, baseY, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = strokeGrad;
-          ctx.globalAlpha = Math.min(0.24, (s.amplitude - 0.15) * 0.35);
-          ctx.lineWidth = s.thickness * 3.8;
+          ctx.globalAlpha = Math.min(0.22, (s.amplitude - 0.15) * 0.32);
+          ctx.lineWidth = s.thickness * 3.4;
+          ctx.lineJoin = 'miter';
           ctx.stroke();
         }
 
         // Main crisp string / waveform path
         ctx.beginPath();
         for (let x = 0; x <= width; x += step) {
-          const y = computeY(x, width, splitX, baseY, s, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
+          const y = computeY(x, width, splitX, baseY, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = strokeGrad;
-        ctx.globalAlpha = 0.88;
+        ctx.globalAlpha = 0.9;
         ctx.lineWidth = s.thickness;
+        ctx.lineJoin = 'miter';
         ctx.stroke();
       }
 
@@ -176,6 +178,7 @@ export default function ShowcaseStrings() {
       splitX: number,
       baseY: number,
       s: StringState,
+      idx: number,
       t: number,
       maxGuitarDeflect: number,
       maxWaveDeflect: number,
@@ -183,13 +186,12 @@ export default function ShowcaseStrings() {
     ) {
       const u = x / w;
 
-      // Blend factor: 0 on acoustic left (taut vibrating guitar string), 1 on electronic right (audio waveform)
-      const morph = smoothstep(0.36, 0.56, u);
+      // Blend factor: 0 on acoustic left (taut vibrating guitar string), 1 on electronic right (musical audio waveform)
+      const morph = smoothstep(0.38, 0.53, u);
 
       // 1. Acoustic guitar string standing wave (pinned cleanly at left nut x=0 and bridge around splitX)
       const acousticNorm = Math.min(1, x / Math.max(1, splitX * 1.15));
       const stringEnvelope = Math.sin(Math.PI * acousticNorm);
-      // Fundamental + subtle 2nd & 3rd overtone shimmer
       const vibration = isStatic
         ? 0.25 * stringEnvelope
         : (Math.sin(s.phase) * 0.72 +
@@ -198,15 +200,28 @@ export default function ShowcaseStrings() {
           stringEnvelope;
       const guitarOffset = vibration * maxGuitarDeflect;
 
-      // 2. Electronic audio waveform (smooth multi-harmonic traveling wave modulated by a calm envelope)
-      const rightNorm = Math.max(0, (x - splitX * 0.8) / Math.max(1, w - splitX * 0.8));
-      const waveWindow = Math.sin(Math.PI * Math.min(1, rightNorm)) * 0.85 + 0.15;
-      const phaseOffset = isStatic ? 0 : t * s.waveSpeed;
-      const waveSignal =
-        Math.sin(x * s.waveFreq - phaseOffset) * 0.58 +
-        Math.sin(x * s.waveFreq * 1.92 - phaseOffset * 1.35 + s.baseRatio * 8) * 0.28 +
-        Math.sin(x * s.waveFreq * 0.52 + phaseOffset * 0.55) * 0.14;
-      const waveOffset = waveSignal * waveWindow * maxWaveDeflect;
+      // 2. Crisp, jagged musical audio waveform (high-frequency audio carrier + rhythmic transient bursts)
+      const rightNorm = Math.max(0, (x - splitX * 0.85) / Math.max(1, w - splitX * 0.85));
+      const edgeFade = Math.sin(Math.PI * Math.min(1, rightNorm));
+      const time = isStatic ? 1.4 : t;
+
+      // Rhythmic audio phrase / transient bursts moving across the right side
+      const burst1 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.017 - time * 2.6 + idx * 1.7), 2.4);
+      const burst2 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.039 - time * 4.1 + idx * 2.9), 3.2);
+      const burst3 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.009 + time * 1.3 + idx * 0.9), 1.6);
+      const phraseEnvelope = (0.14 + 0.58 * burst1 + 0.42 * burst2) * (0.55 + 0.45 * burst3);
+
+      // Jagged high-frequency audio carrier (sharp triangle peaks + crisp upper harmonics)
+      const p1 = x * (0.17 + idx * 0.025) - time * (11.5 + idx * 1.8);
+      const p2 = x * (0.31 + idx * 0.035) - time * (16.0 + idx * 2.2) + idx * 1.3;
+      const p3 = x * (0.53 + idx * 0.04) + time * (9.0 + idx * 1.1);
+      const tri1 = (2 / Math.PI) * Math.asin(Math.sin(p1));
+      const tri2 = (2 / Math.PI) * Math.asin(Math.sin(p2));
+      const carrier = tri1 * 0.52 + tri2 * 0.32 + Math.sin(p3) * 0.16;
+
+      // Accentuate jagged spikes slightly for authentic DAW / audio waveform feel
+      const spiked = Math.sign(carrier) * Math.pow(Math.abs(carrier), 0.78);
+      const waveOffset = spiked * phraseEnvelope * edgeFade * maxWaveDeflect;
 
       return baseY + guitarOffset * (1 - morph) + waveOffset * morph;
     }
