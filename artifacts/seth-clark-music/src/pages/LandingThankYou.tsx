@@ -1,5 +1,5 @@
 import { Link, useRoute } from 'wouter';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
 import { LANDING_PAGE_BY_SLUG } from '@/data/landing-pages';
 import '../styles/resources.css';
 
@@ -25,6 +25,26 @@ export default function LandingThankYou() {
                 ? page.thankYouBody
                 : 'Your submission has been recorded. Explore Seth Peter Clark’s acoustic guitar and electronic albums below.'}
             </p>
+
+            {page?.downloadUrl && (
+              <div style={{ marginBottom: 28 }}>
+                <a
+                  href={page.downloadUrl}
+                  download
+                  className="res-btn"
+                  style={{
+                    background: '#edbf8b',
+                    color: '#230c28',
+                    borderColor: '#d7a977',
+                    fontWeight: 700,
+                    padding: '14px 24px',
+                  }}
+                >
+                  <Download size={18} aria-hidden="true" />
+                  <span>{page.downloadLabel || 'Download PDF Guide'}</span>
+                </a>
+              </div>
+            )}
 
             {page && page.featuredTracks.length > 0 && (
               <div

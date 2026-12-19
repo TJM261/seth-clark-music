@@ -409,6 +409,12 @@ const LANDING_ROUTE_SEO: Record<string, PageSeoConfig> = Object.fromEntries(
       description: lp.subtitle,
       canonicalPath: lp.path,
       ogType: 'article' as const,
+      ...(lp.category === 'companions'
+        ? {
+            ogImage: `${SITE_URL}/images/og/og-image-home.png`,
+            ogImageAlt: `${lp.title} — Seth Peter Clark Music.`,
+          }
+        : {}),
       h1: lp.headline,
       jsonLd: {
         '@context': 'https://schema.org',

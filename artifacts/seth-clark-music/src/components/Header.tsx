@@ -68,41 +68,12 @@ const ABOUT_CHILDREN = [
   },
 ];
 
-const RESOURCE_CHILDREN = [
-  {
-    label: 'All Listening Resources',
-    description: 'Browse all 14 listening packs, guides, stories, and kits.',
-    href: '/resources',
-  },
-  {
-    label: 'Start Here: Guitar + Electronic',
-    description: 'Choose your listening path with two contrasting works.',
-    href: '/start-here',
-  },
-  {
-    label: 'The Fingerstyle Listening Pack',
-    description: 'Three solo guitar works with tuning notes and stories.',
-    href: '/fingerstyle-listening-pack',
-  },
-  {
-    label: 'The Sound Laboratory',
-    description: 'Plain-language field notes on Mutation & granular synthesis.',
-    href: '/sound-laboratory',
-  },
-  {
-    label: 'Open Tunings, Open Possibilities',
-    description: 'Open G, Open C, DADGAD, and standard tuning listening guide.',
-    href: '/open-tunings',
-  },
-  {
-    label: 'Press + Performance Kit',
-    description: 'Bios, portraits, technical summary, and presenter inquiries.',
-    href: '/press-performance',
-  },
-];
-
 const RESOURCE_PATHS = [
   '/resources',
+  '/promethean-conception-album-companion',
+  '/all-new-good-songs-for-guitar-album-companion',
+  '/mantis-album-companion',
+  '/electronica-for-mammals-preview-guide',
   '/start-here',
   '/fingerstyle-listening-pack',
   '/pet-tiger-story',
@@ -169,7 +140,7 @@ const SOCIAL_LINKS = [
   },
 ];
 
-type DesktopMenuKey = 'home' | 'about' | 'albums' | 'resources' | null;
+type DesktopMenuKey = 'home' | 'about' | 'albums' | null;
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -177,7 +148,6 @@ export default function Header() {
   const [mobileHomeOpen, setMobileHomeOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileAlbumsOpen, setMobileAlbumsOpen] = useState(false);
-  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
   const [location] = useLocation();
   const navCloseTimer = useRef<number | null>(null);
 
@@ -214,7 +184,6 @@ export default function Header() {
     setMobileHomeOpen(false);
     setMobileAboutOpen(false);
     setMobileAlbumsOpen(false);
-    setMobileResourcesOpen(false);
   }, [location]);
 
   useEffect(() => {
@@ -453,11 +422,7 @@ export default function Header() {
               </Link>
             </div>
 
-            <div
-              className={`scm-nav-item ${openMenu === 'resources' ? 'is-menu-open' : ''}`}
-              onMouseEnter={() => openNavMenu('resources')}
-              onMouseLeave={scheduleNavClose}
-            >
+            <div className="scm-nav-item">
               <Link
                 href="/resources"
                 className="scm-nav-link"
@@ -466,31 +431,7 @@ export default function Header() {
                 onClick={closeAllMenus}
               >
                 Resources
-                <ChevronDown className="scm-nav-chevron ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
-
-              <div
-                className="scm-dropdown scm-dropdown--resources"
-                onMouseEnter={() => openNavMenu('resources')}
-                onMouseLeave={scheduleNavClose}
-              >
-                <div className="scm-dropdown-panel">
-                  <div className="scm-dropdown-list">
-                    {RESOURCE_CHILDREN.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="scm-dropdown-link"
-                        aria-current={location === child.href ? 'page' : undefined}
-                        onClick={closeAllMenus}
-                      >
-                        <span className="scm-dropdown-title">{child.label}</span>
-                        <span className="scm-dropdown-desc">{child.description}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="scm-nav-item">
@@ -621,29 +562,9 @@ export default function Header() {
           </div>
 
           <div className="scm-mobile-item">
-            <div className="flex items-center justify-between">
-              <Link href="/resources" className="scm-mobile-link" aria-current={isResourcesActive ? 'page' : undefined}>
-                Resources
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
-                className="scm-mobile-expand"
-                aria-expanded={mobileResourcesOpen}
-                aria-label="Toggle Resources submenu"
-              >
-                <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${mobileResourcesOpen ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
-            {mobileResourcesOpen && (
-              <div className="scm-mobile-sublist">
-                {RESOURCE_CHILDREN.map((child) => (
-                  <Link key={child.href} href={child.href} className="scm-mobile-sublink">
-                    {child.label}
-                  </Link>
-                ))}
-              </div>
-            )}
+            <Link href="/resources" className="scm-mobile-link" aria-current={isResourcesActive ? 'page' : undefined}>
+              Resources
+            </Link>
           </div>
 
           <div className="scm-mobile-item">

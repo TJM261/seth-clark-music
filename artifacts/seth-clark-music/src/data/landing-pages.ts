@@ -1,4 +1,5 @@
 export type ResourceCategory =
+  | 'companions'
   | 'acoustic'
   | 'electronic'
   | 'stories'
@@ -44,6 +45,8 @@ export interface LandingPageConfig {
   extraFields: LandingFormField[];
   thankYouHeading: string;
   thankYouBody: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
 }
 
 const ART_PROMETHEAN =
@@ -56,6 +59,311 @@ const ART_MAMMALS =
   '/images/bagallery/original/nirvana-2012.jpeg';
 
 export const LANDING_PAGES: LandingPageConfig[] = [
+  {
+    slug: 'promethean-conception-album-companion',
+    path: '/promethean-conception-album-companion',
+    thankYouPath: '/thank-you/promethean-conception-album-companion',
+    category: 'companions',
+    categoryLabel: 'Album Companion PDF',
+    badge: '30-Page PDF',
+    title: 'Promethean Conception: Behind the Music Album Companion',
+    headline: 'Step inside Promethean Conception.',
+    subtitle:
+      'A complete 30-page illustrated companion to Seth Peter Clark’s 23-track debut electronica collection—featuring track-by-track stories, compositional notes, listening invitations, and direct links & QR codes to every official video.',
+    heroImage: ART_PROMETHEAN,
+    deliverableSummary:
+      'Completed 30-page PDF covering all 23 compositions, Seth’s journey, album architecture, listening cues, and official video links',
+    audienceLabel: 'Electronic & Experimental Listeners',
+    highlights: [
+      'Complete track-by-track stories for all 23 compositions—from The Great Green Boat Race to There Were Bees Everywhere… (2026)',
+      'Clear guide to the album’s three compositional modes: solo keyboard, Electronic Percussion Orchestra, and Direct Digital Synthesis',
+      'Behind-the-scenes history of Environmentalism Into the Nineties: The Ents March on Washington, Mills College, and the Korg Wavestation',
+      'Interactive clickable contents, listening prompts (“Try This While Listening”), original-note links, and QR codes for every track video',
+    ],
+    storyHeading: 'Melody, rhythm, and transformation across 23 works',
+    storyParagraphs: [
+      'Promethean Conception gathers Seth Peter Clark’s first major electronic collection into three distinct approaches: generative and melodic keyboard works, invented ensembles built through the Electronic Percussion Orchestra, and radical transformations of recorded material through Direct Digital Synthesis.',
+      'This 30-page Album Companion opens with Seth’s biography, key turning points from SUNY Albany and Intelligent Music to Mills College, and a structural map of the album—then gives every single composition its own page with the story behind the piece, how it was made, and a focused listening invitation.',
+    ],
+    featuredTracks: [
+      {
+        title: 'The Great Green Boat Race',
+        album: 'Promethean Conception · Track 01',
+        note: 'Generative piano built with Joel Chadabe’s M software.',
+        href: '/albums/promethean-conception?track=the-great-green-boat-race',
+      },
+      {
+        title: 'Mandible Chatter',
+        album: 'Promethean Conception · Track 03',
+        note: 'A jaw harp enlarged with phase vocoding and ring modulation.',
+        href: '/albums/promethean-conception?track=mandible-chatter',
+      },
+      {
+        title: 'Heard From Afar',
+        album: 'Promethean Conception · Track 05',
+        note: 'First distant percussion signal of the marching forest.',
+        href: '/albums/promethean-conception?track=heard-from-afar',
+      },
+      {
+        title: 'Charlie Brown Superman',
+        album: 'Promethean Conception · Track 07',
+        note: 'A January 1st jazz-inspired piano breakthrough.',
+        href: '/albums/promethean-conception?track=charlie-brown-superman',
+      },
+    ],
+    formTitle: 'Download the 30-Page Album Companion PDF',
+    formSubtitle:
+      'Enter your name and email for instant access to the complete Promethean Conception companion guide.',
+    ctaLabel: 'Get the Album Companion',
+    optInLabel:
+      'Yes, send me Seth’s monthly listener newsletter and future companion guides.',
+    extraFields: [
+      {
+        key: 'favoriteMode',
+        label: 'Which side of Promethean Conception draws you in most?',
+        type: 'select',
+        options: [
+          'Keyboard & generative piano works',
+          'Electronic Percussion Orchestra & narrative rhythms',
+          'Direct Digital Synthesis & sound transformation',
+          'All three approaches together',
+        ],
+      },
+    ],
+    thankYouHeading: 'Your Promethean Conception Companion is ready.',
+    thankYouBody:
+      'Download the complete 30-page PDF below—complete with clickable track chapters, listening invitations, and official video links for all 23 compositions.',
+    downloadUrl: '/downloads/promethean-conception-album-companion.pdf',
+    downloadLabel: 'Download Promethean Conception PDF (30 pages)',
+  },
+  {
+    slug: 'all-new-good-songs-for-guitar-album-companion',
+    path: '/all-new-good-songs-for-guitar-album-companion',
+    thankYouPath: '/thank-you/all-new-good-songs-for-guitar-album-companion',
+    category: 'companions',
+    categoryLabel: 'Album Companion PDF',
+    badge: '21-Page PDF',
+    title: 'All New Good Songs for Guitar: Behind the Music Album Companion',
+    headline: 'Discover the people inside every guitar piece.',
+    subtitle:
+      'A 21-page illustrated companion to Seth Peter Clark’s 14 solo steel-string fingerstyle compositions—sharing the relationships, dedications, four documented tunings, and November 2021 Oneonta studio stories behind every track.',
+    heroImage: ART_GUITAR,
+    deliverableSummary:
+      'Completed 21-page PDF covering all 14 guitar compositions, four tunings (Standard, Open G, Open C, DADGAD), listening cues, and video links',
+    audienceLabel: 'Fingerstyle Guitar & Story Listeners',
+    highlights: [
+      'Track-by-track stories for all 14 solo fingerstyle compositions—from A Song For Smiling Pete and Alice The Inquisitive to Little Town and Pet Tiger',
+      'Exact tuning documentation for every track across Standard (EADGBE), Open G (DGDGBD), Open C (CGCGCE), and DADGAD',
+      'Studio notes from the November 20–21, 2021 single-take Oneonta sessions recorded and mixed with Jerid Goss',
+      'Clickable listening map, reflective prompts (“Try This While Listening”), and direct links & QR codes to every official video',
+    ],
+    storyHeading: 'A personal songbook carried on six strings',
+    storyParagraphs: [
+      'All New Good Songs for Guitar translates personal relationships—a father’s dependable smile, a grandmother’s curiosity in Davis, California, an evening walk through Oneonta, a sister’s birthday gift, and the returning presence of a Pet Tiger—into instrumental solo guitar music.',
+      'This 21-page companion pairs Seth’s musical journey (from classical study and Tony Sano’s alternate tunings to writing with Grant Miller in the Bay Area) with individual pages for all 14 pieces, making it an ideal read alongside the album.',
+    ],
+    featuredTracks: [
+      {
+        title: 'A Song For Smiling Pete',
+        album: 'All New Good Songs for Guitar · Track 01',
+        note: 'Open G (DGDGBD) road-trip tribute to Seth’s father, Peter Clark.',
+        href: '/albums/all-new-good-songs-for-guitar?track=a-song-for-smiling-pete',
+      },
+      {
+        title: 'Alice The Inquisitive',
+        album: 'All New Good Songs for Guitar · Track 03',
+        note: 'Open C (CGCGCE) portrait of Seth’s paternal grandmother.',
+        href: '/albums/all-new-good-songs-for-guitar?track=alice-the-inquisitive',
+      },
+      {
+        title: 'Little Town',
+        album: 'All New Good Songs for Guitar · Track 06',
+        note: 'Standard tuning evening walk through Oneonta, New York.',
+        href: '/albums/all-new-good-songs-for-guitar?track=little-town',
+      },
+      {
+        title: 'Pet Tiger',
+        album: 'All New Good Songs for Guitar · Track 14',
+        note: 'The closing work behind the album’s central metaphor.',
+        href: '/albums/all-new-good-songs-for-guitar?track=pet-tiger',
+      },
+    ],
+    formTitle: 'Download the 21-Page Guitar Companion PDF',
+    formSubtitle:
+      'Enter your name and email for instant access to the complete All New Good Songs for Guitar companion guide.',
+    ctaLabel: 'Get the Album Companion',
+    optInLabel:
+      'Yes, send me Seth’s monthly listener newsletter and future acoustic guitar notes.',
+    extraFields: [
+      {
+        key: 'playsGuitar',
+        label: 'Do you play acoustic or fingerstyle guitar?',
+        type: 'select',
+        options: [
+          'Yes — I play fingerstyle / alternate tunings',
+          'Yes — I play in standard tuning',
+          'No — I just love listening to solo guitar',
+        ],
+      },
+    ],
+    thankYouHeading: 'Your Guitar Album Companion is ready.',
+    thankYouBody:
+      'Download the complete 21-page PDF below—covering all 14 compositions, tuning documentation, Oneonta session notes, and official video links.',
+    downloadUrl: '/downloads/all-new-good-songs-for-guitar-album-companion.pdf',
+    downloadLabel: 'Download All New Good Songs for Guitar PDF (21 pages)',
+  },
+  {
+    slug: 'mantis-album-companion',
+    path: '/mantis-album-companion',
+    thankYouPath: '/thank-you/mantis-album-companion',
+    category: 'companions',
+    categoryLabel: 'Album Companion PDF',
+    badge: '22-Page PDF',
+    title: 'Mantis: Behind the Music Album Companion',
+    headline: 'Find your way through the world of Mantis.',
+    subtitle:
+      'A 22-page illustrated companion to Seth Peter Clark’s 15-part experimental sound collage—exploring Mutation Synthesis, granular textures, convolution, the 580-statement title work dedicated to Patty Liu, and listening prompts for every piece.',
+    heroImage: ART_MANTIS,
+    deliverableSummary:
+      'Completed 22-page PDF covering all 15 compositions, Mutation & Granular Synthesis notes, Patty Liu dedication, listening cues, and video links',
+    audienceLabel: 'Experimental & Close-Listening Audiences',
+    highlights: [
+      'Complete track-by-track stories for all 15 compositions—from Mutation and Night Terror to Mantis, Wind, and Stretch Your Face',
+      'Plain-language explanations of Mutation Synthesis (CSOUND waveform switching), granular clouds, phase-vocoder time-stretching, and MAX stochastic rhythms',
+      'The personal story of Seth’s Sunnyvale studio collaboration with Patty Liu and the 580 CSOUND note statements inspired by Oakland’s 580 Freeway',
+      'Clickable listening map, focused listening invitations, original-note links, and QR codes to every official track video',
+    ],
+    storyHeading: 'A sound laboratory built for sustained attention',
+    storyParagraphs: [
+      'Mantis is designed as a fifteen-part listening environment rather than background music—a place to follow subtle shifts in timbre, grain, density, and transformed recordings.',
+      'This 22-page companion traces how Seth developed Mutation Synthesis with Patty Liu in the mid-1990s while teaching sound design at Cogswell, then walks through all 15 compositions in their published sequence with studio methods and reflective listening invitations.',
+    ],
+    featuredTracks: [
+      {
+        title: 'Mutation',
+        album: 'Mantis · Track 01',
+        note: 'Rapidly switched simple waveforms producing complex composite spectra.',
+        href: '/albums/mantis?track=mutation',
+      },
+      {
+        title: 'Mantis',
+        album: 'Mantis · Track 03',
+        note: '580 CSOUND note statements dedicated to collaborator Patty Liu.',
+        href: '/albums/mantis?track=mantis',
+      },
+      {
+        title: 'From the Druid Sun',
+        album: 'Mantis · Track 06',
+        note: 'Atonal pitch set and asynchronous digital delays recovered from archive tapes.',
+        href: '/albums/mantis?track=from-the-druid-sun',
+      },
+      {
+        title: 'Wind',
+        album: 'Mantis · Track 07',
+        note: 'MAX stochastic rhythms inspired by Charlie Bremer’s outdoor wind harps.',
+        href: '/albums/mantis?track=wind',
+      },
+    ],
+    formTitle: 'Download the 22-Page Mantis Companion PDF',
+    formSubtitle:
+      'Enter your name and email for instant access to the complete Mantis companion guide.',
+    ctaLabel: 'Get the Album Companion',
+    optInLabel:
+      'Yes, send me Seth’s monthly listener newsletter and synthesis notes.',
+    extraFields: [
+      {
+        key: 'listeningSetup',
+        label: 'How do you usually listen to experimental electronic music?',
+        type: 'select',
+        options: [
+          'Headphones for close, focused listening',
+          'Studio monitors or home stereo',
+          'Exploring out of curiosity about synthesis & sound design',
+        ],
+      },
+    ],
+    thankYouHeading: 'Your Mantis Album Companion is ready.',
+    thankYouBody:
+      'Download the complete 22-page PDF below—covering all 15 compositions, Mutation Synthesis notes, Patty Liu’s dedication, and official video links.',
+    downloadUrl: '/downloads/mantis-album-companion.pdf',
+    downloadLabel: 'Download Mantis Album Companion PDF (22 pages)',
+  },
+  {
+    slug: 'electronica-for-mammals-preview-guide',
+    path: '/electronica-for-mammals-preview-guide',
+    thankYouPath: '/thank-you/electronica-for-mammals-preview-guide',
+    category: 'companions',
+    categoryLabel: 'Album Companion PDF',
+    badge: '10-Page PDF',
+    title: 'Electronica For Mammals: Four-Track Preview Guide',
+    headline: 'A first listen to Electronica For Mammals.',
+    subtitle:
+      'A 10-page Four-Track Preview Guide to the developing collaborative electronic project by Seth Clark, Hugo Keith, and Grant Miller—tracing the 1992 Oakland tape recovery and all four public preview tracks while the full album and official cover take shape.',
+    heroImage: ART_MAMMALS,
+    deliverableSummary:
+      'Completed 10-page Preview Guide PDF covering all 4 public previews, the 1992 Oakland tape recovery, collaborator credits, and video links',
+    audienceLabel: 'Electronic Percussion & Release Followers',
+    highlights: [
+      'Complete stories and studio notes for all four public preview tracks: GUESSWHAT? (Alt), On the Third Afternoon, She Sighed (Alt), Breaching, and Me&You',
+      'The remarkable archive timeline: 1990 San Francisco foghorn walks, May 1992 Oakland sessions with Mark LeMaire, a 2015 Oneonta reunion, and Hugo Keith’s 2024 DAT player revival',
+      'Technical notes on Atari 1040 ST MIDI composition, Roland MT-32 whale-song pitch bends, asynchronous digital delays, and bent electronic percussion',
+      'Direct links & QR codes to all four official preview videos (temporary project imagery shown; full release and official album cover forthcoming)',
+    ],
+    storyHeading: 'Recovered tapes, three collaborators, and a project taking shape',
+    storyParagraphs: [
+      'Electronica For Mammals brings Seth Clark, Hugo Keith, and Grant Miller together around electronic percussion orchestra, synthesized textures, and newly recovered May 1992 Oakland recordings that Seth once feared were lost forever.',
+      'This 10-page Four-Track Preview Guide introduces the four untouched preview versions currently available to hear while the complete album, expanded track collection, and official cover art continue to develop.',
+    ],
+    featuredTracks: [
+      {
+        title: 'GUESSWHAT? (Alt)',
+        album: 'Electronica For Mammals · Preview 01',
+        note: 'Untouched May 1992 Oakland original with electronically bent percussion.',
+        href: '/albums/electronica-for-mammals',
+      },
+      {
+        title: 'On the Third Afternoon, She Sighed (Alt)',
+        album: 'Electronica For Mammals · Preview 02',
+        note: 'Expressionist dream sequence built on atonal pitches and asynchronous delays.',
+        href: '/albums/electronica-for-mammals',
+      },
+      {
+        title: 'Breaching',
+        album: 'Electronica For Mammals · Preview 03',
+        note: 'Roland MT-32 whale-song saxophone bends paired with Grant Miller’s melody.',
+        href: '/albums/electronica-for-mammals',
+      },
+      {
+        title: 'Me&You',
+        album: 'Electronica For Mammals · Preview 04',
+        note: 'Born from 1990 San Francisco foghorn walks on Atari 1040 ST & MT-32.',
+        href: '/albums/electronica-for-mammals',
+      },
+    ],
+    formTitle: 'Download the 10-Page Four-Track Preview Guide',
+    formSubtitle:
+      'Enter your name and email for instant access to the Preview Guide PDF and optional release updates when the full album arrives.',
+    ctaLabel: 'Get the Four-Track Preview Guide',
+    optInLabel:
+      'Yes, notify me when the full Electronica For Mammals album and official cover are announced.',
+    extraFields: [
+      {
+        key: 'updatePreference',
+        label: 'What updates would you like for Electronica For Mammals?',
+        type: 'select',
+        options: [
+          'Major release announcements + monthly newsletter',
+          'Release-only notice when the full album drops',
+          'Just the Preview Guide PDF for now',
+        ],
+      },
+    ],
+    thankYouHeading: 'Your Four-Track Preview Guide is ready.',
+    thankYouBody:
+      'Download the complete 10-page Preview Guide PDF below—covering the 1992 Oakland tape recovery, collaborator notes, and listening links for all four public previews.',
+    downloadUrl: '/downloads/electronica-for-mammals-preview-guide.pdf',
+    downloadLabel: 'Download Electronica For Mammals Preview Guide PDF (10 pages)',
+  },
   {
     slug: 'start-here',
     path: '/start-here',

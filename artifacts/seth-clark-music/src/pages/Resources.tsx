@@ -12,6 +12,10 @@ type FilterId = 'all' | ResourceCategory;
 const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'all', label: `All Resources (${LANDING_PAGES.length})` },
   {
+    id: 'companions',
+    label: `Album Companion PDFs (${LANDING_PAGES.filter((p) => p.category === 'companions').length})`,
+  },
+  {
     id: 'acoustic',
     label: `Acoustic & Fingerstyle (${LANDING_PAGES.filter((p) => p.category === 'acoustic').length})`,
   },
@@ -47,7 +51,7 @@ export default function Resources() {
           </span>
           <h1>Resources for Curious Listeners</h1>
           <p className="res-hero-sub">
-            Explore fourteen dedicated listening packs, tuning references, synthesis field notes, archive stories, and presenter kits crafted around Seth Peter Clark’s acoustic guitar and electronic catalog.
+            Explore four complete downloadable Album Companion PDFs plus fourteen listening packs, tuning references, synthesis field notes, archive stories, and presenter kits crafted around Seth Peter Clark’s acoustic guitar and electronic catalog.
           </p>
           <div className="res-hero-actions">
             <Link href="/start-here" className="res-btn">

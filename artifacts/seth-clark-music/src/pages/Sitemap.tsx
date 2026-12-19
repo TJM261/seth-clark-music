@@ -48,7 +48,7 @@ const SITEMAP_GROUPS: SitemapGroup[] = [
         label: 'Resources',
         href: '/resources',
         description:
-          'Fourteen dedicated listening packs, tuning guides, synthesis field notes, archive stories, and presenter kits.',
+          'Four downloadable Album Companion PDFs plus fourteen listening packs, tuning guides, synthesis field notes, archive stories, and presenter kits.',
       },
       {
         label: 'Contact Us',
