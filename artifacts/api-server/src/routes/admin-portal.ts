@@ -13,6 +13,7 @@ import {
   verifyPassword,
   verifySessionToken,
 } from "../lib/admin-auth";
+import { getMailDeliveryStatus } from "../lib/mail-sender";
 
 const router: IRouter = Router();
 
@@ -330,21 +331,12 @@ router.get("/admin/leads", requireAdminAuth, async (req, res) => {
       .from(landingLeadsTable)
       .orderBy(desc(landingLeadsTable.createdAt));
 
-    const smtpConfigured = Boolean(
-      process.env.SMTP_USER?.trim() && process.env.SMTP_PASS?.trim(),
-    );
-    const recipientEmail =
-      process.env.CONTACT_TO_EMAIL?.trim() ||
-      process.env.SMTP_USER?.trim() ||
-      "";
+    const emailStatus = await getMailDeliveryStatus();
 
     res.json({
       ok: true,
       leads,
-      emailStatus: {
-        smtpConfigured,
-        recipientEmail,
-      },
+      emailStatus,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to load form submissions");

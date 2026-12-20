@@ -1,5 +1,4 @@
 import { Router, type IRouter } from "express";
-import nodemailer from "nodemailer";
 import { z } from "zod/v4";
 import { db, landingLeadsTable } from "@workspace/db";
 import {
@@ -9,6 +8,10 @@ import {
   verifyCaptchaIfConfigured,
 } from "../lib/form-protection";
 import { buildBrandedFormEmail } from "../lib/email-templates";
+import {
+  getRecipientEmail,
+  sendSiteNotificationEmail,
+} from "../lib/mail-sender";
 
 const router: IRouter = Router();
 
@@ -301,74 +304,61 @@ router.post("/landing-lead", async (req, res): Promise<void> => {
     req.log.error({ err, slug: meta.slug }, "Failed to persist landing page lead");
   }
 
-  // Send branded email if SMTP credentials are configured
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
-  const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
-  const smtpPort = Number(process.env.SMTP_PORT?.trim() || "465");
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || smtpUser;
+  // Send branded email via SMTP or connected Replit Gmail integration
+  const toEmail = getRecipientEmail();
+  const extraEntries = Object.entries(data.fields)
+    .filter(([, v]) => v && v.trim().length > 0)
+    .map(([k, v]) => ({
+      label: data.fieldLabels[k] || k,
+      value: v.trim(),
+    }));
 
-  let emailSent = false;
-  if (smtpUser && smtpPass && toEmail) {
-    const extraEntries = Object.entries(data.fields)
-      .filter(([, v]) => v && v.trim().length > 0)
-      .map(([k, v]) => ({
-        label: data.fieldLabels[k] || k,
-        value: v.trim(),
-      }));
+  const utmSummary = [
+    data.utmSource && `source=${data.utmSource}`,
+    data.utmMedium && `medium=${data.utmMedium}`,
+    data.utmCampaign && `campaign=${data.utmCampaign}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
-    const utmSummary = [
-      data.utmSource && `source=${data.utmSource}`,
-      data.utmMedium && `medium=${data.utmMedium}`,
-      data.utmCampaign && `campaign=${data.utmCampaign}`,
-    ]
-      .filter(Boolean)
-      .join(", ");
+  const { html, text } = buildBrandedFormEmail({
+    categoryLabel: "Resource Page Submission",
+    pageTitle: meta.pageTitle,
+    pageUrl: fullLandingUrl,
+    heading: meta.pageTitle,
+    senderName: data.firstName,
+    senderEmail: data.email,
+    fieldRows: [
+      ...extraEntries,
+      { label: "Listener Updates Opt-In", value: optInLabel },
+    ],
+    metaRows: [
+      { label: "Resource Page", value: meta.pageTitle, href: fullLandingUrl },
+      { label: "Requested Deliverable", value: meta.deliverable },
+      ...(utmSummary ? [{ label: "UTM Tracking", value: utmSummary }] : []),
+      ...(data.referrer ? [{ label: "Referrer", value: data.referrer }] : []),
+    ],
+    submittedAtIso,
+  });
 
-    const { html, text } = buildBrandedFormEmail({
-      categoryLabel: "Resource Page Submission",
-      pageTitle: meta.pageTitle,
-      pageUrl: fullLandingUrl,
-      heading: meta.pageTitle,
-      senderName: data.firstName,
-      senderEmail: data.email,
-      fieldRows: [
-        ...extraEntries,
-        { label: "Listener Updates Opt-In", value: optInLabel },
-      ],
-      metaRows: [
-        { label: "Resource Page", value: meta.pageTitle, href: fullLandingUrl },
-        { label: "Requested Deliverable", value: meta.deliverable },
-        ...(utmSummary ? [{ label: "UTM Tracking", value: utmSummary }] : []),
-        ...(data.referrer ? [{ label: "Referrer", value: data.referrer }] : []),
-      ],
-      submittedAtIso,
-    });
+  const mailResult = await sendSiteNotificationEmail({
+    to: toEmail,
+    replyTo: `"${data.firstName.replaceAll('"', "")}" <${data.email}>`,
+    subject,
+    text,
+    html,
+  });
 
-    try {
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpPort === 465,
-        auth: { user: smtpUser, pass: smtpPass },
-      });
-      await transporter.sendMail({
-        from: `"Seth Peter Clark Music" <${smtpUser}>`,
-        to: toEmail,
-        replyTo: `"${data.firstName.replaceAll('"', "")}" <${data.email}>`,
-        subject,
-        text,
-        html,
-      });
-      emailSent = true;
-      req.log.info({ slug: meta.slug, subject }, "Landing page submission email delivered");
-    } catch (err) {
-      req.log.error({ err, slug: meta.slug }, "SMTP delivery failed for landing page lead (lead saved to DB)");
-    }
-  } else {
+  const emailSent = mailResult.sent;
+  if (emailSent) {
     req.log.info(
-      { slug: meta.slug, subject, leadId },
-      "Landing page lead saved to PostgreSQL (SMTP credentials not yet configured)",
+      { slug: meta.slug, subject, provider: mailResult.provider, toEmail },
+      "Landing page submission email delivered",
+    );
+  } else {
+    req.log.warn(
+      { slug: meta.slug, subject, leadId, provider: mailResult.provider, error: mailResult.error },
+      "Landing page lead saved to PostgreSQL (email delivery failed or not configured)",
     );
   }
 

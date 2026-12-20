@@ -1,5 +1,4 @@
 import { Router, type IRouter } from "express";
-import nodemailer from "nodemailer";
 import {
   SendContactMessageBody,
   SendContactMessageResponse,
@@ -12,6 +11,10 @@ import {
   verifyCaptchaIfConfigured,
 } from "../lib/form-protection";
 import { buildBrandedFormEmail } from "../lib/email-templates";
+import {
+  getRecipientEmail,
+  sendSiteNotificationEmail,
+} from "../lib/mail-sender";
 
 const router: IRouter = Router();
 
@@ -117,86 +120,52 @@ router.post("/contact", async (req, res): Promise<void> => {
     req.log.error({ err }, "Failed to persist contact inquiry to PostgreSQL");
   }
 
-  // 7. Deliver branded email if SMTP is configured
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
-  const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
-  const smtpPort = Number(process.env.SMTP_PORT?.trim() || "465");
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || smtpUser;
+  // 7. Deliver branded email via SMTP or connected Replit Gmail integration
+  const toEmail = getRecipientEmail();
+  const { html, text } = buildBrandedFormEmail({
+    categoryLabel: "Contact Page Inquiry",
+    pageTitle,
+    pageUrl,
+    heading: cleanSubject,
+    senderName: cleanName,
+    senderEmail: cleanEmail,
+    fieldRows: [
+      { label: "Inquiry Topic", value: cleanTopic },
+      { label: "Subject", value: cleanSubject },
+    ],
+    highlightMessage: cleanMessage,
+    metaRows: [
+      { label: "Source Page", value: pageTitle, href: pageUrl },
+      ...(referrer ? [{ label: "Referrer", value: referrer }] : []),
+    ],
+    submittedAtIso,
+  });
 
-  if (!smtpUser || !smtpPass || !toEmail) {
-    req.log.warn(
-      { hasUser: Boolean(smtpUser), hasPass: Boolean(smtpPass), emailSubject },
-      "Contact inquiry saved to PostgreSQL (SMTP credentials not yet configured)",
-    );
-    const responseData = SendContactMessageResponse.parse({
-      ok: true,
-      message: "Your message has been received. Seth will get back to you soon.",
-    });
-    res.json(responseData);
-    return;
-  }
+  const mailResult = await sendSiteNotificationEmail({
+    to: toEmail,
+    replyTo: `"${cleanName.replaceAll('"', "")}" <${cleanEmail}>`,
+    subject: emailSubject,
+    text,
+    html,
+  });
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpPort === 465,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
-    const { html, text } = buildBrandedFormEmail({
-      categoryLabel: "Contact Page Inquiry",
-      pageTitle,
-      pageUrl,
-      heading: cleanSubject,
-      senderName: cleanName,
-      senderEmail: cleanEmail,
-      fieldRows: [
-        { label: "Inquiry Topic", value: cleanTopic },
-        { label: "Subject", value: cleanSubject },
-      ],
-      highlightMessage: cleanMessage,
-      metaRows: [
-        { label: "Source Page", value: pageTitle, href: pageUrl },
-        ...(referrer ? [{ label: "Referrer", value: referrer }] : []),
-      ],
-      submittedAtIso,
-    });
-
-    await transporter.sendMail({
-      from: `"Seth Peter Clark Music" <${smtpUser}>`,
-      to: toEmail,
-      replyTo: `"${cleanName.replaceAll('"', "")}" <${cleanEmail}>`,
-      subject: emailSubject,
-      text,
-      html,
-    });
-
+  if (mailResult.sent) {
     req.log.info(
-      { topic: cleanTopic, emailSubject },
-      "Contact email delivered via SMTP",
+      { topic: cleanTopic, emailSubject, provider: mailResult.provider, toEmail },
+      "Contact email delivered",
     );
-
-    const responseData = SendContactMessageResponse.parse({
-      ok: true,
-      message: "Your message has been sent. Seth will get back to you soon.",
-    });
-    res.json(responseData);
-  } catch (err) {
-    req.log.error(
-      { err },
-      "SMTP delivery failed for contact inquiry (saved to PostgreSQL)",
+  } else {
+    req.log.warn(
+      { topic: cleanTopic, emailSubject, provider: mailResult.provider, error: mailResult.error },
+      "Contact inquiry saved to PostgreSQL (email delivery failed or not configured)",
     );
-    const responseData = SendContactMessageResponse.parse({
-      ok: true,
-      message: "Your message has been received. Seth will get back to you soon.",
-    });
-    res.json(responseData);
   }
+
+  const responseData = SendContactMessageResponse.parse({
+    ok: true,
+    message: "Your message has been sent. Seth will get back to you soon.",
+  });
+  res.json(responseData);
 });
 
 export default router;

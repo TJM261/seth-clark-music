@@ -30,7 +30,9 @@ export interface AdminLeadRecord {
 
 export interface LeadEmailStatus {
   smtpConfigured: boolean;
+  provider?: 'smtp' | 'gmail-connector' | 'none';
   recipientEmail: string;
+  senderEmail?: string;
 }
 
 interface AdminLeadsPanelProps {
@@ -238,7 +240,13 @@ export default function AdminLeadsPanel({
             <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
             <div>
               <strong>Email notifications active:</strong> Every form submission is saved here AND emailed to{' '}
-              <strong>{emailStatus.recipientEmail}</strong>.
+              <strong>{emailStatus.recipientEmail}</strong>
+              {emailStatus.provider === 'gmail-connector' && emailStatus.senderEmail
+                ? ` (sent via connected Gmail: ${emailStatus.senderEmail})`
+                : emailStatus.provider === 'smtp'
+                  ? ' (via SMTP)'
+                  : ''}
+              .
             </div>
           </>
         ) : (
