@@ -25,6 +25,7 @@ import { LANDING_PAGE_BY_PATH, LANDING_PAGES } from '@/data/landing-pages';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
 import {
+  getRouteJsonLdScripts,
   getSeoForRoute,
   INDEX_ROBOTS,
   OG_IMAGE_ALT,
@@ -52,6 +53,30 @@ function setCanonical(url: string) {
     document.head.appendChild(link);
   }
   link.href = url;
+}
+
+function setJsonLdScript(
+  key: 'page-jsonld' | 'breadcrumb-jsonld',
+  data: Record<string, unknown> | null,
+) {
+  const existing = Array.from(
+    document.head.querySelectorAll<HTMLScriptElement>(
+      `script[type="application/ld+json"][data-scm-seo="${key}"]`,
+    ),
+  );
+  if (!data) {
+    existing.forEach((el) => el.remove());
+    return;
+  }
+  const [primary, ...extras] = existing;
+  extras.forEach((el) => el.remove());
+  const script = primary ?? document.createElement('script');
+  script.type = 'application/ld+json';
+  script.setAttribute('data-scm-seo', key);
+  script.textContent = JSON.stringify(data);
+  if (!primary) {
+    document.head.appendChild(script);
+  }
 }
 
 function RouteMetadata() {
@@ -84,6 +109,10 @@ function RouteMetadata() {
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
     setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', ogImageAlt);
+
+    const { pageJsonLd, breadcrumbJsonLd } = getRouteJsonLdScripts(seo, location);
+    setJsonLdScript('page-jsonld', pageJsonLd);
+    setJsonLdScript('breadcrumb-jsonld', breadcrumbJsonLd);
 
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [location]);

@@ -41,6 +41,90 @@ const PERSON_ENTITY = {
   sameAs: ARTIST_SAME_AS,
 };
 
+const ARTIST_REF = { '@id': `${SITE_URL}/#artist` };
+
+function buildAlbumTracks(
+  albumId: string,
+  byArtist: Record<string, unknown> | Record<string, unknown>[],
+  trackNames: string[],
+) {
+  return trackNames.map((name, index) => ({
+    '@type': 'MusicRecording',
+    position: index + 1,
+    name,
+    byArtist,
+    inAlbum: { '@id': albumId },
+  }));
+}
+
+const PROMETHEAN_TRACKS = [
+  'The Great Green Boat Race',
+  'Locust Attack In Three Phases',
+  'Mandible Chatter',
+  'Waltz For The Cradle Of Time',
+  'Heard From Afar',
+  'Modal Waltz',
+  'Charlie Brown Superman',
+  'San Francisco 2/21/91',
+  'Beth and My Bloody Head',
+  'Blue Light',
+  'The Open Window',
+  'Boris Karloff VS NJ',
+  'Kryptonite Flies Through The Ozone',
+  'There Was A Loud And Painful Ringing In His Ears That Seemed Like Some Part Of His Purposefulness',
+  'Red Light',
+  'Oakland Gamelan Experiments',
+  'The Approaching Forest of The Dawn',
+  'The Ents Marching Song',
+  'GUESSWHAT?',
+  'The Leaping',
+  'You Are A Spinning Carousel Of Light',
+  'Sweet Thursday',
+  'There Were Bees Everywhere In The Room 2026 Remix',
+];
+
+const GUITAR_TRACKS = [
+  'A Song For Smiling Pete',
+  'Alexis',
+  'Alice The Inquisitive',
+  "Sarah's Song",
+  "Little Molly's Big Idea",
+  'Little Town',
+  "Mom's Song",
+  'Mule',
+  'Song for Jack',
+  'Song For Jay',
+  'Song of Myself',
+  'Susan by the River',
+  'The Peacemaker',
+  'Pet Tiger',
+];
+
+const MANTIS_TRACKS = [
+  'Mutation',
+  'Night Terror',
+  'Mantis',
+  'Thousand Yard Stare',
+  'A Beautiful and Disappearing Vase / South Pacific Wind Polynesian Melody',
+  'From the Druid Sun',
+  'Wind',
+  'Betty Page',
+  'B29 Dogfight',
+  'Valkyrie',
+  'Midnight At The Well of Souls',
+  'Echo Cluster Light Trap',
+  'Quantum Hourglass',
+  'Blind Date',
+  'Stretch Your Face',
+];
+
+const MAMMALS_TRACKS = [
+  'GUESSWHAT? (Alt)',
+  'On the Third Afternoon, She Sighed (Alt)',
+  'Breaching',
+  'Me&You',
+];
+
 const WEBSITE_ENTITY = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
@@ -126,9 +210,11 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
           '@type': 'Article',
           headline: 'The Complete Musical Journey of Seth Peter Clark',
           url: `${SITE_URL}/about-me/the-complete-journey`,
+          datePublished: '2026-09-24',
+          dateModified: '2026-12-19',
           author: PERSON_ENTITY,
           publisher: PERSON_ENTITY,
-          image: OG_IMAGE_URL,
+          image: `${SITE_URL}/images/og/og-image-twopaths.png`,
           description:
             'The full biographical story of Seth Peter Clark’s acoustic guitar and electronic composition career.',
         },
@@ -177,6 +263,13 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
             { '@type': 'ListItem', position: 4, name: 'Electronica For Mammals', url: `${SITE_URL}/albums/electronica-for-mammals` },
           ],
         },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Albums', item: `${SITE_URL}/albums` },
+          ],
+        },
       ],
     },
   },
@@ -194,10 +287,16 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       '@graph': [
         {
           '@type': 'MusicAlbum',
+          '@id': `${SITE_URL}/albums/promethean-conception#album`,
           name: 'Promethean Conception',
           url: `${SITE_URL}/albums/promethean-conception`,
           byArtist: PERSON_ENTITY,
-          numTracks: 23,
+          numTracks: PROMETHEAN_TRACKS.length,
+          track: buildAlbumTracks(
+            `${SITE_URL}/albums/promethean-conception#album`,
+            ARTIST_REF,
+            PROMETHEAN_TRACKS,
+          ),
           genre: ['Electronic', 'Experimental Electronic', 'Algorithmic Composition'],
           image: 'https://sethpeterclarkmusic.com/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg',
           description:
@@ -228,10 +327,16 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       '@graph': [
         {
           '@type': 'MusicAlbum',
+          '@id': `${SITE_URL}/albums/all-new-good-songs-for-guitar#album`,
           name: 'All New Good Songs for Guitar',
           url: `${SITE_URL}/albums/all-new-good-songs-for-guitar`,
           byArtist: PERSON_ENTITY,
-          numTracks: 14,
+          numTracks: GUITAR_TRACKS.length,
+          track: buildAlbumTracks(
+            `${SITE_URL}/albums/all-new-good-songs-for-guitar#album`,
+            ARTIST_REF,
+            GUITAR_TRACKS,
+          ),
           genre: ['Acoustic', 'Fingerstyle Guitar', 'Instrumental'],
           image: 'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
           description:
@@ -262,10 +367,16 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       '@graph': [
         {
           '@type': 'MusicAlbum',
+          '@id': `${SITE_URL}/albums/mantis#album`,
           name: 'Mantis',
           url: `${SITE_URL}/albums/mantis`,
           byArtist: PERSON_ENTITY,
-          numTracks: 15,
+          numTracks: MANTIS_TRACKS.length,
+          track: buildAlbumTracks(
+            `${SITE_URL}/albums/mantis#album`,
+            ARTIST_REF,
+            MANTIS_TRACKS,
+          ),
           genre: ['Experimental Electronic', 'Sound Collage', 'Mutation Synthesis'],
           image: 'https://sethpeterclarkmusic.com/images/seth-clark-music-album-cover-mantis.jpg',
           description:
@@ -296,6 +407,7 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       '@graph': [
         {
           '@type': 'MusicAlbum',
+          '@id': `${SITE_URL}/albums/electronica-for-mammals#album`,
           name: 'Electronica For Mammals',
           url: `${SITE_URL}/albums/electronica-for-mammals`,
           byArtist: [
@@ -303,7 +415,16 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
             { '@type': 'Person', name: 'Hugo Keith' },
             { '@type': 'Person', name: 'Grant Miller' },
           ],
-          numTracks: 4,
+          numTracks: MAMMALS_TRACKS.length,
+          track: buildAlbumTracks(
+            `${SITE_URL}/albums/electronica-for-mammals#album`,
+            [
+              ARTIST_REF,
+              { '@type': 'Person', name: 'Hugo Keith' },
+              { '@type': 'Person', name: 'Grant Miller' },
+            ],
+            MAMMALS_TRACKS,
+          ),
           genre: ['Electronic', 'Percussion Orchestra', 'Experimental'],
           image: 'https://sethpeterclarkmusic.com/images/bagallery/original/nirvana-2012.jpeg',
           description:
@@ -509,11 +630,41 @@ export function getSeoForRoute(pathname: string): PageSeoConfig | null {
   return null;
 }
 
+export interface RouteJsonLdScripts {
+  pageJsonLd: Record<string, unknown> | null;
+  breadcrumbJsonLd: Record<string, unknown> | null;
+}
+
+export function getRouteJsonLdScripts(
+  config: PageSeoConfig,
+  pathname: string,
+): RouteJsonLdScripts {
+  const normalized = normalizeRoutePath(pathname);
+  const canonicalUrl = `${SITE_URL}${config.canonicalPath}`;
+  const robots = config.robots ?? INDEX_ROBOTS;
+
+  const pageJsonLd = config.jsonLd ?? null;
+  const breadcrumbJsonLd =
+    normalized !== '/' &&
+    !robots.includes('noindex') &&
+    !(config.jsonLd && '@graph' in config.jsonLd)
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: config.h1, item: canonicalUrl },
+          ],
+        }
+      : null;
+
+  return { pageJsonLd, breadcrumbJsonLd };
+}
+
 export function injectRouteSeoIntoHtml(html: string, pathname: string): string {
   const config = getSeoForRoute(pathname);
   if (!config) return html;
 
-  const normalized = normalizeRoutePath(pathname);
   const canonicalUrl = `${SITE_URL}${config.canonicalPath}`;
   const robots = config.robots ?? INDEX_ROBOTS;
   const ogType = config.ogType ?? 'website';
@@ -522,23 +673,16 @@ export function injectRouteSeoIntoHtml(html: string, pathname: string): string {
   const ogImageWidth = String(config.ogImageWidth ?? 1200);
   const ogImageHeight = String(config.ogImageHeight ?? 630);
 
-  const pageJsonLd = config.jsonLd
-    ? `\n    <script type="application/ld+json" data-scm-seo="page-jsonld">${JSON.stringify(config.jsonLd)}</script>`
+  const { pageJsonLd: pageSchema, breadcrumbJsonLd: breadcrumbSchema } =
+    getRouteJsonLdScripts(config, pathname);
+
+  const pageJsonLd = pageSchema
+    ? `\n    <script type="application/ld+json" data-scm-seo="page-jsonld">${JSON.stringify(pageSchema).replace(/</g, '\\u003c')}</script>`
     : '';
 
-  const breadcrumbJsonLd =
-    normalized !== '/' &&
-    !robots.includes('noindex') &&
-    !(config.jsonLd && '@graph' in config.jsonLd)
-      ? `\n    <script type="application/ld+json" data-scm-seo="breadcrumb-jsonld">${JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: config.h1, item: canonicalUrl },
-          ],
-        })}</script>`
-      : '';
+  const breadcrumbJsonLd = breadcrumbSchema
+    ? `\n    <script type="application/ld+json" data-scm-seo="breadcrumb-jsonld">${JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c')}</script>`
+    : '';
 
   const seoHeadBlock = [
     `<title>${escText(config.title)}</title>`,
