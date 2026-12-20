@@ -797,6 +797,11 @@
   color: #991b1b;
 }
 
+.portal-status.completed {
+  background: #cffafe;
+  color: #155e75;
+}
+
 .portal-status.approved {
   background: #d1fae5;
   color: #065f46;

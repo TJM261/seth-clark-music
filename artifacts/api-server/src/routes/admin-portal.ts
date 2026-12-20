@@ -28,6 +28,7 @@ const VALID_STATUSES = [
   "Draft",
   "Ready for Review",
   "Needs Revision",
+  "Completed, Ready",
   "Approved",
   "Scheduled",
 ] as const;

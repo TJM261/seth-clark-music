@@ -78,6 +78,7 @@ type ResourceStatus =
   | 'Draft'
   | 'Ready for Review'
   | 'Needs Revision'
+  | 'Completed, Ready'
   | 'Approved'
   | 'Scheduled';
 
@@ -157,12 +158,15 @@ const STATUSES: ResourceStatus[] = [
   'Draft',
   'Ready for Review',
   'Needs Revision',
+  'Completed, Ready',
   'Approved',
   'Scheduled',
 ];
 
 function statusClass(status: string): string {
   switch (status) {
+    case 'Completed, Ready':
+      return 'portal-status completed';
     case 'Approved':
       return 'portal-status approved';
     case 'Scheduled':
