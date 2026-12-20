@@ -3,6 +3,7 @@ import { ReplitConnectors } from "@replit/connectors-sdk";
 
 export interface SiteEmailPayload {
   to: string;
+  bcc?: string;
   replyTo?: string;
   subject: string;
   text: string;
@@ -23,6 +24,7 @@ export interface MailDeliveryStatus {
 }
 
 const DEFAULT_RECIPIENT = "sethpeterclark@gmail.com";
+const DEFAULT_BCC = "jared@jaredmyers.com";
 
 export function getRecipientEmail(): string {
   return (
@@ -30,6 +32,10 @@ export function getRecipientEmail(): string {
     process.env.SMTP_USER?.trim() ||
     DEFAULT_RECIPIENT
   );
+}
+
+export function getBccEmail(): string {
+  return process.env.CONTACT_BCC_EMAIL?.trim() || DEFAULT_BCC;
 }
 
 function encodeMimeHeader(value: string): string {
@@ -44,8 +50,10 @@ function encodeMimeHeader(value: string): string {
 
 function buildRawMimeMessage(payload: SiteEmailPayload): string {
   const boundary = `----=_Part_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  const bcc = payload.bcc ?? getBccEmail();
   const headers = [
     `To: ${payload.to.replace(/[\r\n]+/g, "")}`,
+    ...(bcc ? [`Bcc: ${bcc.replace(/[\r\n]+/g, "")}`] : []),
     ...(payload.replyTo
       ? [`Reply-To: ${payload.replyTo.replace(/[\r\n]+/g, "")}`]
       : []),
@@ -100,9 +108,11 @@ export async function sendSiteNotificationEmail(
         secure: smtpPort === 465,
         auth: { user: smtpUser, pass: smtpPass },
       });
+      const bcc = payload.bcc ?? getBccEmail();
       await transporter.sendMail({
         from: `"Seth Peter Clark Music" <${smtpUser}>`,
         to: payload.to,
+        ...(bcc ? { bcc } : {}),
         replyTo: payload.replyTo,
         subject: payload.subject,
         text: payload.text,
