@@ -128,13 +128,21 @@ function LandingPageView({
               <p className="res-hero-sub">{page.subtitle}</p>
 
               <ul className="lp-squeeze-hero-bullets">
-                {page.highlights.slice(0, 3).map((item, i) => (
+                {page.highlights.map((item, i) => (
                   <li key={i}>
                     <CheckCircle2 size={17} aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
+
+              <div className="lp-squeeze-hero-story">
+                <span className="lp-squeeze-story-kicker">{page.title}</span>
+                <h2>{page.storyHeading}</h2>
+                {page.storyParagraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
             </div>
 
             <aside id="resource-form" className="lp-form-card lp-form-card--hero">
@@ -256,49 +264,43 @@ function LandingPageView({
         </div>
       </section>
 
-      {/* SUPPORTING CONTEXT: Zero outbound links, single scroll-to-form CTA */}
+      {/* SUPPORTING CONTEXT: Full-width shell matching the hero above, zero outbound links */}
       <section className="res-section">
-        <div className="res-shell lp-squeeze-details">
-          <div className="lp-content-card">
-            <span className="lp-section-kicker">{page.title}</span>
-            <h2>{page.storyHeading}</h2>
-            {page.storyParagraphs.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
-
-          <div className="lp-content-card">
-            <span className="lp-section-kicker">What’s Inside</span>
-            <h2>{page.deliverableSummary}</h2>
-            <ul className="lp-highlights">
-              {page.highlights.map((item, i) => (
-                <li key={i}>
-                  <CheckCircle2 size={18} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {page.featuredTracks.length > 0 && (
+        <div className="res-shell">
+          <div className="lp-squeeze-below-grid">
             <div className="lp-content-card">
-              <span className="lp-section-kicker">Featured Inside</span>
-              <h2>Works Covered in This Resource</h2>
-              <div className="lp-track-list">
-                {page.featuredTracks.map((track) => (
-                  <div key={track.title} className="lp-track-item lp-track-item--static">
-                    <div>
-                      <span className="lp-track-title">{track.title}</span>
-                      <span className="lp-track-meta">
-                        {track.album} · {track.note}
-                      </span>
-                    </div>
-                    <Music size={17} color="#7c4d1f" aria-hidden="true" />
-                  </div>
+              <span className="lp-section-kicker">What’s Inside</span>
+              <h2>{page.deliverableSummary}</h2>
+              <ul className="lp-highlights">
+                {page.highlights.map((item, i) => (
+                  <li key={i}>
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          )}
+
+            {page.featuredTracks.length > 0 && (
+              <div className="lp-content-card">
+                <span className="lp-section-kicker">Featured Inside</span>
+                <h2>Works Covered in This Resource</h2>
+                <div className="lp-track-list">
+                  {page.featuredTracks.map((track) => (
+                    <div key={track.title} className="lp-track-item lp-track-item--static">
+                      <div>
+                        <span className="lp-track-title">{track.title}</span>
+                        <span className="lp-track-meta">
+                          {track.album} · {track.note}
+                        </span>
+                      </div>
+                      <Music size={17} color="#7c4d1f" aria-hidden="true" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="lp-squeeze-bottom-cta">
             <h2>Ready for {page.title}?</h2>

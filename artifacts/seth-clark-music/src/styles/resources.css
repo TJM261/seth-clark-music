@@ -628,11 +628,10 @@
 
 .lp-squeeze-hero-bullets {
   list-style: none;
-  margin: 26px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   display: grid;
-  gap: 12px;
-  max-width: 560px;
+  gap: 10px;
 }
 
 .lp-squeeze-hero-bullets li {
@@ -640,14 +639,52 @@
   align-items: flex-start;
   gap: 11px;
   color: rgba(255, 250, 244, 0.92);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.48;
 }
 
 .lp-squeeze-hero-bullets svg {
   flex-shrink: 0;
   margin-top: 3px;
   color: #edbf8b;
+}
+
+.lp-squeeze-hero-story {
+  margin-top: 26px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: rgba(20, 8, 25, 0.54);
+  border: 1px solid rgba(237, 191, 139, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.lp-squeeze-story-kicker {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #edbf8b;
+}
+
+.lp-squeeze-hero-story h2 {
+  margin: 0 0 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.lp-squeeze-hero-story p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: rgba(246, 236, 224, 0.88);
+}
+
+.lp-squeeze-hero-story p:last-child {
+  margin-bottom: 0;
 }
 
 .lp-form-card--hero {
@@ -673,8 +710,23 @@
   color: #edbf8b;
 }
 
-.lp-squeeze-details {
-  max-width: 860px;
+.lp-squeeze-below-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.lp-squeeze-below-grid .lp-content-card {
+  margin-top: 0;
+  margin-bottom: 0;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .lp-squeeze-below-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lp-track-item--static {
