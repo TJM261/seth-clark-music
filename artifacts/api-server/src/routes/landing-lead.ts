@@ -156,6 +156,42 @@ const LANDING_PAGE_META_BY_SLUG: Record<string, LandingPageLeadMeta> = {
       { key: "eventDetails", label: "Project or Event Details" },
     ],
   },
+  "promethean-conception-album-companion": {
+    pageId: "LP15",
+    slug: "promethean-conception-album-companion",
+    pageTitle: "Promethean Conception: Behind the Music Album Companion",
+    subjectPrefix: "[Seth Peter Clark Music · Promethean Conception Companion] PDF Download",
+    deliverable: "30-page Promethean Conception Album Companion PDF",
+    thankYouPath: "/thank-you/promethean-conception-album-companion",
+    requiredExtraFields: [],
+  },
+  "all-new-good-songs-for-guitar-album-companion": {
+    pageId: "LP16",
+    slug: "all-new-good-songs-for-guitar-album-companion",
+    pageTitle: "All New Good Songs for Guitar: Behind the Music Album Companion",
+    subjectPrefix: "[Seth Peter Clark Music · Guitar Album Companion] PDF Download",
+    deliverable: "21-page All New Good Songs for Guitar Album Companion PDF",
+    thankYouPath: "/thank-you/all-new-good-songs-for-guitar-album-companion",
+    requiredExtraFields: [],
+  },
+  "mantis-album-companion": {
+    pageId: "LP17",
+    slug: "mantis-album-companion",
+    pageTitle: "Mantis: Behind the Music Album Companion",
+    subjectPrefix: "[Seth Peter Clark Music · Mantis Album Companion] PDF Download",
+    deliverable: "22-page Mantis Album Companion PDF",
+    thankYouPath: "/thank-you/mantis-album-companion",
+    requiredExtraFields: [],
+  },
+  "electronica-for-mammals-preview-guide": {
+    pageId: "LP18",
+    slug: "electronica-for-mammals-preview-guide",
+    pageTitle: "Electronica For Mammals: Four-Track Preview Guide",
+    subjectPrefix: "[Seth Peter Clark Music · Electronica For Mammals Preview Guide] PDF Download",
+    deliverable: "10-page Electronica For Mammals Four-Track Preview Guide PDF",
+    thankYouPath: "/thank-you/electronica-for-mammals-preview-guide",
+    requiredExtraFields: [],
+  },
 };
 
 const landingLeadSchema = z.object({
