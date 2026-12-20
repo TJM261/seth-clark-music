@@ -47,6 +47,8 @@ export interface LandingPageConfig {
   thankYouBody: string;
   downloadUrl?: string;
   downloadLabel?: string;
+  secondaryDownloadUrl?: string;
+  secondaryDownloadLabel?: string;
 }
 
 const ART_PROMETHEAN =
@@ -57,6 +59,14 @@ const ART_MANTIS =
   '/images/seth-clark-music-album-cover-mantis.jpg';
 const ART_MAMMALS =
   '/images/bagallery/original/nirvana-2012.jpeg';
+const ART_PET_TIGER =
+  '/images/editorial/pet-tiger-illustration.jpg';
+const ART_HOMETOWN =
+  '/images/editorial/hometown-illustration.jpg';
+const ART_FOREST =
+  '/images/editorial/imaginary-forest-illustration.jpg';
+const ART_ARCHIVE =
+  '/images/editorial/archive-illustration.jpg';
 
 export const LANDING_PAGES: LandingPageConfig[] = [
   {
@@ -436,9 +446,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'A track title, guitar tuning, electronic sound, or how you found Seth’s music…',
       },
     ],
-    thankYouHeading: 'Your listening path is confirmed.',
+    thankYouHeading: 'Your Start Here Listening Card is ready.',
     thankYouBody:
-      'Thank you for introducing yourself. Explore both starting tracks below right now, and watch your inbox for Seth’s listening card.',
+      'Download the 2-page Start Here Listening Card PDF below and explore both starting tracks right now.',
+    downloadUrl: '/downloads/SPC-Start-Here-Listening-Card.pdf',
+    downloadLabel: 'Download Start Here Listening Card PDF (2 pages)',
   },
   {
     slug: 'fingerstyle-listening-pack',
@@ -518,9 +530,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Any favorite acoustic guitarists, tunings, or questions for Seth…',
       },
     ],
-    thankYouHeading: 'Your Fingerstyle Listening Pack request is in.',
+    thankYouHeading: 'Your Fingerstyle Listening Guide is ready.',
     thankYouBody:
-      'Thank you for listening closely. Dive straight into Mule, Song For Jay, and Little Town on the album page while your companion notes arrive.',
+      'Download the 4-page Fingerstyle Listening Guide PDF below and explore Mule, Song For Jay, and Little Town on the album page.',
+    downloadUrl: '/downloads/SPC-Fingerstyle-Listening-Guide.pdf',
+    downloadLabel: 'Download Fingerstyle Listening Guide PDF (4 pages)',
   },
   {
     slug: 'pet-tiger-story',
@@ -533,7 +547,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     headline: 'Some connections return when we need them.',
     subtitle:
       'Step inside the story behind Pet Tiger—one of Seth Peter Clark’s most personal solo guitar compositions—paired with the performance video and an illustrated 4-page story card.',
-    heroImage: ART_GUITAR,
+    heroImage: ART_PET_TIGER,
     deliverableSummary: '4-page illustrated Pet Tiger story card and performance listening guide',
     audienceLabel: 'Story & Relationship Listeners',
     highlights: [
@@ -578,9 +592,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'If the piece brought a memory or story to mind, feel free to share it with Seth…',
       },
     ],
-    thankYouHeading: 'Thank you for stepping into the story of Pet Tiger.',
+    thankYouHeading: 'Your Pet Tiger Story Guide is ready.',
     thankYouBody:
-      'Your request is recorded. You can watch and listen to Pet Tiger right now using the link below.',
+      'Download the 4-page illustrated Pet Tiger Story Guide PDF below and watch the official performance on the album page.',
+    downloadUrl: '/downloads/SPC-Pet-Tiger-Story-Guide.pdf',
+    downloadLabel: 'Download Pet Tiger Story Guide PDF (4 pages)',
   },
   {
     slug: 'oneonta-in-a-song',
@@ -593,7 +609,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     headline: 'Hear a hometown through one guitar.',
     subtitle:
       'A regional listening postcard centered on Little Town—celebrating Oneonta, Otsego County, and the quiet Upstate New York landscapes woven into Seth’s acoustic writing.',
-    heroImage: ART_GUITAR,
+    heroImage: ART_HOMETOWN,
     deliverableSummary: '2-page Oneonta hometown listening postcard paired with Little Town',
     audienceLabel: 'Oneonta, Otsego & Upstate NY Listeners',
     highlights: [
@@ -645,9 +661,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Favorite local venue, listening spot, or memory…',
       },
     ],
-    thankYouHeading: 'Your Oneonta Listening Postcard is on the way.',
+    thankYouHeading: 'Your Oneonta Listening Postcard is ready.',
     thankYouBody:
-      'Thank you for connecting from your corner of the map. Listen to Little Town below anytime.',
+      'Download the 2-page Oneonta Listening Postcard PDF below and listen to Little Town anytime.',
+    downloadUrl: '/downloads/SPC-Oneonta-Listening-Postcard.pdf',
+    downloadLabel: 'Download Oneonta Listening Postcard PDF (2 pages)',
   },
   {
     slug: 'sound-laboratory',
@@ -723,9 +741,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Ask about a specific track texture, waveform technique, or studio process…',
       },
     ],
-    thankYouHeading: 'Sound Laboratory Field Notes requested.',
+    thankYouHeading: 'Your Sound Laboratory Field Notes are ready.',
     thankYouBody:
-      'Thank you for exploring the studio side of Seth’s work. Jump into Promethean Conception or Mantis below to hear these techniques in action.',
+      'Download the 6-page Sound Laboratory Field Notes PDF below and jump into Promethean Conception or Mantis to hear these synthesis techniques in action.',
+    downloadUrl: '/downloads/SPC-Sound-Laboratory-Field-Notes.pdf',
+    downloadLabel: 'Download Sound Laboratory Field Notes PDF (6 pages)',
   },
   {
     slug: 'mantis-listening-companion',
@@ -800,9 +820,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Polyrhythms, evolving drones, micro-percussion, or anything else…',
       },
     ],
-    thankYouHeading: 'Your Mantis Listening Map request is confirmed.',
+    thankYouHeading: 'Your Mantis Listening Map is ready.',
     thankYouBody:
-      'Set a comfortable volume and explore the full fifteen-part Mantis collection below.',
+      'Download the 6-page Mantis Close Listening Map PDF below, set a comfortable volume, and explore the full fifteen-part Mantis collection.',
+    downloadUrl: '/downloads/SPC-Mantis-Close-Listening-Map.pdf',
+    downloadLabel: 'Download Mantis Close Listening Map PDF (6 pages)',
   },
   {
     slug: 'imaginary-forest',
@@ -815,7 +837,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     headline: 'What rhythm would a walking forest need?',
     subtitle:
       'Explore the narrative electronic percussion sequence inside Promethean Conception—where shifting pulse, low resonance, and speculative sound design build a living woodland in motion.',
-    heroImage: ART_PROMETHEAN,
+    heroImage: ART_FOREST,
     deliverableSummary: '4-page Imaginary Forest narrative percussion listening guide',
     audienceLabel: 'Science-Fiction & Percussion Listeners',
     highlights: [
@@ -875,9 +897,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Tell Seth what kind of cinematic or rhythmic worlds you enjoy…',
       },
     ],
-    thankYouHeading: 'Welcome to the Imaginary Forest.',
+    thankYouHeading: 'Your Imaginary Forest Listening Guide is ready.',
     thankYouBody:
-      'Your guide request is saved. Listen to the featured Promethean Conception tracks below right away.',
+      'Download the 4-page Imaginary Forest Listening Guide PDF below and listen to the featured Promethean Conception tracks right away.',
+    downloadUrl: '/downloads/SPC-Imaginary-Forest-Listening-Guide.pdf',
+    downloadLabel: 'Download Imaginary Forest Guide PDF (4 pages)',
   },
   {
     slug: 'oakland-tapes',
@@ -890,7 +914,7 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     headline: 'A lost recording can find its way home.',
     subtitle:
       'Trace the remarkable 1992 Oakland sessions, the 2015 reunion, and the 2024 tape recovery that brought collaborative electronic percussion recordings with Hugo Keith and Grant Miller back into the light.',
-    heroImage: ART_MAMMALS,
+    heroImage: ART_ARCHIVE,
     deliverableSummary: '4-page Oakland Tapes archive story and recovery timeline',
     audienceLabel: 'Electronic & Archive Listeners',
     highlights: [
@@ -941,9 +965,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Share a note or question about the Oakland sessions…',
       },
     ],
-    thankYouHeading: 'You’re following the Oakland Tapes archive.',
+    thankYouHeading: 'Your Oakland Tapes Archive Story is ready.',
     thankYouBody:
-      'Thank you for your interest in the recovered recordings. Hear the four current previews on Electronica For Mammals below.',
+      'Download the 4-page Oakland Tapes Archive Story PDF below and hear the four current previews on Electronica For Mammals.',
+    downloadUrl: '/downloads/SPC-Oakland-Tapes-Archive-Story.pdf',
+    downloadLabel: 'Download Oakland Tapes Archive Story PDF (4 pages)',
   },
   {
     slug: 'electronica-for-mammals-updates',
@@ -1078,9 +1104,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Ask about capos, string gauges, tuning transitions, or a specific song…',
       },
     ],
-    thankYouHeading: 'Your Open Tunings guide request is received.',
+    thankYouHeading: 'Your Open Tunings Listening Reference is ready.',
     thankYouBody:
-      'Thank you for exploring the craft side of acoustic guitar. Listen to All New Good Songs for Guitar below to hear these tunings in motion.',
+      'Download the 6-page Open Tunings Listening Reference PDF below and listen to All New Good Songs for Guitar to hear these tunings in motion.',
+    downloadUrl: '/downloads/SPC-Open-Tunings-Listening-Reference.pdf',
+    downloadLabel: 'Download Open Tunings Reference PDF (6 pages)',
   },
   {
     slug: 'listening-room',
@@ -1156,9 +1184,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Suggest a track, story, or synthesis question…',
       },
     ],
-    thankYouHeading: 'Thanks for raising your hand for the Living Room Session.',
+    thankYouHeading: 'Your Living Room Listening Session Sheet is ready.',
     thankYouBody:
-      'Your preferences have been noted. We’ll reach out first when a session date and time are confirmed.',
+      'Your session preferences have been recorded, and you can download the 2-page Listening Session Sheet PDF below for your own attentive listening session anytime.',
+    downloadUrl: '/downloads/SPC-Listening-Room-Session-Sheet.pdf',
+    downloadLabel: 'Download Listening Session Sheet PDF (2 pages)',
   },
   {
     slug: 'guitar-album-download',
@@ -1166,13 +1196,13 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     thankYouPath: '/thank-you/guitar-album-download',
     category: 'acoustic',
     categoryLabel: 'Acoustic Guitar',
-    badge: 'Full Album Offer',
-    title: 'All New Good Songs: Full Album Download',
+    badge: 'Liner Notes PDF',
+    title: 'All New Good Songs: Liner Notes & Download Interest',
     headline: 'Keep the guitar collection close.',
     subtitle:
-      'All 14 solo compositions from All New Good Songs for Guitar—tagged 320 kbps MP3s, cover artwork, and 4-page liner notes packaged for offline listening.',
+      'Download the 4-page official liner notes PDF for All New Good Songs for Guitar now, and register your format preference for when the 14-track offline audio edition is released.',
     heroImage: ART_GUITAR,
-    deliverableSummary: '14 tagged 320 kbps MP3s, cover artwork, and 4-page liner notes',
+    deliverableSummary: '4-page Guitar Album Liner Notes PDF (instant download) + offline audio format interest',
     audienceLabel: 'Engaged Acoustic Fans',
     highlights: [
       'Complete 14-track solo fingerstyle guitar collection for offline listening',
@@ -1193,9 +1223,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         href: '/albums/all-new-good-songs-for-guitar',
       },
     ],
-    formTitle: 'Get the Guitar Album',
-    formSubtitle: 'Request download access and let Seth know your preferred audio format.',
-    ctaLabel: 'Get the Guitar Album',
+    formTitle: 'Get the Guitar Liner Notes',
+    formSubtitle: 'Download the 4-page liner notes PDF now and share your preferred audio format for future offline releases.',
+    ctaLabel: 'Get the Guitar Liner Notes',
     optInLabel: 'Let me know when future album downloads or physical editions become available.',
     extraFields: [
       {
@@ -1228,9 +1258,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Any questions about formats, credits, or listening…',
       },
     ],
-    thankYouHeading: 'Your Guitar Album request has been received.',
+    thankYouHeading: 'Your Guitar Album Liner Notes PDF is ready.',
     thankYouBody:
-      'Thank you for wanting to keep All New Good Songs for Guitar close. You can stream all 14 compositions anytime below.',
+      'Download the 4-page official liner notes PDF below. Your offline audio format preference has also been recorded, and you can stream all 14 compositions on the album page anytime.',
+    downloadUrl: '/downloads/SPC-Guitar-Album-Liner-Notes.pdf',
+    downloadLabel: 'Download Guitar Album Liner Notes PDF (4 pages)',
   },
   {
     slug: 'listener-collection',
@@ -1301,9 +1333,11 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Tell Seth what stood out most across the catalog…',
       },
     ],
-    thankYouHeading: 'Your Four Worlds Listener Collection is confirmed.',
+    thankYouHeading: 'Your Four Worlds Listening Booklet is ready.',
     thankYouBody:
-      'Thank you for exploring the full breadth of Seth’s music. Browse all four collections below anytime.',
+      'Download the 8-page Four Worlds Listening Booklet PDF below and browse all four collections anytime.',
+    downloadUrl: '/downloads/SPC-Four-Worlds-Listening-Booklet.pdf',
+    downloadLabel: 'Download Four Worlds Listening Booklet PDF (8 pages)',
   },
   {
     slug: 'press-performance',
@@ -1382,9 +1416,13 @@ export const LANDING_PAGES: LandingPageConfig[] = [
         placeholder: 'Share location, format, audience size, publication deadline, or licensing details…',
       },
     ],
-    thankYouHeading: 'Thank you for your press & performance inquiry.',
+    thankYouHeading: 'Your Press + Performance Kit is ready.',
     thankYouBody:
-      'Your details have been logged for Seth Peter Clark. In the meantime, you can explore the biography and gallery links below.',
+      'Your inquiry has been logged for Seth Peter Clark. Download the 2-page EPK PDF or the complete Press Kit ZIP bundle (bios, approved portraits, official logo, and performance formats) below.',
+    downloadUrl: '/downloads/SPC-Press-and-Performance-Kit.pdf',
+    downloadLabel: 'Download 2-Page EPK PDF',
+    secondaryDownloadUrl: '/downloads/SPC-Press-and-Performance-Kit.zip',
+    secondaryDownloadLabel: 'Download Full Press Kit ZIP (Bios, Portraits & Logo)',
   },
 ];
 

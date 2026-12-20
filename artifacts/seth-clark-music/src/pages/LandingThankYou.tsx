@@ -27,7 +27,15 @@ export default function LandingThankYou() {
             </p>
 
             {page?.downloadUrl && (
-              <div style={{ marginBottom: 28 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: 12,
+                  justifyContent: 'center',
+                  marginBottom: 28,
+                }}
+              >
                 <a
                   href={page.downloadUrl}
                   download
@@ -43,6 +51,22 @@ export default function LandingThankYou() {
                   <Download size={18} aria-hidden="true" />
                   <span>{page.downloadLabel || 'Download PDF Guide'}</span>
                 </a>
+                {page.secondaryDownloadUrl && (
+                  <a
+                    href={page.secondaryDownloadUrl}
+                    download
+                    className="res-btn res-btn--ghost"
+                    style={{
+                      borderColor: 'rgba(43, 16, 47, 0.25)',
+                      color: '#2b102f',
+                      fontWeight: 700,
+                      padding: '14px 22px',
+                    }}
+                  >
+                    <Download size={18} aria-hidden="true" />
+                    <span>{page.secondaryDownloadLabel || 'Download Press Kit ZIP'}</span>
+                  </a>
+                )}
               </div>
             )}
 

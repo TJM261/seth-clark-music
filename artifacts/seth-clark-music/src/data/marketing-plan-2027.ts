@@ -693,7 +693,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Hear Your First Two Tracks",
     "headline": "Choose your listening path.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/start-here",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP02",
@@ -707,7 +707,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Guitar Listening Pack",
     "headline": "One guitar. More than one voice.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/fingerstyle-listening-pack",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP03",
@@ -721,7 +721,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Read and Hear Pet Tiger",
     "headline": "Some connections return when we need them.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/pet-tiger-story",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP04",
@@ -735,7 +735,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Oneonta Listening Postcard",
     "headline": "Hear a hometown through one guitar.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/oneonta-in-a-song",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP05",
@@ -749,7 +749,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Sound Lab Field Notes",
     "headline": "Listen to an idea become a sound.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/sound-laboratory",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP06",
@@ -763,7 +763,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Mantis Listening Map",
     "headline": "Follow the sound closely.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/mantis-listening-companion",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP07",
@@ -777,7 +777,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Enter the Imaginary Forest",
     "headline": "What rhythm would a walking forest need?",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/imaginary-forest",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP08",
@@ -791,7 +791,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Follow the Recovered Recordings",
     "headline": "A lost recording can find its way home.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/oakland-tapes",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP09",
@@ -805,7 +805,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Send Me Album Updates",
     "headline": "Hear the previews. Follow what comes next.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/electronica-for-mammals-updates",
-    "availability": "Live"
+    "availability": "Live · Signup Ready"
   },
   {
     "id": "LP10",
@@ -819,7 +819,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Tuning Listening Guide",
     "headline": "Change the tuning. Hear the possibilities.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/open-tunings",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP11",
@@ -833,7 +833,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Tell Me You Are Interested",
     "headline": "A small room for a bigger listening experience.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/listening-room",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP12",
@@ -847,7 +847,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Get the Guitar Album",
     "headline": "Keep the guitar collection close.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/guitar-album-download",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP13",
@@ -861,7 +861,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Explore the Listener Collection",
     "headline": "Four ways into one musical life.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/listener-collection",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP14",
@@ -875,7 +875,7 @@ export const PROPOSED_LANDING_PAGES_2027: ProposedLandingPage2027[] = [
     "cta": "Request Performance Information",
     "headline": "Music for listening rooms and curious audiences.",
     "thankYouUrl": "https://sethpeterclarkmusic.com/thank-you/press-performance",
-    "availability": "Live"
+    "availability": "Live · PDF Ready"
   },
   {
     "id": "LP15",
