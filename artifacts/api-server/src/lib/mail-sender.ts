@@ -10,15 +10,17 @@ export interface SiteEmailPayload {
   html: string;
 }
 
+export type MailProvider = "resend" | "smtp" | "gmail-connector" | "none";
+
 export interface SiteEmailResult {
   sent: boolean;
-  provider: "smtp" | "gmail-connector" | "none";
+  provider: MailProvider;
   error?: string;
 }
 
 export interface MailDeliveryStatus {
   smtpConfigured: boolean;
-  provider: "smtp" | "gmail-connector" | "none";
+  provider: MailProvider;
   recipientEmail: string;
   senderEmail?: string;
 }
@@ -75,8 +77,12 @@ function buildRawMimeMessage(payload: SiteEmailPayload): string {
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
   ];
 
-  const textB64 = wrapBase64(Buffer.from(payload.text, "utf8").toString("base64"));
-  const htmlB64 = wrapBase64(Buffer.from(payload.html, "utf8").toString("base64"));
+  const textB64 = wrapBase64(
+    Buffer.from(payload.text, "utf8").toString("base64"),
+  );
+  const htmlB64 = wrapBase64(
+    Buffer.from(payload.html, "utf8").toString("base64"),
+  );
 
   const mime = [
     ...headers,
@@ -107,12 +113,44 @@ function buildRawMimeMessage(payload: SiteEmailPayload): string {
 export async function sendSiteNotificationEmail(
   payload: SiteEmailPayload,
 ): Promise<SiteEmailResult> {
+  const bcc = payload.bcc ?? getBccEmail();
+  const fromEmail = getFromEmail();
+  let lastError: string | undefined;
+
+  // 1. Primary: Resend API connector (sends natively from noreply@sethpeterclarkmusic.com)
+  try {
+    const connectors = new ReplitConnectors();
+    const resendBody: Record<string, unknown> = {
+      from: `Seth Peter Clark Music <${fromEmail}>`,
+      to: [payload.to],
+      subject: payload.subject,
+      html: payload.html,
+      text: payload.text,
+    };
+    if (bcc) resendBody.bcc = [bcc];
+    if (payload.replyTo) resendBody.reply_to = [payload.replyTo];
+
+    const response = await connectors.proxy("resend", "/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(resendBody),
+    });
+
+    if (response.ok) {
+      return { sent: true, provider: "resend" };
+    }
+    const bodyText = await response.text().catch(() => "");
+    lastError = `Resend HTTP ${response.status}: ${bodyText.slice(0, 300)}`;
+  } catch (err) {
+    lastError = err instanceof Error ? err.message : String(err);
+  }
+
+  // 2. Fallback: Direct SMTP if configured
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
   const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
   const smtpPort = Number(process.env.SMTP_PORT?.trim() || "465");
 
-  // 1. Direct SMTP takes priority if configured
   if (smtpUser && smtpPass) {
     try {
       const transporter = nodemailer.createTransport({
@@ -121,10 +159,9 @@ export async function sendSiteNotificationEmail(
         secure: smtpPort === 465,
         auth: { user: smtpUser, pass: smtpPass },
       });
-      const bcc = payload.bcc ?? getBccEmail();
-      const fromEmail = process.env.MAIL_FROM_EMAIL?.trim() || smtpUser;
+      const smtpFrom = process.env.MAIL_FROM_EMAIL?.trim() || smtpUser;
       await transporter.sendMail({
-        from: `"Seth Peter Clark Music" <${fromEmail}>`,
+        from: `"Seth Peter Clark Music" <${smtpFrom}>`,
         to: payload.to,
         ...(bcc ? { bcc } : {}),
         replyTo: payload.replyTo,
@@ -134,15 +171,11 @@ export async function sendSiteNotificationEmail(
       });
       return { sent: true, provider: "smtp" };
     } catch (err) {
-      return {
-        sent: false,
-        provider: "smtp",
-        error: err instanceof Error ? err.message : String(err),
-      };
+      lastError = err instanceof Error ? err.message : String(err);
     }
   }
 
-  // 2. Fallback to connected Replit Gmail integration (google-mail)
+  // 3. Fallback: Connected Replit Gmail integration (google-mail)
   try {
     const connectors = new ReplitConnectors();
     const raw = buildRawMimeMessage(payload);
@@ -156,83 +189,106 @@ export async function sendSiteNotificationEmail(
       },
     );
 
-    if (!response.ok) {
-      const bodyText = await response.text().catch(() => "");
-      return {
-        sent: false,
-        provider: "gmail-connector",
-        error: `Gmail API HTTP ${response.status}: ${bodyText.slice(0, 300)}`,
-      };
+    if (response.ok) {
+      return { sent: true, provider: "gmail-connector" };
     }
-
-    return { sent: true, provider: "gmail-connector" };
+    const bodyText = await response.text().catch(() => "");
+    lastError = `Gmail API HTTP ${response.status}: ${bodyText.slice(0, 300)}`;
   } catch (err) {
-    return {
-      sent: false,
-      provider: "none",
-      error: err instanceof Error ? err.message : String(err),
-    };
+    lastError = err instanceof Error ? err.message : String(err);
   }
+
+  return {
+    sent: false,
+    provider: "none",
+    error: lastError,
+  };
 }
 
-let cachedConnectorStatus: {
+let cachedStatus: {
   checkedAt: number;
-  ok: boolean;
+  provider: MailProvider;
   senderEmail?: string;
 } | null = null;
 
 export async function getMailDeliveryStatus(): Promise<MailDeliveryStatus> {
   const recipientEmail = getRecipientEmail();
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
-
-  if (smtpUser && smtpPass) {
-    return {
-      smtpConfigured: true,
-      provider: "smtp",
-      recipientEmail,
-      senderEmail: smtpUser,
-    };
-  }
+  const fromEmail = getFromEmail();
 
   const now = Date.now();
-  if (!cachedConnectorStatus || now - cachedConnectorStatus.checkedAt > 60_000) {
+  if (!cachedStatus || now - cachedStatus.checkedAt > 60_000) {
+    // Check Resend connector first
     try {
       const connectors = new ReplitConnectors();
-      const resp = await connectors.proxy(
-        "google-mail",
-        "/gmail/v1/users/me/profile",
-        { method: "GET" },
-      );
+      const resp = await connectors.proxy("resend", "/domains", {
+        method: "GET",
+      });
       if (resp.ok) {
-        const profile = (await resp.json().catch(() => ({}))) as {
-          emailAddress?: string;
-        };
-        cachedConnectorStatus = {
+        cachedStatus = {
           checkedAt: now,
-          ok: true,
-          senderEmail: profile.emailAddress,
+          provider: "resend",
+          senderEmail: fromEmail,
         };
-      } else {
-        cachedConnectorStatus = { checkedAt: now, ok: false };
+      } else if (resp.status === 401) {
+        const body = (await resp.json().catch(() => ({}))) as {
+          name?: string;
+        };
+        if (body.name === "restricted_api_key") {
+          cachedStatus = {
+            checkedAt: now,
+            provider: "resend",
+            senderEmail: fromEmail,
+          };
+        }
       }
     } catch {
-      cachedConnectorStatus = { checkedAt: now, ok: false };
+      // fall through
+    }
+
+    // Check SMTP next
+    if (!cachedStatus || cachedStatus.checkedAt !== now) {
+      const smtpUser = process.env.SMTP_USER?.trim();
+      const smtpPass = process.env.SMTP_PASS?.trim();
+      if (smtpUser && smtpPass) {
+        cachedStatus = {
+          checkedAt: now,
+          provider: "smtp",
+          senderEmail: smtpUser,
+        };
+      }
+    }
+
+    // Check Gmail connector last
+    if (!cachedStatus || cachedStatus.checkedAt !== now) {
+      try {
+        const connectors = new ReplitConnectors();
+        const resp = await connectors.proxy(
+          "google-mail",
+          "/gmail/v1/users/me/profile",
+          { method: "GET" },
+        );
+        if (resp.ok) {
+          const profile = (await resp.json().catch(() => ({}))) as {
+            emailAddress?: string;
+          };
+          cachedStatus = {
+            checkedAt: now,
+            provider: "gmail-connector",
+            senderEmail: profile.emailAddress,
+          };
+        } else {
+          cachedStatus = { checkedAt: now, provider: "none" };
+        }
+      } catch {
+        cachedStatus = { checkedAt: now, provider: "none" };
+      }
     }
   }
 
-  if (cachedConnectorStatus.ok) {
-    return {
-      smtpConfigured: true,
-      provider: "gmail-connector",
-      recipientEmail,
-      senderEmail: cachedConnectorStatus.senderEmail,
-    };
-  }
-
   return {
-    smtpConfigured: false,
-    provider: "none",
+    smtpConfigured: cachedStatus.provider !== "none",
+    provider: cachedStatus.provider,
     recipientEmail,
+    senderEmail: cachedStatus.senderEmail,
   };
 }
