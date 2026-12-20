@@ -137,9 +137,9 @@ const WEBSITE_ENTITY = {
 
 const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
   '/': {
-    title: 'Seth Peter Clark Music | Acoustic Fingerstyle Guitar & Electronic Composition',
+    title: 'Seth Peter Clark Music | Guitar & Electronic Composition',
     description:
-      'Explore Seth Peter Clark’s music—from intimate solo fingerstyle guitar to expansive electronica, percussion orchestras, Mutation Synthesis, and science-fiction sound worlds.',
+      'Explore Seth Peter Clark’s music—intimate solo fingerstyle guitar, expansive electronica, percussion orchestras, Mutation Synthesis, and sci-fi sound worlds.',
     canonicalPath: '/',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/og/og-image-home.png`,
@@ -154,9 +154,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
           '@type': 'WebPage',
           '@id': `${SITE_URL}/#webpage`,
           url: `${SITE_URL}/`,
-          name: 'Seth Peter Clark Music | Acoustic Fingerstyle Guitar & Electronic Composition',
+          name: 'Seth Peter Clark Music | Guitar & Electronic Composition',
           description:
-            'Acoustic fingerstyle storytelling meets electronic composition, percussion orchestras, Mutation Synthesis, direct digital synthesis, and science-fiction sound worlds.',
+            'Explore Seth Peter Clark’s music—intimate solo fingerstyle guitar, expansive electronica, percussion orchestras, Mutation Synthesis, and sci-fi sound worlds.',
           isPartOf: { '@id': `${SITE_URL}/#website` },
           about: { '@id': `${SITE_URL}/#artist` },
         },
@@ -164,9 +164,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/about-me': {
-    title: 'About Seth Peter Clark | Composer, Guitarist & Electronic Musician',
+    title: 'About Seth Peter Clark | Guitarist & Electronic Composer',
     description:
-      'Meet Seth Peter Clark and discover the acoustic fingerstyle guitar roots, SUNY Albany and Mills College electronic studies, and creative ideas behind his four albums.',
+      'Meet Seth Peter Clark and explore his acoustic fingerstyle guitar roots, SUNY Albany and Mills College electronic studies, and the ideas behind four albums.',
     canonicalPath: '/about-me',
     ogType: 'profile',
     ogImage: `${SITE_URL}/images/og/og-image-about.png`,
@@ -195,9 +195,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/about-me/the-complete-journey': {
-    title: 'The Complete Journey | Seth Peter Clark Music',
+    title: 'The Complete Musical Journey | Seth Peter Clark Music',
     description:
-      'Follow Seth Peter Clark’s complete musical journey from classical guitar lessons in upstate New York to SUNY Albany, Mills College, and experimental sound synthesis.',
+      'Follow Seth Peter Clark’s complete journey from classical guitar lessons in upstate New York to SUNY Albany, Mills College, and experimental sound synthesis.',
     canonicalPath: '/about-me/the-complete-journey',
     ogType: 'article',
     ogImage: `${SITE_URL}/images/og/og-image-twopaths.png`,
@@ -235,9 +235,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/albums': {
-    title: 'Albums & Discography | Seth Peter Clark Music',
+    title: 'Albums & Complete Discography | Seth Peter Clark Music',
     description:
-      'Explore four collections by Seth Peter Clark: Promethean Conception, All New Good Songs for Guitar, Mantis, and Electronica For Mammals—with track stories and videos.',
+      'Explore four collections by Seth Peter Clark: Promethean Conception, All New Good Songs for Guitar, Mantis, and Electronica For Mammals—with track stories.',
     canonicalPath: '/albums',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/og/og-image-albums.png`,
@@ -314,9 +314,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/albums/all-new-good-songs-for-guitar': {
-    title: 'All New Good Songs for Guitar | Fingerstyle Album by Seth Peter Clark',
+    title: 'All New Good Songs for Guitar | Seth Peter Clark Music',
     description:
-      'Explore All New Good Songs for Guitar—14 solo steel-string fingerstyle guitar compositions by Seth Peter Clark inspired by family, friendship, animals, and memory.',
+      'Explore All New Good Songs for Guitar—14 solo steel-string fingerstyle compositions by Seth Peter Clark inspired by family, friendship, animals, and memory.',
     canonicalPath: '/albums/all-new-good-songs-for-guitar',
     ogType: 'music.album',
     ogImage: `${SITE_URL}/images/og/og-image-gosongsforguitar.png`,
@@ -394,9 +394,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/albums/electronica-for-mammals': {
-    title: 'Electronica For Mammals | Pre-Release Album by Seth Clark, Hugo Keith & Grant Miller',
+    title: 'Electronica For Mammals | Pre-Release Album · Seth Clark',
     description:
-      'Hear four pre-release tracks from Electronica For Mammals—a collaborative electronic album by Seth Clark, Hugo Keith, and Grant Miller with electronic percussion orchestra.',
+      'Hear four pre-release tracks from Electronica For Mammals, a collaborative album by Seth Clark, Hugo Keith, and Grant Miller with electronic percussion.',
     canonicalPath: '/albums/electronica-for-mammals',
     ogType: 'music.album',
     ogImage: `${SITE_URL}/images/og/og-image-electronica-for-mammals.png`,
@@ -444,7 +444,7 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
   '/gallery': {
     title: 'Visual Worlds Gallery | Original Artwork by Seth Peter Clark',
     description:
-      'Browse 39 original visual works, portraits, speculative landscapes, and digital experiments by Seth Peter Clark that accompany and extend his music.',
+      'Browse 39 original visual works, portraits, speculative landscapes, and digital experiments by Seth Peter Clark that accompany and extend his four albums.',
     canonicalPath: '/gallery',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/og/og-image-gallery.png`,
@@ -461,9 +461,9 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/resources': {
-    title: 'Listening Resources, Tuning Guides & Field Notes | Seth Peter Clark Music',
+    title: 'Listening Resources & Tuning Guides | Seth Peter Clark',
     description:
-      'Explore 14 listening packs, alternate tuning guides, synthesis field notes, archive stories, and presenter kits from Seth Peter Clark.',
+      'Explore 18 listening packs, album companion PDFs, alternate tuning guides, synthesis field notes, archive stories, and presenter kits from Seth Peter Clark.',
     canonicalPath: '/resources',
     ogType: 'website',
     h1: 'Listening Resources & Guides',
@@ -473,14 +473,14 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
       url: `${SITE_URL}/resources`,
       name: 'Seth Peter Clark Listening Resources',
       description:
-        'Fourteen curated listening packs, tuning guides, synthesis notes, and presenter kits.',
+        'Eighteen curated listening packs, album companions, tuning guides, synthesis notes, and presenter kits.',
       isPartOf: { '@id': `${SITE_URL}/#website` },
     },
   },
   '/contact': {
     title: 'Contact Seth Peter Clark | Licensing, Press & Listener Notes',
     description:
-      'Get in touch with Seth Peter Clark for sync licensing, collaborations, commissions, press inquiries, concert bookings, or listener notes.',
+      'Contact Seth Peter Clark for sync licensing, creative collaborations, commissions, press inquiries, listening-room concert bookings, or listener messages.',
     canonicalPath: '/contact',
     ogType: 'website',
     ogImage: `${SITE_URL}/images/og/og-image-contact-page.png`,
@@ -497,25 +497,25 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
     },
   },
   '/sitemap': {
-    title: 'Sitemap | Seth Peter Clark Music',
+    title: 'Complete Site Map & Directory | Seth Peter Clark Music',
     description:
-      'Browse every page, album collection, biography chapter, listening resource, and artwork gallery on Seth Peter Clark Music.',
+      'Browse every page, album collection, biography chapter, companion PDF, alternate tuning guide, listening resource, and gallery on Seth Peter Clark Music.',
     canonicalPath: '/sitemap',
     ogType: 'website',
     h1: 'Sitemap',
   },
   '/privacy-policy': {
-    title: 'Privacy Policy | Seth Peter Clark Music',
+    title: 'Privacy Policy & Cookie Notice | Seth Peter Clark Music',
     description:
-      'Learn how Seth Peter Clark Music collects, uses, protects, and respects your personal information, including GDPR cookie preferences.',
+      'Learn how Seth Peter Clark Music collects, uses, protects, and respects your personal information, email preferences, and GDPR cookie consent choices.',
     canonicalPath: '/privacy-policy',
     ogType: 'website',
     h1: 'Privacy Policy',
   },
   '/terms-of-service': {
-    title: 'Terms of Service | Seth Peter Clark Music',
+    title: 'Terms of Service & Usage Guide | Seth Peter Clark Music',
     description:
-      'Terms governing access to sethpeterclarkmusic.com, original recordings, visual artwork, and listening guides.',
+      'Read the terms governing access to sethpeterclarkmusic.com, including original recordings, visual artwork, companion PDFs, and personal listening guides.',
     canonicalPath: '/terms-of-service',
     ogType: 'website',
     h1: 'Terms of Service',
@@ -523,42 +523,46 @@ const CORE_ROUTE_SEO: Record<string, PageSeoConfig> = {
 };
 
 const LANDING_ROUTE_SEO: Record<string, PageSeoConfig> = Object.fromEntries(
-  LANDING_PAGES.map((lp) => [
-    lp.path,
-    {
-      title: `${lp.title} | Seth Peter Clark Music`,
-      description: lp.subtitle,
-      canonicalPath: lp.path,
-      ogType: 'article' as const,
-      ...(lp.category === 'companions'
-        ? {
-            ogImage: `${SITE_URL}/images/og/og-image-home.png`,
-            ogImageAlt: `${lp.title} — Seth Peter Clark Music.`,
-          }
-        : {}),
-      h1: lp.headline,
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'WebPage',
-            url: `${SITE_URL}${lp.path}`,
-            name: `${lp.title} | Seth Peter Clark Music`,
-            description: lp.subtitle,
-            isPartOf: { '@id': `${SITE_URL}/#website` },
-          },
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-              { '@type': 'ListItem', position: 2, name: 'Resources', item: `${SITE_URL}/resources` },
-              { '@type': 'ListItem', position: 3, name: lp.title, item: `${SITE_URL}${lp.path}` },
-            ],
-          },
-        ],
+  LANDING_PAGES.map((lp) => {
+    const pageTitle = lp.seoTitle ?? `${lp.title} | Seth Peter Clark Music`;
+    const pageDescription = lp.seoDescription ?? lp.subtitle;
+    return [
+      lp.path,
+      {
+        title: pageTitle,
+        description: pageDescription,
+        canonicalPath: lp.path,
+        ogType: 'article' as const,
+        ...(lp.category === 'companions'
+          ? {
+              ogImage: `${SITE_URL}/images/og/og-image-home.png`,
+              ogImageAlt: `${lp.title} — Seth Peter Clark Music.`,
+            }
+          : {}),
+        h1: lp.headline,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              url: `${SITE_URL}${lp.path}`,
+              name: pageTitle,
+              description: pageDescription,
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Resources', item: `${SITE_URL}/resources` },
+                { '@type': 'ListItem', position: 3, name: lp.title, item: `${SITE_URL}${lp.path}` },
+              ],
+            },
+          ],
+        },
       },
-    },
-  ]),
+    ];
+  }),
 );
 
 export const routeSeo: Record<string, PageSeoConfig> = {

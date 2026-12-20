@@ -29,6 +29,8 @@ export interface LandingPageConfig {
   categoryLabel: string;
   badge: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   headline: string;
   subtitle: string;
   heroImage: string;
@@ -77,6 +79,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Album Companion PDF',
     badge: '30-Page PDF',
     title: 'Promethean Conception: Behind the Music Album Companion',
+    seoTitle: 'Promethean Conception Companion PDF | Seth Peter Clark',
+    seoDescription:
+      'Download the 30-page illustrated companion to Promethean Conception with track stories, compositional notes, listening prompts, and official video links.',
     headline: 'Step inside Promethean Conception.',
     subtitle:
       'A complete 30-page illustrated companion to Seth Peter Clark’s 23-track debut electronica collection—featuring track-by-track stories, compositional notes, listening invitations, and direct links & QR codes to every official video.',
@@ -154,6 +159,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Album Companion PDF',
     badge: '21-Page PDF',
     title: 'All New Good Songs for Guitar: Behind the Music Album Companion',
+    seoTitle: 'Guitar Album Companion PDF | Seth Peter Clark Music',
+    seoDescription:
+      'Download the 21-page illustrated companion to All New Good Songs for Guitar, featuring 14 track stories, four documented tunings, and Oneonta studio notes.',
     headline: 'Discover the people inside every guitar piece.',
     subtitle:
       'A 21-page illustrated companion to Seth Peter Clark’s 14 solo steel-string fingerstyle compositions—sharing the relationships, dedications, four documented tunings, and November 2021 Oneonta studio stories behind every track.',
@@ -230,6 +238,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Album Companion PDF',
     badge: '22-Page PDF',
     title: 'Mantis: Behind the Music Album Companion',
+    seoTitle: 'Mantis: Behind the Music Companion | Seth Peter Clark',
+    seoDescription:
+      'Download the 22-page illustrated companion to Mantis covering all 15 experimental works, Mutation Synthesis notes, Patty Liu’s dedication, and video links.',
     headline: 'Find your way through the world of Mantis.',
     subtitle:
       'A 22-page illustrated companion to Seth Peter Clark’s 15-part experimental sound collage—exploring Mutation Synthesis, granular textures, convolution, the 580-statement title work dedicated to Patty Liu, and listening prompts for every piece.',
@@ -306,6 +317,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Album Companion PDF',
     badge: '10-Page PDF',
     title: 'Electronica For Mammals: Four-Track Preview Guide',
+    seoTitle: 'Electronica For Mammals Preview Guide | Seth Peter Clark',
+    seoDescription:
+      'Download the 10-page Four-Track Preview Guide to Electronica For Mammals by Seth Clark, Hugo Keith, and Grant Miller, with 1992 Oakland tape recovery notes.',
     headline: 'A first listen to Electronica For Mammals.',
     subtitle:
       'A 10-page Four-Track Preview Guide to the developing collaborative electronic project by Seth Clark, Hugo Keith, and Grant Miller—tracing the 1992 Oakland tape recovery and all four public preview tracks while the full album and official cover take shape.',
@@ -382,6 +396,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'New Listeners',
     badge: 'Listening Guide',
     title: 'Start Here: Guitar + Electronic',
+    seoDescription:
+      'New to Seth Peter Clark? Choose your entry point across intimate solo fingerstyle guitar and adventurous electronic synthesis, plus a 2-page listening card.',
     headline: 'Choose your listening path.',
     subtitle:
       'Seth Peter Clark works across two distinct worlds—intimate solo fingerstyle guitar and adventurous electronic sound synthesis. Start with the side that speaks to you most, or explore one piece from each.',
@@ -460,6 +476,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Acoustic Guitar',
     badge: 'Listening Pack',
     title: 'The Fingerstyle Listening Pack',
+    seoDescription:
+      'Explore three solo acoustic guitar compositions—Mule, Song For Jay, and Little Town—with exact tuning notes, real-life stories, and a 4-page listening guide.',
     headline: 'One guitar. More than one voice.',
     subtitle:
       'Three solo acoustic compositions—Mule, Song For Jay, and Little Town—paired with tuning notes and the real-life stories behind each piece.',
@@ -544,6 +562,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Track Story',
     badge: 'Illustrated Story Card',
     title: 'The Riddle of the Pet Tiger',
+    seoDescription:
+      'Step inside the personal story behind Pet Tiger, one of Seth Peter Clark’s signature solo guitar pieces, paired with the video and a 4-page story card PDF.',
     headline: 'Some connections return when we need them.',
     subtitle:
       'Step inside the story behind Pet Tiger—one of Seth Peter Clark’s most personal solo guitar compositions—paired with the performance video and an illustrated 4-page story card.',
@@ -606,6 +626,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Hometown & Regional',
     badge: 'Listening Postcard',
     title: 'Oneonta in a Song',
+    seoTitle: 'Oneonta in a Song: Listening Postcard | Seth Peter Clark',
+    seoDescription:
+      'Request the Oneonta listening postcard centered on Little Town—celebrating Otsego County and the Upstate New York landscapes in Seth’s acoustic guitar work.',
     headline: 'Hear a hometown through one guitar.',
     subtitle:
       'A regional listening postcard centered on Little Town—celebrating Oneonta, Otsego County, and the quiet Upstate New York landscapes woven into Seth’s acoustic writing.',
@@ -675,6 +698,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Electronic Synthesis',
     badge: 'Field Notes',
     title: 'The Sound Laboratory',
+    seoTitle: 'The Sound Laboratory Field Notes | Seth Peter Clark Music',
+    seoDescription:
+      'Download a plain-language 6-page guide to Mutation Synthesis, Direct Digital Synthesis, granular textures, delay design, and pitch bend with audio examples.',
     headline: 'Listen to an idea become a sound.',
     subtitle:
       'A plain-language 6-page field guide to Mutation Synthesis, Direct Digital Synthesis, granular textures, delay architecture, and pitch bend—illustrated with Seth’s own recordings.',
@@ -834,6 +860,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Electronic Synthesis',
     badge: 'Listening Guide',
     title: 'The Imaginary Forest',
+    seoTitle: 'The Imaginary Forest Listening Guide | Seth Peter Clark',
+    seoDescription:
+      'Explore the narrative electronic percussion sequence in Promethean Conception, where shifting pulse and low resonance build a living woodland in motion.',
     headline: 'What rhythm would a walking forest need?',
     subtitle:
       'Explore the narrative electronic percussion sequence inside Promethean Conception—where shifting pulse, low resonance, and speculative sound design build a living woodland in motion.',
@@ -911,6 +940,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Archive & History',
     badge: 'Archive Story',
     title: 'Recovered: The Oakland Tapes',
+    seoDescription:
+      'Trace the 1992 Oakland sessions, 2015 reunion, and 2024 tape recovery that revived collaborative electronic percussion works with Hugo Keith and Grant Miller.',
     headline: 'A lost recording can find its way home.',
     subtitle:
       'Trace the remarkable 1992 Oakland sessions, the 2015 reunion, and the 2024 tape recovery that brought collaborative electronic percussion recordings with Hugo Keith and Grant Miller back into the light.',
@@ -979,6 +1010,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Release Updates',
     badge: 'Pre-Release List',
     title: 'Electronica For Mammals Updates',
+    seoDescription:
+      'Electronica For Mammals is in pre-release with four collaborative tracks streaming now. Join the dedicated list for first notice on upcoming album milestones.',
     headline: 'Hear the previews. Follow what comes next.',
     subtitle:
       'Electronica For Mammals is currently in pre-release with four collaborative tracks streaming now. Join the dedicated update list to hear first whenever new milestones are ready.',
@@ -1049,6 +1082,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Acoustic Guitar',
     badge: 'Tuning Reference',
     title: 'Open Tunings, Open Possibilities',
+    seoDescription:
+      'Download a 6-page reference with verified string notes for Open G, Open C, DADGAD, and Standard tuning, paired with examples from Seth’s solo guitar album.',
     headline: 'Change the tuning. Hear the possibilities.',
     subtitle:
       'A 6-page tuning reference with verified string notes for Open G, Open C, DADGAD, and Standard tuning—paired with listening examples from Seth’s solo guitar catalog.',
@@ -1118,6 +1153,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Live & Events',
     badge: 'Interest List',
     title: 'Living Room Listening Session',
+    seoDescription:
+      'Share your interest in an intimate 25–35 minute online Living Room Listening Session with Seth Peter Clark featuring live stories, playback, and listener Q&A.',
     headline: 'A small room for a bigger listening experience.',
     subtitle:
       'Seth is gauging listener interest for an intimate, hosted 25–35 minute online Living Room Listening Session—featuring live stories, playback, and Q&A. Share your preferred focus and time window.',
@@ -1198,6 +1235,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Acoustic Guitar',
     badge: 'Liner Notes PDF',
     title: 'All New Good Songs: Liner Notes & Download Interest',
+    seoTitle: 'Guitar Album Liner Notes & Audio List | Seth Peter Clark',
+    seoDescription:
+      'Download the 4-page official liner notes PDF for All New Good Songs for Guitar now and share your format preference for the 14-track offline audio edition.',
     headline: 'Keep the guitar collection close.',
     subtitle:
       'Download the 4-page official liner notes PDF for All New Good Songs for Guitar now, and register your format preference for when the 14-track offline audio edition is released.',
@@ -1272,6 +1312,8 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Curated Collection',
     badge: 'Listener Collection',
     title: 'Four Worlds: Listener Collection',
+    seoDescription:
+      'Discover one representative track from each of Seth Peter Clark’s four albums, paired with an 8-page personal listening booklet made to enjoy and share.',
     headline: 'Four ways into one musical life.',
     subtitle:
       'One representative work from each of Seth Peter Clark’s four collections—paired with an 8-page personal listening booklet made to enjoy and share with a fellow curious listener.',
@@ -1347,6 +1389,9 @@ export const LANDING_PAGES: LandingPageConfig[] = [
     categoryLabel: 'Press & Presenters',
     badge: 'EPK & Booking',
     title: 'Press + Performance Kit',
+    seoTitle: 'Press + Performance EPK & Booking | Seth Peter Clark',
+    seoDescription:
+      'Access Seth Peter Clark’s 2-page EPK, short and long artist biographies, approved portraits, technical summaries, and direct booking or press inquiry routing.',
     headline: 'Music for listening rooms and curious audiences.',
     subtitle:
       'Everything presenters, journalists, educators, and collaborators need—2-page EPK, 50/150/300-word biographies, approved portraits, technical summaries, and direct inquiry routing.',

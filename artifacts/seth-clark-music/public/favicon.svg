@@ -1,3 +1,19 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seth Peter Clark Music">
+  <defs>
+    <linearGradient id="spc-bg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35153c" />
+      <stop offset="55%" stop-color="#240d29" />
+      <stop offset="100%" stop-color="#140a1a" />
+    </linearGradient>
+    <linearGradient id="spc-gold" x1="28" y1="118" x2="152" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c49562" />
+      <stop offset="50%" stop-color="#edbf8b" />
+      <stop offset="100%" stop-color="#c49562" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="url(#spc-bg)" />
+  <rect x="8" y="8" width="164" height="164" rx="28" stroke="#d7a977" stroke-opacity="0.45" stroke-width="2.5" />
+  <text x="90" y="96" text-anchor="middle" fill="#f8e9d8" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="4">SPC</text>
+  <rect x="30" y="114" width="120" height="4.5" rx="2.25" fill="url(#spc-gold)" />
+  <path d="M40 137 C56 127, 72 147, 90 137 C108 127, 124 147, 140 137" stroke="#edbf8b" stroke-width="3.5" stroke-linecap="round" fill="none" stroke-opacity="0.88" />
 </svg>
