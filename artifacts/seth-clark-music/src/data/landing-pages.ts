@@ -54,7 +54,7 @@ export interface LandingPageConfig {
 const ART_PROMETHEAN =
   '/images/2026/06/24/sethclarkmusic-promethian-conception-header-banner-2.jpg';
 const ART_GUITAR =
-  '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg';
+  '/images/guitar-art/guitar-wide-landscape.jpg';
 const ART_MANTIS =
   '/images/seth-clark-music-album-cover-mantis.jpg';
 const ART_MAMMALS =

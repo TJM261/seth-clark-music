@@ -20,7 +20,7 @@ const albums = [
     title: 'All New Good Songs for Guitar',
     count: '14 solo compositions',
     description: 'An intimate fingerstyle collection mapping the emotional frequencies of family, friendship, animals, departure, memory, and return.',
-    image: '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
+    image: '/images/guitar-art/guitar-wide-landscape.jpg',
     imageAlt: 'All New Good Songs for Guitar album artwork',
     href: '/albums/all-new-good-songs-for-guitar',
     action: 'Open the songbook',
