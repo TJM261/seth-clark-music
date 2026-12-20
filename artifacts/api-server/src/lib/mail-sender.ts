@@ -48,10 +48,17 @@ function encodeMimeHeader(value: string): string {
   return `=?UTF-8?B?${b64}?=`;
 }
 
+function wrapBase64(b64: string): string {
+  return b64.replace(/.{1,76}/g, "$&\r\n").trimEnd();
+}
+
 function buildRawMimeMessage(payload: SiteEmailPayload): string {
   const boundary = `----=_Part_${Date.now()}_${Math.random().toString(36).slice(2)}`;
   const bcc = payload.bcc ?? getBccEmail();
+  const messageId = `<spc-${Date.now()}-${Math.random().toString(36).slice(2, 10)}@sethpeterclarkmusic.com>`;
   const headers = [
+    `Date: ${new Date().toUTCString()}`,
+    `Message-ID: ${messageId}`,
     `To: ${payload.to.replace(/[\r\n]+/g, "")}`,
     ...(bcc ? [`Bcc: ${bcc.replace(/[\r\n]+/g, "")}`] : []),
     ...(payload.replyTo
@@ -62,8 +69,8 @@ function buildRawMimeMessage(payload: SiteEmailPayload): string {
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
   ];
 
-  const textB64 = Buffer.from(payload.text, "utf8").toString("base64");
-  const htmlB64 = Buffer.from(payload.html, "utf8").toString("base64");
+  const textB64 = wrapBase64(Buffer.from(payload.text, "utf8").toString("base64"));
+  const htmlB64 = wrapBase64(Buffer.from(payload.html, "utf8").toString("base64"));
 
   const mime = [
     ...headers,
