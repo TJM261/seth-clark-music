@@ -468,8 +468,9 @@ export default function Header() {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      <div
+      <nav
         id="mobile-navigation"
+        aria-label="Mobile navigation"
         className={`scm-mobile-menu lg:hidden ${isOpen ? 'is-open' : ''}`}
       >
         <div className="scm-mobile-inner">
@@ -573,7 +574,7 @@ export default function Header() {
             </Link>
           </div>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

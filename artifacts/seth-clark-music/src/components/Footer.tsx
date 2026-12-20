@@ -44,7 +44,7 @@ export default function Footer() {
           </div>
 
           <div className="scm-footer-col">
-            <span className="scm-footer-heading">Quick Links</span>
+            <h2 className="scm-footer-heading">Quick Links</h2>
             <ul className="scm-footer-list">
               {QUICK_LINKS.map((item) => (
                 <li key={item.href}>
@@ -57,7 +57,7 @@ export default function Footer() {
           </div>
 
           <div className="scm-footer-col">
-            <span className="scm-footer-heading">Discography</span>
+            <h2 className="scm-footer-heading">Discography</h2>
             <ul className="scm-footer-list">
               {ALBUM_LINKS.map((item) => (
                 <li key={item.href}>

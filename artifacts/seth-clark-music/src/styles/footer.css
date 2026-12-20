@@ -80,7 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 16px;
+  margin: 0 0 16px;
   color: #edbf8b;
   font-size: 0.7rem;
   font-weight: 700;
