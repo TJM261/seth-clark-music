@@ -21,7 +21,7 @@ import LandingPage from '@/pages/LandingPage';
 import LandingThankYou from '@/pages/LandingThankYou';
 import PrivacyPolicy from '@/pages/PrivacyPolicy';
 import TermsOfService from '@/pages/TermsOfService';
-import { LANDING_PAGES } from '@/data/landing-pages';
+import { LANDING_PAGE_BY_PATH, LANDING_PAGES } from '@/data/landing-pages';
 import AdminLogin from '@/pages/AdminLogin';
 import AdminResources from '@/pages/AdminResources';
 import {
@@ -91,10 +91,30 @@ function RouteMetadata() {
 }
 
 function Router() {
+  const [location] = useLocation();
+  const cleanPath =
+    location.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  const isSqueezeLandingPage = Boolean(LANDING_PAGE_BY_PATH[cleanPath]);
+
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <RouteMetadata />
-      <Header />
+      {isSqueezeLandingPage ? (
+        <header className="lp-squeeze-header" aria-label="Seth Peter Clark Music">
+          <div className="res-shell lp-squeeze-header-inner">
+            <img
+              src="/images/logo/seth-peter-clark-music-logo-1a.png"
+              alt="Seth Peter Clark Music"
+              className="lp-squeeze-logo"
+            />
+            <span className="lp-squeeze-tagline">
+              Acoustic Fingerstyle Guitar · Electronic Composition
+            </span>
+          </div>
+        </header>
+      ) : (
+        <Header />
+      )}
       <main className="flex-1">
         <RoutedErrorBoundary>
           <Switch>
@@ -141,7 +161,24 @@ function Router() {
           </Switch>
         </RoutedErrorBoundary>
       </main>
-      <Footer />
+      {isSqueezeLandingPage ? (
+        <footer className="lp-squeeze-footer">
+          <div className="res-shell lp-squeeze-footer-inner">
+            <span>© {new Date().getFullYear()} Seth Peter Clark. All rights reserved.</span>
+            <div className="lp-squeeze-legal">
+              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                Privacy Policy
+              </a>
+              <span aria-hidden="true">·</span>
+              <a href="/terms-of-service" target="_blank" rel="noopener noreferrer">
+                Terms of Service
+              </a>
+            </div>
+          </div>
+        </footer>
+      ) : (
+        <Footer />
+      )}
       <CookieConsentBar />
       <AccessibilityWidget />
     </div>
