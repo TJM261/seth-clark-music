@@ -1,4 +1,5 @@
 import { LANDING_PAGES } from '../data/landing-pages';
+import { ALBUM_TRACKS } from '../data/album-tracks';
 
 export const SITE_URL = 'https://sethpeterclarkmusic.com';
 export const SITE_NAME = 'Seth Peter Clark Music';
@@ -57,73 +58,10 @@ function buildAlbumTracks(
   }));
 }
 
-const PROMETHEAN_TRACKS = [
-  'The Great Green Boat Race',
-  'Locust Attack In Three Phases',
-  'Mandible Chatter',
-  'Waltz For The Cradle Of Time',
-  'Heard From Afar',
-  'Modal Waltz',
-  'Charlie Brown Superman',
-  'San Francisco 2/21/91',
-  'Beth and My Bloody Head',
-  'Blue Light',
-  'The Open Window',
-  'Boris Karloff VS NJ',
-  'Kryptonite Flies Through The Ozone',
-  'There Was A Loud And Painful Ringing In His Ears That Seemed Like Some Part Of His Purposefulness',
-  'Red Light',
-  'Oakland Gamelan Experiments',
-  'The Approaching Forest of The Dawn',
-  'The Ents Marching Song',
-  'GUESSWHAT?',
-  'The Leaping',
-  'You Are A Spinning Carousel Of Light',
-  'Sweet Thursday',
-  'There Were Bees Everywhere In The Room 2026 Remix',
-];
-
-const GUITAR_TRACKS = [
-  'A Song For Smiling Pete',
-  'Alexis',
-  'Alice The Inquisitive',
-  "Sarah's Song",
-  "Little Molly's Big Idea",
-  'Little Town',
-  "Mom's Song",
-  'Mule',
-  'Song for Jack',
-  'Song For Jay',
-  'Song of Myself',
-  'Susan by the River',
-  'The Peacemaker',
-  'Pet Tiger',
-];
-
-const MANTIS_TRACKS = [
-  'Mutation',
-  'Night Terror',
-  'Mantis',
-  'Thousand Yard Stare',
-  'A Beautiful and Disappearing Vase / South Pacific Wind Polynesian Melody',
-  'From the Druid Sun',
-  'Wind',
-  'Betty Page',
-  'B29 Dogfight',
-  'Valkyrie',
-  'Midnight At The Well of Souls',
-  'Echo Cluster Light Trap',
-  'Quantum Hourglass',
-  'Blind Date',
-  'Stretch Your Face',
-];
-
-const MAMMALS_TRACKS = [
-  'GUESSWHAT? (Alt)',
-  'On the Third Afternoon, She Sighed (Alt)',
-  'Breaching',
-  'Me&You',
-];
+const PROMETHEAN_TRACKS = ALBUM_TRACKS.promethean.map((track) => track.title);
+const GUITAR_TRACKS = ALBUM_TRACKS.guitar.map((track) => track.title);
+const MANTIS_TRACKS = ALBUM_TRACKS.mantis.map((track) => track.title);
+const MAMMALS_TRACKS = ALBUM_TRACKS.mammals.map((track) => track.title);
 
 const WEBSITE_ENTITY = {
   '@type': 'WebSite',
@@ -665,7 +603,16 @@ export function getRouteJsonLdScripts(
   return { pageJsonLd, breadcrumbJsonLd };
 }
 
-export function injectRouteSeoIntoHtml(html: string, pathname: string): string {
+export interface InjectRouteSeoOptions {
+  includeNoscriptFallback?: boolean;
+}
+
+export function injectRouteSeoIntoHtml(
+  html: string,
+  pathname: string,
+  options: InjectRouteSeoOptions = {},
+): string {
+  const { includeNoscriptFallback = true } = options;
   const config = getSeoForRoute(pathname);
   if (!config) return html;
 
@@ -715,11 +662,18 @@ export function injectRouteSeoIntoHtml(html: string, pathname: string): string {
     `<!-- SEO:START -->\n    ${seoHeadBlock}\n    <!-- SEO:END -->`,
   );
 
-  const noscriptFallback = `<noscript><main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:sans-serif;color:#230c28"><h1>${escText(config.h1)}</h1><p>${escText(config.description)}</p><p><a href="${escAttr(canonicalUrl)}">${escText(canonicalUrl)}</a></p></main></noscript>`;
-  result = result.replace(
-    /<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/,
-    `<!-- NOSCRIPT:START -->${noscriptFallback}<!-- NOSCRIPT:END -->`,
-  );
+  if (includeNoscriptFallback) {
+    const noscriptFallback = `<noscript><main style="max-width:760px;margin:48px auto;padding:0 20px;font-family:sans-serif;color:#230c28"><h1>${escText(config.h1)}</h1><p>${escText(config.description)}</p><p><a href="${escAttr(canonicalUrl)}">${escText(canonicalUrl)}</a></p></main></noscript>`;
+    result = result.replace(
+      /<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/,
+      `<!-- NOSCRIPT:START -->${noscriptFallback}<!-- NOSCRIPT:END -->`,
+    );
+  } else {
+    result = result.replace(
+      /\s*<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/,
+      '',
+    );
+  }
 
   return result;
 }

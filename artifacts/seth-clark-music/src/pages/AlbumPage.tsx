@@ -4,8 +4,9 @@ import guitar from '@assets/Pasted--style-import-url-https-fonts-googleapis-com-
 import promethean from '@assets/Pasted--style-import-url-https-fonts-googleapis-com-css2-famil_1790213637756.txt?raw';
 import mantis from '@assets/Pasted--Mantis-album-page-Joomla-SP-Page-Builder-body-HTML-sty_1790213619200.txt?raw';
 import mammals from '@assets/Pasted--Electronica-For-Mammals-album-page-Joomla-SP-Page-Buil_1790213604634.txt?raw';
+import { ALBUM_TRACKS, type AlbumName } from '../data/album-tracks';
 
-export type AlbumName = 'guitar' | 'promethean' | 'mantis' | 'mammals';
+export type { AlbumName };
 
 const sources: Record<AlbumName, string> = { guitar, promethean, mantis, mammals };
 
@@ -96,14 +97,7 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
 
 const MOSAIC_STYLE_ID = 'scm-album-mosaic-styles';
 
-function ensureMosaicStyles() {
-  let style = document.getElementById(MOSAIC_STYLE_ID) as HTMLStyleElement | null;
-  if (!style) {
-    style = document.createElement('style');
-    style.id = MOSAIC_STYLE_ID;
-    document.head.appendChild(style);
-  }
-  style.textContent = `
+const MOSAIC_STYLES = `
     .pc-card,
     .ma-card,
     .angsf-card {
@@ -240,6 +234,15 @@ function ensureMosaicStyles() {
       color: #fffaf4;
     }
   `;
+
+function ensureMosaicStyles() {
+  let style = document.getElementById(MOSAIC_STYLE_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = MOSAIC_STYLE_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent = MOSAIC_STYLES;
 }
 
 function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
@@ -323,13 +326,148 @@ function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
   }
 }
 
-function prepareSource(source: string) {
+function escHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+interface GridTemplateConfig {
+  gridId: string;
+  prefix: string;
+  numberLabel: (idx: number) => string;
+  ariaTitle: (idx: number, title: string) => string;
+  includeDataIndex?: boolean;
+  includePrometheanCta?: boolean;
+}
+
+const GRID_TEMPLATE: Record<AlbumName, GridTemplateConfig> = {
+  promethean: {
+    gridId: 'pcGrid',
+    prefix: 'pc',
+    numberLabel: (idx) => `Track ${idx + 1}`,
+    ariaTitle: (idx, title) => `${idx + 1}. ${title}`,
+    includeDataIndex: true,
+    includePrometheanCta: true,
+  },
+  guitar: {
+    gridId: 'angsfGrid',
+    prefix: 'angsf',
+    numberLabel: (idx) => `Composition ${String(idx + 1).padStart(2, '0')}`,
+    ariaTitle: (idx, title) => `${idx + 1}. ${title}`,
+  },
+  mantis: {
+    gridId: 'maGrid',
+    prefix: 'ma',
+    numberLabel: (idx) => `Composition ${String(idx + 1).padStart(2, '0')}`,
+    ariaTitle: (_idx, title) => title,
+  },
+  mammals: {
+    gridId: 'efmGrid',
+    prefix: 'efm',
+    numberLabel: (idx) => `Pre-release ${String(idx + 1).padStart(2, '0')}`,
+    ariaTitle: (_idx, title) => title,
+  },
+};
+
+function buildPreRenderedGridHtml(album: AlbumName): string {
+  const cfg = GRID_TEMPLATE[album];
+  const mosaic = MOSAIC_CONFIG[album];
+  const tracks = ALBUM_TRACKS[album];
+  const parts: string[] = [];
+
+  tracks.forEach((track, idx) => {
+    const dataIndexAttr = cfg.includeDataIndex ? ` data-index="${idx}"` : '';
+    const ariaLabel = escHtml(`Play ${cfg.ariaTitle(idx, track.title)}`);
+    const numberText = escHtml(cfg.numberLabel(idx));
+    const titleText = escHtml(track.title);
+
+    let thumbInner: string;
+    let thumbClass = `${cfg.prefix}-thumb`;
+    let thumbDataAttr = '';
+
+    if (mosaic) {
+      const col = idx % mosaic.cols;
+      const row = Math.min(Math.floor(idx / mosaic.cols), mosaic.rows - 1);
+      const posX = mosaic.cols > 1 ? (col / (mosaic.cols - 1)) * 100 : 0;
+      const posY = mosaic.rows > 1 ? (row / (mosaic.rows - 1)) * 100 : 0;
+      thumbClass += ' scm-mosaic-thumb';
+      thumbDataAttr = ' data-mosaic-applied="1"';
+      const sliceStyle = `background-image:url(&quot;${escHtml(mosaic.coverUrl)}&quot;);background-size:${mosaic.cols * 100}% ${mosaic.rows * 100}%;background-position:${posX.toFixed(4)}% ${posY.toFixed(4)}%`;
+      thumbInner = `<div class="scm-mosaic-slice" aria-hidden="true" style="${sliceStyle}"></div><span class="${cfg.prefix}-play" aria-hidden="true">▶</span>`;
+    } else {
+      const thumbUrl = `https://i.ytimg.com/vi/${escHtml(track.id)}/hqdefault.jpg`;
+      thumbInner = `<img loading="lazy" alt="" src="${thumbUrl}" /><span class="${cfg.prefix}-play" aria-hidden="true">▶</span>`;
+    }
+
+    const creditHtml = track.credit
+      ? `<span class="${cfg.prefix}-credit">${escHtml(track.credit)}</span>`
+      : '';
+
+    parts.push(
+      `<button type="button" class="${cfg.prefix}-card"${dataIndexAttr} aria-label="${ariaLabel}">` +
+        `<div class="${thumbClass}"${thumbDataAttr}>${thumbInner}</div>` +
+        `<div class="${cfg.prefix}-card-copy">` +
+        `<span class="${cfg.prefix}-number">${numberText}</span>` +
+        `<h3 class="${cfg.prefix}-title">${titleText}</h3>` +
+        creditHtml +
+        `</div>` +
+        `</button>`,
+    );
+  });
+
+  if (cfg.includePrometheanCta) {
+    parts.push(
+      `<a href="/albums" class="pc-card pc-card-cta" aria-label="Listen to my other albums — visit the main Albums page">` +
+        `<div>` +
+        `<span class="pc-card-cta-kicker">Find Out More</span>` +
+        `<h3 class="pc-card-cta-title">Listen to my other albums</h3>` +
+        `<p class="pc-card-cta-desc">Explore all four acoustic and electronic collections by Seth Peter Clark.</p>` +
+        `</div>` +
+        `<span class="pc-card-cta-action">All albums →</span>` +
+        `</a>`,
+    );
+  }
+
+  if (mosaic?.ctaTiles) {
+    for (const tile of mosaic.ctaTiles) {
+      parts.push(
+        `<a href="${escHtml(tile.href)}" class="scm-cta-tile scm-cta-tile--${escHtml(tile.variant)}">` +
+          `<div>` +
+          `<span class="scm-cta-kicker">${escHtml(tile.kicker)}</span>` +
+          `<h3 class="scm-cta-title">${escHtml(tile.title)}</h3>` +
+          `<p class="scm-cta-body">${escHtml(tile.body)}</p>` +
+          `</div>` +
+          `<span class="scm-cta-pill">${escHtml(tile.ctaLabel)}</span>` +
+          `</a>`,
+      );
+    }
+  }
+
+  return parts.join('');
+}
+
+function prepareSource(album: AlbumName, source: string) {
   const scriptMatch = source.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/i);
   if (!scriptMatch) throw new Error('Album page has no track interaction script.');
 
-  const html = source
+  const cfg = GRID_TEMPLATE[album];
+  const preRenderedGrid = buildPreRenderedGridHtml(album);
+  const gridPattern = new RegExp(
+    `(<div[^>]*\\bid="${cfg.gridId}"[^>]*>)\\s*<\\/div>`,
+    'i',
+  );
+
+  let html = source
     .replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, '')
-    .replace(/href="https:\/\/sethclarkmusic\.com\/albums\/electronica-for-mammals"/g, 'href="/albums/electronica-for-mammals"');
+    .replace(/href="https:\/\/sethclarkmusic\.com\/albums\/electronica-for-mammals"/g, 'href="/albums/electronica-for-mammals"')
+    .replace(gridPattern, `$1${preRenderedGrid}</div>`);
+
+  if (MOSAIC_CONFIG[album]) {
+    html = `<style>${MOSAIC_STYLES}</style>\n${html}`;
+  }
 
   // Each supplied album script is scoped to its own root. Move its Escape
   // listener there too, so navigating between album pages cannot retain stale
@@ -344,7 +482,7 @@ function prepareSource(source: string) {
 export default function AlbumPage({ album }: { album: AlbumName }) {
   const container = useRef<HTMLDivElement>(null);
   const [, setLocation] = useLocation();
-  const page = useMemo(() => prepareSource(sources[album]), [album]);
+  const page = useMemo(() => prepareSource(album, sources[album]), [album]);
 
   useEffect(() => {
     const host = container.current;

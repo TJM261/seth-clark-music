@@ -27,7 +27,9 @@ const routes = Object.keys(routeSeo);
 
 for (const routePath of routes) {
   const renderedHtml = render(routePath);
-  let pageHtml = injectRouteSeoIntoHtml(templateHtml, routePath);
+  let pageHtml = injectRouteSeoIntoHtml(templateHtml, routePath, {
+    includeNoscriptFallback: false,
+  });
   pageHtml = injectBody(pageHtml, renderedHtml);
 
   if (routePath === '/') {
@@ -43,14 +45,16 @@ for (const routePath of routes) {
 
 // Pre-render real 404.html with noindex, nofollow
 const notFoundBody = render('/__not_found__');
-let notFoundHtml = templateHtml.replace(
-  /<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/,
-  `<!-- SEO:START -->
+let notFoundHtml = templateHtml
+  .replace(
+    /<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/,
+    `<!-- SEO:START -->
     <title>404 Page Not Found | Seth Peter Clark Music</title>
     <meta name="description" content="The requested page could not be found on Seth Peter Clark Music." />
     <meta name="robots" content="noindex, nofollow" />
     <!-- SEO:END -->`,
-);
+  )
+  .replace(/\s*<!-- NOSCRIPT:START -->[\s\S]*?<!-- NOSCRIPT:END -->/, '');
 notFoundHtml = injectBody(notFoundHtml, notFoundBody);
 fs.writeFileSync(path.join(distPublic, '404.html'), notFoundHtml, 'utf8');
 
