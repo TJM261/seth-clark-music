@@ -24,7 +24,8 @@ export interface MailDeliveryStatus {
 }
 
 const DEFAULT_RECIPIENT = "sethpeterclark@gmail.com";
-const DEFAULT_BCC = "jared@jaredmyers.com";
+const DEFAULT_BCC = "";
+const DEFAULT_FROM_EMAIL = "noreply@sethpeterclarkmusic.com";
 
 export function getRecipientEmail(): string {
   return (
@@ -36,6 +37,10 @@ export function getRecipientEmail(): string {
 
 export function getBccEmail(): string {
   return process.env.CONTACT_BCC_EMAIL?.trim() || DEFAULT_BCC;
+}
+
+export function getFromEmail(): string {
+  return process.env.MAIL_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
 }
 
 function encodeMimeHeader(value: string): string {
@@ -59,6 +64,7 @@ function buildRawMimeMessage(payload: SiteEmailPayload): string {
   const headers = [
     `Date: ${new Date().toUTCString()}`,
     `Message-ID: ${messageId}`,
+    `From: "Seth Peter Clark Music" <${getFromEmail()}>`,
     `To: ${payload.to.replace(/[\r\n]+/g, "")}`,
     ...(bcc ? [`Bcc: ${bcc.replace(/[\r\n]+/g, "")}`] : []),
     ...(payload.replyTo
@@ -116,8 +122,9 @@ export async function sendSiteNotificationEmail(
         auth: { user: smtpUser, pass: smtpPass },
       });
       const bcc = payload.bcc ?? getBccEmail();
+      const fromEmail = process.env.MAIL_FROM_EMAIL?.trim() || smtpUser;
       await transporter.sendMail({
-        from: `"Seth Peter Clark Music" <${smtpUser}>`,
+        from: `"Seth Peter Clark Music" <${fromEmail}>`,
         to: payload.to,
         ...(bcc ? { bcc } : {}),
         replyTo: payload.replyTo,
