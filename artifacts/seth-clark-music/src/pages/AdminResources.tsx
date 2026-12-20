@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileCheck2,
   FileText,
+  Inbox,
   KeyRound,
   LayoutTemplate,
   Link2,
@@ -35,6 +36,10 @@ import { LANDING_PAGE_BY_PATH } from '../data/landing-pages';
 import MarketingCalendar2027, {
   type CalendarResourceItem,
 } from '../components/MarketingCalendar2027';
+import AdminLeadsPanel, {
+  type AdminLeadRecord,
+  type LeadEmailStatus,
+} from '../components/AdminLeadsPanel';
 import '../styles/admin.css';
 
 type CategoryId =
@@ -49,6 +54,7 @@ type SidebarTabId =
   | 'marketing-calendar-2027'
   | 'marketing-plan-2027'
   | 'landing-pages'
+  | 'form-submissions'
   | 'short-links';
 
 type ShortLinkCategory = 'social' | 'email' | 'newsletter' | 'general';
@@ -213,6 +219,7 @@ export default function AdminResources() {
     activeTab === 'marketing-calendar-2027' ||
     activeTab === 'marketing-plan-2027' ||
     activeTab === 'landing-pages' ||
+    activeTab === 'form-submissions' ||
     activeTab === 'short-links'
       ? 'social-media-posts'
       : activeTab;
@@ -244,6 +251,11 @@ export default function AdminResources() {
   }, []);
 
   const [shortLinks, setShortLinks] = useState<ShortLinkItem[]>([]);
+  const [leads, setLeads] = useState<AdminLeadRecord[]>([]);
+  const [leadEmailStatus, setLeadEmailStatus] = useState<LeadEmailStatus>({
+    smtpConfigured: false,
+    recipientEmail: '',
+  });
   const [shortLinkSearch, setShortLinkSearch] = useState('');
   const [shortLinkCatFilter, setShortLinkCatFilter] = useState<string>('All');
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
@@ -311,15 +323,18 @@ export default function AdminResources() {
       }
       setUser(meData.user);
 
-      const [res, slRes] = await Promise.all([
+      const [res, slRes, leadsRes] = await Promise.all([
         fetch(`${import.meta.env.BASE_URL}api/admin/resources`, {
           credentials: 'include',
         }),
         fetch(`${import.meta.env.BASE_URL}api/admin/short-links`, {
           credentials: 'include',
         }),
+        fetch(`${import.meta.env.BASE_URL}api/admin/leads`, {
+          credentials: 'include',
+        }),
       ]);
-      if (res.status === 401 || slRes.status === 401) {
+      if (res.status === 401 || slRes.status === 401 || leadsRes.status === 401) {
         setLocation('/admin/login');
         return;
       }
@@ -330,6 +345,13 @@ export default function AdminResources() {
       const slData = await slRes.json().catch(() => ({}));
       if (slData?.ok && Array.isArray(slData.links)) {
         setShortLinks(slData.links);
+      }
+      const leadsData = await leadsRes.json().catch(() => ({}));
+      if (leadsData?.ok && Array.isArray(leadsData.leads)) {
+        setLeads(leadsData.leads);
+        if (leadsData.emailStatus) {
+          setLeadEmailStatus(leadsData.emailStatus);
+        }
       }
     } catch {
       // Keep UI safe on transient error
@@ -886,6 +908,28 @@ export default function AdminResources() {
                 </span>
               </button>
             </li>
+
+            <li>
+              <button
+                type="button"
+                className={`portal-sidebar-btn ${
+                  activeTab === 'form-submissions' ? 'active' : ''
+                }`}
+                aria-current={
+                  activeTab === 'form-submissions' ? 'page' : undefined
+                }
+                onClick={() => {
+                  setActiveTab('form-submissions');
+                  setSearchQuery('');
+                }}
+              >
+                <span className="portal-sidebar-btn-left">
+                  <Inbox size={17} />
+                  <span>Form Submissions</span>
+                </span>
+                <span className="portal-sidebar-count">{leads.length}</span>
+              </button>
+            </li>
           </ul>
 
           <div className="portal-sidebar-note">
@@ -898,7 +942,26 @@ export default function AdminResources() {
         </aside>
 
         <div className="portal-panel">
-          {activeTab === 'marketing-calendar-2027' ? (
+          {activeTab === 'form-submissions' ? (
+            <AdminLeadsPanel
+              leads={leads}
+              emailStatus={leadEmailStatus}
+              onDeleteLead={async (lead) => {
+                const res = await fetch(
+                  `${import.meta.env.BASE_URL}api/admin/leads/${lead.id}`,
+                  {
+                    method: 'DELETE',
+                    credentials: 'include',
+                  },
+                );
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data?.ok) {
+                  setLeads((prev) => prev.filter((item) => item.id !== lead.id));
+                  flashBanner(`Deleted submission from ${lead.firstName}.`);
+                }
+              }}
+            />
+          ) : activeTab === 'marketing-calendar-2027' ? (
             <MarketingCalendar2027
               resources={items}
               onOpenResource={handleJumpToResource}

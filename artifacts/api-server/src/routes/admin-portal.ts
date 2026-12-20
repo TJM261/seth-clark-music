@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod/v4";
-import { db, adminUsersTable, adminResourcesTable } from "@workspace/db";
+import { db, adminUsersTable, adminResourcesTable, landingLeadsTable } from "@workspace/db";
 import {
   ADMIN_SESSION_COOKIE,
   clearSessionCookie,
@@ -320,6 +320,60 @@ router.delete("/admin/resources/:id", requireAdminAuth, async (req, res) => {
   } catch (err) {
     req.log.error({ err }, "Failed to delete admin resource");
     res.status(500).json({ ok: false, error: "Unable to delete item." });
+  }
+});
+
+router.get("/admin/leads", requireAdminAuth, async (req, res) => {
+  try {
+    const leads = await db
+      .select()
+      .from(landingLeadsTable)
+      .orderBy(desc(landingLeadsTable.createdAt));
+
+    const smtpConfigured = Boolean(
+      process.env.SMTP_USER?.trim() && process.env.SMTP_PASS?.trim(),
+    );
+    const recipientEmail =
+      process.env.CONTACT_TO_EMAIL?.trim() ||
+      process.env.SMTP_USER?.trim() ||
+      "";
+
+    res.json({
+      ok: true,
+      leads,
+      emailStatus: {
+        smtpConfigured,
+        recipientEmail,
+      },
+    });
+  } catch (err) {
+    req.log.error({ err }, "Failed to load form submissions");
+    res.status(500).json({ ok: false, error: "Unable to load form submissions." });
+  }
+});
+
+router.delete("/admin/leads/:id", requireAdminAuth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ ok: false, error: "Invalid submission ID." });
+    return;
+  }
+
+  try {
+    const [deleted] = await db
+      .delete(landingLeadsTable)
+      .where(eq(landingLeadsTable.id, id))
+      .returning({ id: landingLeadsTable.id });
+
+    if (!deleted) {
+      res.status(404).json({ ok: false, error: "Submission not found." });
+      return;
+    }
+
+    res.json({ ok: true, id: deleted.id });
+  } catch (err) {
+    req.log.error({ err }, "Failed to delete form submission");
+    res.status(500).json({ ok: false, error: "Unable to delete submission." });
   }
 });
 
