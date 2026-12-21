@@ -19,37 +19,19 @@ export default function AlternateShowcase() {
     if (prefersReducedMotion || connection?.saveData) return;
 
     let cancelled = false;
-    let idleId: number | null = null;
-    let timerId: number | null = null;
-
     const startPlayback = () => {
       if (cancelled) return;
+      video.muted = true;
+      video.loop = true;
       video.play().catch(() => {});
     };
 
-    const schedulePlayback = () => {
-      if (typeof window.requestIdleCallback === 'function') {
-        idleId = window.requestIdleCallback(startPlayback, { timeout: 1500 });
-      } else {
-        timerId = window.setTimeout(startPlayback, 300);
-      }
-    };
-
-    if (document.readyState === 'complete') {
-      schedulePlayback();
-    } else {
-      window.addEventListener('load', schedulePlayback, { once: true });
-    }
+    startPlayback();
+    video.addEventListener('canplay', startPlayback, { once: true });
 
     return () => {
       cancelled = true;
-      window.removeEventListener('load', schedulePlayback);
-      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId !== null) {
-        window.clearTimeout(timerId);
-      }
+      video.removeEventListener('canplay', startPlayback);
     };
   }, []);
 
@@ -58,10 +40,11 @@ export default function AlternateShowcase() {
       <div className="as-world as-world-acoustic" aria-hidden="true">
         <video
           ref={videoRef}
+          autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="auto"
           poster={`${mediaBase}sound-bridge-poster.jpg`}
         >
           <source src={`${mediaBase}sound-bridge-road-loop-smooth.mp4`} type="video/mp4" />

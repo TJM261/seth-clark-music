@@ -37,14 +37,17 @@
     linear-gradient(0deg, rgba(9,17,25,.86) 0%, transparent 29%, transparent 72%, rgba(15,14,23,.36) 100%);
 }
 .as-signal {
-  position: absolute; z-index: -1; width: 100%; height: clamp(200px, 28vw, 320px);
-  top: 44%; left: 0; opacity: .92; pointer-events: none;
+  position: absolute; z-index: 0;
+  top: 0; bottom: 0; height: 100%;
+  left: max(14px, calc((100% - 1440px) / 2 - 150px));
+  width: clamp(96px, 11vw, 190px);
+  opacity: .94; pointer-events: none;
   display: block;
 }
 .as-content {
   position: relative; z-index: 1; display: flex; flex-direction: column;
   min-height: inherit; width: min(1440px, 100%); margin: 0 auto;
-  padding: clamp(64px, 7vw, 104px) clamp(28px, 6vw, 94px) clamp(65px, 7vw, 96px);
+  padding: clamp(64px, 7vw, 104px) clamp(28px, 6vw, 94px) clamp(65px, 7vw, 96px) clamp(118px, 12vw, 148px);
 }
 .as-story { width: min(920px, 100%); margin: auto 0; }
 .as-eyebrow {
@@ -102,7 +105,8 @@
   .as-eyebrow-line { width: 21px; }
   .as-deck { font-size: 1rem; margin-top: 25px; }
   .as-main-link, .as-secondary-link { min-height: 50px; font-size: .84rem; }
-  .as-signal { width: 185%; left: -35%; top: 42%; height: 175px; }
+  .as-signal { width: 58px; left: 4px; top: 0; bottom: 0; height: 100%; opacity: .55; }
+  .as-content { padding-left: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .as-signal { animation: none; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 interface StringState {
-  baseRatio: number; // vertical position ratio within canvas (0..1)
+  baseRatio: number; // horizontal position ratio within vertical canvas (0..1)
   amplitude: number; // current pluck energy
   phase: number; // standing wave phase
   freq: number; // string vibration frequency (higher for thinner strings)
@@ -22,12 +22,12 @@ export default function ShowcaseStrings() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 4 strings: warmer/thicker lower strings to finer/higher upper strings
+    // 4 vertical strings: warmer/thicker lower strings on the left to finer/higher strings on the right
     const strings: StringState[] = [
-      { baseRatio: 0.34, amplitude: 0.55, phase: 0.0, freq: 11.5, waveFreq: 0.021, waveSpeed: 2.1, thickness: 1.55, damping: 0.58 },
-      { baseRatio: 0.45, amplitude: 0.42, phase: 1.1, freq: 14.2, waveFreq: 0.027, waveSpeed: 2.5, thickness: 1.35, damping: 0.64 },
-      { baseRatio: 0.56, amplitude: 0.36, phase: 2.2, freq: 17.6, waveFreq: 0.033, waveSpeed: 2.9, thickness: 1.15, damping: 0.7 },
-      { baseRatio: 0.67, amplitude: 0.3, phase: 3.4, freq: 21.0, waveFreq: 0.04, waveSpeed: 3.3, thickness: 1.0, damping: 0.76 },
+      { baseRatio: 0.24, amplitude: 0.55, phase: 0.0, freq: 11.5, waveFreq: 0.021, waveSpeed: 2.1, thickness: 1.55, damping: 0.58 },
+      { baseRatio: 0.41, amplitude: 0.42, phase: 1.1, freq: 14.2, waveFreq: 0.027, waveSpeed: 2.5, thickness: 1.35, damping: 0.64 },
+      { baseRatio: 0.58, amplitude: 0.36, phase: 2.2, freq: 17.6, waveFreq: 0.033, waveSpeed: 2.9, thickness: 1.15, damping: 0.7 },
+      { baseRatio: 0.75, amplitude: 0.3, phase: 3.4, freq: 21.0, waveFreq: 0.04, waveSpeed: 3.3, thickness: 1.0, damping: 0.76 },
     ];
 
     // Gentle staggered chord strum scheduler (downstroke / arpeggio / soft upstroke)
@@ -37,21 +37,18 @@ export default function ShowcaseStrings() {
 
     function scheduleChord(nowSec: number) {
       const patterns = [
-        // Gentle fingerstyle arpeggio down
         [
           { idx: 0, delay: 0.0, strength: 0.85 },
           { idx: 1, delay: 0.14, strength: 0.72 },
           { idx: 2, delay: 0.28, strength: 0.65 },
           { idx: 3, delay: 0.42, strength: 0.58 },
         ],
-        // Soft two-note dyad then shimmer
         [
           { idx: 0, delay: 0.0, strength: 0.78 },
           { idx: 2, delay: 0.06, strength: 0.74 },
           { idx: 1, delay: 0.32, strength: 0.55 },
           { idx: 3, delay: 0.48, strength: 0.62 },
         ],
-        // Gentle upward brush
         [
           { idx: 3, delay: 0.0, strength: 0.7 },
           { idx: 2, delay: 0.11, strength: 0.72 },
@@ -101,12 +98,12 @@ export default function ShowcaseStrings() {
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
-      // Horizontal gradient matching the showcase's Wood & Steel -> Wave & Wire split
-      const strokeGrad = ctx.createLinearGradient(0, 0, width, 0);
+      // Vertical gradient: warm acoustic wood/amber at top morphing into electronic aqua/cyan toward bottom
+      const strokeGrad = ctx.createLinearGradient(0, 0, 0, height);
       strokeGrad.addColorStop(0, 'rgba(246, 189, 145, 0.16)');
-      strokeGrad.addColorStop(0.24, 'rgba(246, 189, 145, 0.72)');
-      strokeGrad.addColorStop(0.45, 'rgba(255, 240, 207, 0.88)');
-      strokeGrad.addColorStop(0.72, 'rgba(120, 217, 213, 0.84)');
+      strokeGrad.addColorStop(0.22, 'rgba(246, 189, 145, 0.76)');
+      strokeGrad.addColorStop(0.46, 'rgba(255, 240, 207, 0.9)');
+      strokeGrad.addColorStop(0.74, 'rgba(120, 217, 213, 0.86)');
       strokeGrad.addColorStop(1, 'rgba(120, 217, 213, 0.18)');
 
       // Trigger scheduled chord plucks
@@ -124,28 +121,27 @@ export default function ShowcaseStrings() {
         }
       }
 
-      const splitX = width * 0.45;
-      const step = Math.max(2, Math.round(width / 460));
+      const splitY = height * 0.45;
+      const step = Math.max(2, Math.round(height / 360));
 
       for (let idx = 0; idx < strings.length; idx++) {
         const s = strings[idx];
 
         if (!reducedMotion) {
           s.phase += dt * s.freq;
-          // Gentle exponential decay with a soft ambient floor so lines always feel alive
           s.amplitude = Math.max(0.16, s.amplitude * Math.exp(-s.damping * dt));
         }
 
-        const baseY = height * s.baseRatio;
-        const maxGuitarDeflect = Math.min(20, height * 0.085) * s.amplitude;
-        const maxWaveDeflect = Math.min(46, height * 0.2) * (0.45 + 0.55 * s.amplitude);
+        const baseX = width * s.baseRatio;
+        const maxGuitarDeflect = Math.min(12, width * 0.085) * s.amplitude;
+        const maxWaveDeflect = Math.min(28, width * 0.21) * (0.45 + 0.55 * s.amplitude);
 
         // Soft outer glow pass when plucked
         if (s.amplitude > 0.25) {
           ctx.beginPath();
-          for (let x = 0; x <= width; x += step) {
-            const y = computeY(x, width, splitX, baseY, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
-            if (x === 0) ctx.moveTo(x, y);
+          for (let y = 0; y <= height; y += step) {
+            const x = computeX(y, height, splitY, baseX, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
+            if (y === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = strokeGrad;
@@ -157,9 +153,9 @@ export default function ShowcaseStrings() {
 
         // Main crisp string / waveform path
         ctx.beginPath();
-        for (let x = 0; x <= width; x += step) {
-          const y = computeY(x, width, splitX, baseY, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
-          if (x === 0) ctx.moveTo(x, y);
+        for (let y = 0; y <= height; y += step) {
+          const x = computeX(y, height, splitY, baseX, s, idx, elapsedSec, maxGuitarDeflect, maxWaveDeflect, reducedMotion);
+          if (y === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = strokeGrad;
@@ -172,11 +168,11 @@ export default function ShowcaseStrings() {
       ctx.restore();
     }
 
-    function computeY(
-      x: number,
-      w: number,
-      splitX: number,
-      baseY: number,
+    function computeX(
+      y: number,
+      h: number,
+      splitY: number,
+      baseX: number,
       s: StringState,
       idx: number,
       t: number,
@@ -184,13 +180,13 @@ export default function ShowcaseStrings() {
       maxWaveDeflect: number,
       isStatic: boolean,
     ) {
-      const u = x / w;
+      const u = y / h;
 
-      // Blend factor: 0 on acoustic left (taut vibrating guitar string), 1 on electronic right (musical audio waveform)
+      // Blend factor: 0 on acoustic top (taut vibrating guitar string), 1 on electronic bottom (musical audio waveform)
       const morph = smoothstep(0.38, 0.53, u);
 
-      // 1. Acoustic guitar string standing wave (pinned cleanly at left nut x=0 and bridge around splitX)
-      const acousticNorm = Math.min(1, x / Math.max(1, splitX * 1.15));
+      // 1. Acoustic guitar string standing wave (pinned at top nut y=0 and bridge around splitY)
+      const acousticNorm = Math.min(1, y / Math.max(1, splitY * 1.15));
       const stringEnvelope = Math.sin(Math.PI * acousticNorm);
       const vibration = isStatic
         ? 0.25 * stringEnvelope
@@ -200,30 +196,27 @@ export default function ShowcaseStrings() {
           stringEnvelope;
       const guitarOffset = vibration * maxGuitarDeflect;
 
-      // 2. Crisp, jagged musical audio waveform (high-frequency audio carrier + rhythmic transient bursts)
-      const rightNorm = Math.max(0, (x - splitX * 0.85) / Math.max(1, w - splitX * 0.85));
-      const edgeFade = Math.sin(Math.PI * Math.min(1, rightNorm));
+      // 2. Crisp, jagged musical audio waveform traveling down the lower half
+      const lowerNorm = Math.max(0, (y - splitY * 0.85) / Math.max(1, h - splitY * 0.85));
+      const edgeFade = Math.sin(Math.PI * Math.min(1, lowerNorm));
       const time = isStatic ? 1.4 : t;
 
-      // Rhythmic audio phrase / transient bursts moving across the right side
-      const burst1 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.017 - time * 2.6 + idx * 1.7), 2.4);
-      const burst2 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.039 - time * 4.1 + idx * 2.9), 3.2);
-      const burst3 = Math.pow(0.5 + 0.5 * Math.sin(x * 0.009 + time * 1.3 + idx * 0.9), 1.6);
+      const burst1 = Math.pow(0.5 + 0.5 * Math.sin(y * 0.022 - time * 2.6 + idx * 1.7), 2.4);
+      const burst2 = Math.pow(0.5 + 0.5 * Math.sin(y * 0.048 - time * 4.1 + idx * 2.9), 3.2);
+      const burst3 = Math.pow(0.5 + 0.5 * Math.sin(y * 0.011 + time * 1.3 + idx * 0.9), 1.6);
       const phraseEnvelope = (0.14 + 0.58 * burst1 + 0.42 * burst2) * (0.55 + 0.45 * burst3);
 
-      // Jagged high-frequency audio carrier (sharp triangle peaks + crisp upper harmonics)
-      const p1 = x * (0.17 + idx * 0.025) - time * (11.5 + idx * 1.8);
-      const p2 = x * (0.31 + idx * 0.035) - time * (16.0 + idx * 2.2) + idx * 1.3;
-      const p3 = x * (0.53 + idx * 0.04) + time * (9.0 + idx * 1.1);
+      const p1 = y * (0.19 + idx * 0.025) - time * (11.5 + idx * 1.8);
+      const p2 = y * (0.34 + idx * 0.035) - time * (16.0 + idx * 2.2) + idx * 1.3;
+      const p3 = y * (0.56 + idx * 0.04) + time * (9.0 + idx * 1.1);
       const tri1 = (2 / Math.PI) * Math.asin(Math.sin(p1));
       const tri2 = (2 / Math.PI) * Math.asin(Math.sin(p2));
       const carrier = tri1 * 0.52 + tri2 * 0.32 + Math.sin(p3) * 0.16;
 
-      // Accentuate jagged spikes slightly for authentic DAW / audio waveform feel
       const spiked = Math.sign(carrier) * Math.pow(Math.abs(carrier), 0.78);
       const waveOffset = spiked * phraseEnvelope * edgeFade * maxWaveDeflect;
 
-      return baseY + guitarOffset * (1 - morph) + waveOffset * morph;
+      return baseX + guitarOffset * (1 - morph) + waveOffset * morph;
     }
 
     if (reducedMotion) {
@@ -232,7 +225,7 @@ export default function ShowcaseStrings() {
     }
 
     let rafId = 0;
-    let startMs = performance.now();
+    const startMs = performance.now();
     let lastMs = startMs;
 
     function tick(nowMs: number) {
