@@ -17,6 +17,7 @@ interface AlbumCtaTile {
   ctaLabel: string;
   href: string;
   variant: 'mantis' | 'guitar-primary' | 'guitar-secondary';
+  mosaicTailIndex?: number;
 }
 
 interface MosaicConfig {
@@ -56,12 +57,13 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
     gridSelector: '.ma-grid',
     ctaTiles: [
       {
-        kicker: 'FIND OUT MORE',
-        title: 'Listen to my other albums',
-        body: 'Explore all four acoustic and electronic collections by Seth Peter Clark.',
-        ctaLabel: 'All albums →',
+        kicker: '',
+        title: '',
+        body: '',
+        ctaLabel: 'Find out more →',
         href: '/albums',
         variant: 'mantis',
+        mosaicTailIndex: 15,
       },
     ],
   },
@@ -125,7 +127,8 @@ const MOSAIC_STYLES = `
       background-repeat: no-repeat;
       transition: transform 0.45s ease, filter 0.3s ease;
     }
-    button:hover .scm-mosaic-slice {
+    button:hover .scm-mosaic-slice,
+    a:hover .scm-mosaic-slice {
       transform: scale(1.06);
       filter: saturate(1.12);
     }
@@ -200,6 +203,21 @@ const MOSAIC_STYLES = `
     .scm-cta-tile--mantis .scm-cta-pill {
       background: #a9d45d;
       color: #0e1c11;
+    }
+    .scm-cta-tile--mosaic-tail {
+      padding: 0;
+      gap: 0;
+      min-height: 0;
+      overflow: hidden;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    .scm-cta-mosaic-footer {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 18px;
     }
     /* Guitar warm parchment + espresso CTA */
     .scm-cta-tile--guitar-primary {
@@ -316,6 +334,40 @@ function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
         for (const tile of config.ctaTiles) {
           const a = document.createElement('a');
           a.href = tile.href;
+
+          if (tile.mosaicTailIndex !== undefined) {
+            const thumbClassName = config.thumbSelector.replace(/^\./, '');
+            const idx = tile.mosaicTailIndex;
+            const col = idx % config.cols;
+            const row = Math.min(Math.floor(idx / config.cols), config.rows - 1);
+            const posX = config.cols > 1 ? (col / (config.cols - 1)) * 100 : 0;
+            const posY = config.rows > 1 ? (row / (config.rows - 1)) * 100 : 0;
+
+            a.className = `scm-cta-tile scm-cta-tile--${tile.variant} scm-cta-tile--mosaic-tail`;
+            a.setAttribute('aria-label', tile.ctaLabel);
+
+            const thumb = document.createElement('div');
+            thumb.className = `${thumbClassName} scm-mosaic-thumb`;
+            const slice = document.createElement('div');
+            slice.className = 'scm-mosaic-slice';
+            slice.setAttribute('aria-hidden', 'true');
+            slice.style.backgroundImage = `url("${config.coverUrl}")`;
+            slice.style.backgroundSize = `${config.cols * 100}% ${config.rows * 100}%`;
+            slice.style.backgroundPosition = `${posX.toFixed(4)}% ${posY.toFixed(4)}%`;
+            thumb.append(slice);
+
+            const footer = document.createElement('div');
+            footer.className = 'scm-cta-mosaic-footer';
+            const pill = document.createElement('span');
+            pill.className = 'scm-cta-pill';
+            pill.textContent = tile.ctaLabel;
+            footer.append(pill);
+
+            a.append(thumb, footer);
+            gridEl.appendChild(a);
+            continue;
+          }
+
           a.className = `scm-cta-tile scm-cta-tile--${tile.variant}`;
 
           const top = document.createElement('div');
@@ -455,6 +507,21 @@ function buildPreRenderedGridHtml(album: AlbumName): string {
 
   if (mosaic?.ctaTiles) {
     for (const tile of mosaic.ctaTiles) {
+      if (tile.mosaicTailIndex !== undefined) {
+        const idx = tile.mosaicTailIndex;
+        const col = idx % mosaic.cols;
+        const row = Math.min(Math.floor(idx / mosaic.cols), mosaic.rows - 1);
+        const posX = mosaic.cols > 1 ? (col / (mosaic.cols - 1)) * 100 : 0;
+        const posY = mosaic.rows > 1 ? (row / (mosaic.rows - 1)) * 100 : 0;
+        const sliceStyle = `background-image:url(&quot;${escHtml(mosaic.coverUrl)}&quot;);background-size:${mosaic.cols * 100}% ${mosaic.rows * 100}%;background-position:${posX.toFixed(4)}% ${posY.toFixed(4)}%`;
+        parts.push(
+          `<a href="${escHtml(tile.href)}" class="scm-cta-tile scm-cta-tile--${escHtml(tile.variant)} scm-cta-tile--mosaic-tail" aria-label="${escHtml(tile.ctaLabel)}">` +
+            `<div class="${cfg.prefix}-thumb scm-mosaic-thumb"><div class="scm-mosaic-slice" aria-hidden="true" style="${sliceStyle}"></div></div>` +
+            `<div class="scm-cta-mosaic-footer"><span class="scm-cta-pill">${escHtml(tile.ctaLabel)}</span></div>` +
+            `</a>`,
+        );
+        continue;
+      }
       parts.push(
         `<a href="${escHtml(tile.href)}" class="scm-cta-tile scm-cta-tile--${escHtml(tile.variant)}">` +
           `<div>` +
