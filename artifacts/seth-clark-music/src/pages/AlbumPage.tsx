@@ -21,6 +21,7 @@ interface AlbumCtaTile {
 
 interface MosaicConfig {
   coverUrl: string;
+  mode?: 'mosaic' | 'uniform';
   cols: number;
   rows: number;
   totalTracks: number;
@@ -65,8 +66,8 @@ const MOSAIC_CONFIG: Partial<Record<AlbumName, MosaicConfig>> = {
     ],
   },
   guitar: {
-    coverUrl:
-      '/images/seth-clark-music-album-cover-all-new-good-songs-for-guitar.jpg',
+    coverUrl: '/images/guitar-art/guitar-wide-landscape.jpg',
+    mode: 'uniform',
     cols: 4,
     rows: 4,
     totalTracks: 14,
@@ -251,6 +252,24 @@ function applyMosaicSlices(host: HTMLElement, config: MosaicConfig) {
     const thumb = card.querySelector<HTMLElement>(config.thumbSelector);
     if (!thumb || thumb.dataset.mosaicApplied === '1') return;
 
+    if (config.mode === 'uniform') {
+      const existingSlice = thumb.querySelector('.scm-mosaic-slice');
+      if (existingSlice) existingSlice.remove();
+      const existingImg = thumb.querySelector('img');
+      if (existingImg) {
+        existingImg.src = config.coverUrl;
+        existingImg.alt = '';
+      } else {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '';
+        img.src = config.coverUrl;
+        thumb.prepend(img);
+      }
+      thumb.dataset.mosaicApplied = '1';
+      return;
+    }
+
     let idx = domIdx;
     if (card.dataset.index !== undefined && card.dataset.index !== '') {
       const parsed = Number(card.dataset.index);
@@ -388,7 +407,10 @@ function buildPreRenderedGridHtml(album: AlbumName): string {
     let thumbClass = `${cfg.prefix}-thumb`;
     let thumbDataAttr = '';
 
-    if (mosaic) {
+    if (mosaic && mosaic.mode === 'uniform') {
+      thumbDataAttr = ' data-mosaic-applied="1"';
+      thumbInner = `<img loading="lazy" alt="" src="${escHtml(mosaic.coverUrl)}" /><span class="${cfg.prefix}-play" aria-hidden="true">▶</span>`;
+    } else if (mosaic) {
       const col = idx % mosaic.cols;
       const row = Math.min(Math.floor(idx / mosaic.cols), mosaic.rows - 1);
       const posX = mosaic.cols > 1 ? (col / (mosaic.cols - 1)) * 100 : 0;
