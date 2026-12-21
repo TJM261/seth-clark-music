@@ -189,6 +189,14 @@ export default function MarketingCalendar2027({
     placement: 'above' | 'below';
   } | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const openTimerRef = useRef<number | null>(null);
+
+  const clearOpenTimer = useCallback(() => {
+    if (openTimerRef.current !== null) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+  }, []);
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -198,15 +206,19 @@ export default function MarketingCalendar2027({
   }, []);
 
   const scheduleClose = useCallback(() => {
+    clearOpenTimer();
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       setHovered(null);
-    }, 160);
-  }, [clearCloseTimer]);
+    }, 650);
+  }, [clearCloseTimer, clearOpenTimer]);
 
   useEffect(() => {
-    return () => clearCloseTimer();
-  }, [clearCloseTimer]);
+    return () => {
+      clearCloseTimer();
+      clearOpenTimer();
+    };
+  }, [clearCloseTimer, clearOpenTimer]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -359,6 +371,7 @@ export default function MarketingCalendar2027({
 
   const openPopoverFor = useCallback(
     (entry: CalendarEntry, targetEl: HTMLElement) => {
+      clearOpenTimer();
       clearCloseTimer();
       const rect = targetEl.getBoundingClientRect();
       const popWidth = 340;
@@ -380,7 +393,18 @@ export default function MarketingCalendar2027({
 
       setHovered({ entry, top, left, placement });
     },
-    [clearCloseTimer]
+    [clearCloseTimer, clearOpenTimer]
+  );
+
+  const scheduleOpenPopoverFor = useCallback(
+    (entry: CalendarEntry, targetEl: HTMLElement) => {
+      clearCloseTimer();
+      clearOpenTimer();
+      openTimerRef.current = window.setTimeout(() => {
+        openPopoverFor(entry, targetEl);
+      }, 300);
+    },
+    [clearCloseTimer, clearOpenTimer, openPopoverFor]
   );
 
   const toggleKind = (kind: CalendarKind) => {
@@ -546,7 +570,9 @@ export default function MarketingCalendar2027({
                         className={`mcal-item-chip mcal-kind-${entry.kind} ${
                           isFocused ? 'is-active' : ''
                         }`}
-                        onMouseEnter={(e) => openPopoverFor(entry, e.currentTarget)}
+                        onMouseEnter={(e) =>
+                          scheduleOpenPopoverFor(entry, e.currentTarget)
+                        }
                         onMouseLeave={scheduleClose}
                         onFocus={(e) => openPopoverFor(entry, e.currentTarget)}
                         onClick={(e) => openPopoverFor(entry, e.currentTarget)}
@@ -573,7 +599,10 @@ export default function MarketingCalendar2027({
           style={{ top: hovered.top, left: hovered.left }}
           role="dialog"
           aria-label={`Preview: ${hovered.entry.title}`}
-          onMouseEnter={clearCloseTimer}
+          onMouseEnter={() => {
+            clearCloseTimer();
+            clearOpenTimer();
+          }}
           onMouseLeave={scheduleClose}
         >
           <div className="mcal-popover-top">
